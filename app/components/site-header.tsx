@@ -6,6 +6,7 @@ import { ThemeToggle } from "@/app/components/theme-toggle";
 
 const navigation = [
   { label: "Explore", href: "/research" },
+  { label: "Search", href: "/search" },
   { label: "Publications", href: "/publications" },
   { label: "Experiments", href: "/experiments" },
   { label: "Evaluation", href: "/findings" },

@@ -6,9 +6,13 @@ The Observatory documents research questions, experiment records, evidence, anal
 
 ## Current application stage
 
-R1.3 — Research-area pages and cross-linked archive.
+R1.4 — Discovery and search.
 
-The application uses Next.js App Router, React, TypeScript and CSS. The homepage and core archive routes are in place; the eight P1–P8 research-area pages, four indexed Phase 8 experiment detail pages and three publication-candidate detail pages are statically generated. Experiment evidence is rendered from the existing Markdown records under `evidence/`. P9–P12 are shown separately as planned roadmap phases. The application must not invent missing runs, artifacts, findings or provenance.
+The application uses Next.js App Router, React, TypeScript and CSS. The homepage and core archive routes are in place; the eight P1–P8 research-area pages, four indexed Phase 8 experiment detail pages and three publication-candidate detail pages are statically generated. P9–P12 remain visibly identified as planned roadmap phases.
+
+The global search uses a compact index assembled at build time from the source-controlled research-area, experiment and publication registries. It supports deterministic text ranking, filters for content type, research area, method, status and reproducibility, and shareable GET query parameters. The index includes planned roadmap entries as a separate content type. It does not index full evidence documents, private paths, ignored experiment outputs or checkpoints.
+
+No standalone finding records are currently curated. The application must not invent missing runs, artifacts, findings or provenance.
 
 ## Requirements
 

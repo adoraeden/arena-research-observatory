@@ -48,14 +48,22 @@ export default function ResearchPage() {
         </div>
       </section>
 
-      <section className="subsection planned-roadmap" aria-labelledby="planned-roadmap-title">
+      <section
+        className="subsection planned-roadmap"
+        id="planned-roadmap"
+        aria-labelledby="planned-roadmap-title"
+      >
         <div className="subsection-heading">
           <h2 id="planned-roadmap-title">Planned roadmap</h2>
           <span>P9–P12 · not yet implemented</span>
         </div>
         <div className="planned-roadmap-grid">
           {plannedRoadmapPhases.map((phase) => (
-            <article className="planned-roadmap-item" key={phase.phase}>
+            <article
+              className="planned-roadmap-item"
+              id={phase.phase.toLowerCase()}
+              key={phase.phase}
+            >
               <p className="record-milestones">{phase.phase} / PLANNED</p>
               <h3>{phase.title}</h3>
               <p>{phase.note}</p>
