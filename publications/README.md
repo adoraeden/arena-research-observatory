@@ -18,7 +18,7 @@ No entry is marked Published.
 |---|---|---|---|---|---|
 | ARENA-RP-01 | Learning Dynamics in a NumPy MLP: Controlled Supervised Experiments | M68–M81, focused on M79–M81 | Synthetic 2–16–1 function-approximation task; learning curves; one-seed four-rate comparison; five-seed four-rate comparison | Evidence gathering | Narrow synthetic task and small seed sample. Preserve distinction between implementation validation and empirical claims; consider adding additional target functions or architectures before broad claims. |
 | ARENA-RP-02 | Imitation Learning in ARENA: From Demonstrations to Behaviour | M82–M83 | Demonstration dataset; baseline/Xavier/weighting reports; five-seed paired simulation evaluation | Draftable as a qualified preliminary study | Checkpoint-to-run provenance is not independently established; evaluation uses one scenario family and short episodes; only Xavier checkpoint tested in simulation. |
-| ARENA-RP-03 | Tabular Reinforcement Learning in a Fixed-Step Artificial-Life Simulation | M84–M86 | Discrete state/reward/experience model; Q-table; Q-learning; epsilon-greedy; simulation training runner and analysis pipeline | Evidence gathering — training outputs recovered and numerically reconciled; preliminary training trend documented | Training results are internally consistent, but they are not an independent rerun or held-out policy evaluation. A frozen greedy-policy evaluation and matched baseline comparison remain necessary for policy-performance claims. |
+| ARENA-RP-03 | Tabular Reinforcement Learning in a Fixed-Step Artificial-Life Simulation | M84–M86 | Discrete state/reward/experience model; Q-table; Q-learning; epsilon-greedy; simulation training runner and analysis pipeline | Evidence gathering — training outputs recovered and numerically reconciled; preliminary training trend documented | Outputs were recovered from local ignored artifacts and reconciled internally, not independently rerun. No frozen greedy-policy evaluation or matched baseline comparison exists; policy-performance claims are therefore unsupported. |
 
 ## Candidate boundaries
 
@@ -32,7 +32,7 @@ This candidate connects teacher demonstrations, supervised action prediction and
 
 ### ARENA-RP-03 — Tabular reinforcement learning
 
-This candidate currently has a verified implementation path and an experiment runner specification, but the inspected tracked repository snapshot does not include the generated M86 training outputs. Do not draft a results narrative until those outputs are available and checked. A separate evaluation with exploration disabled is needed to assess the learned policy rather than exploratory training behaviour.
+This candidate currently has a verified implementation path and an experiment runner specification, but the generated M86 training outputs have been recovered from local ignored artifacts and numerically reconciled against the saved summaries. Their exact generating source revision is not independently established, and no frozen greedy-policy evaluation exists. A separate evaluation with exploration disabled is needed to assess the learned policy rather than exploratory training behaviour.
 
 ## Publication principles
 
