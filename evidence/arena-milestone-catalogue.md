@@ -247,18 +247,18 @@ The phase assignment below follows the authoritative twelve-phase roadmap, not n
 
 ### Milestone-history qualifications
 
-- **M01–M06:** the inspected first-page commit history did not surface milestone-labelled commits for these identifiers. Their titles and exact scope are intentionally left unresolved. This catalogue does not invent six foundational milestones to fill the numbering gap.
+- **M01–M06:** no numbered milestone titles or scopes have been verified. Separate early commits establish project initialization, repository structure, foundational vector mathematics, agent movement and the simulation engine; these are recorded as pre-/unresolved-milestone foundations, not assigned invented M01–M06 identities.
 - **M25:** two milestone-labelled commits share the same identifier. The catalogue treats M25 as one milestone and preserves the duplicate integration-history fact.
 - **M38–M40:** historical commit subjects label these as Phase 4, but the authoritative roadmap groups resource systems M31–M40 under Phase 3. The catalogue follows the roadmap.
 - **M41–M43:** the authoritative roadmap groups these analytics milestones under Phase 4.
 - **M46 and M49:** their lifecycle scope is recorded from established ARENA continuity, but no matching milestone-labelled commit subject surfaced in the inspected commit list. Their exact commit provenance remains to be checked.
-- The table is a milestone-level index, not a replacement for source-level traceability. Exact file/test mapping for each milestone is a remaining R0.1 task.
+- The [Milestone Commit-to-Source/Test Traceability Map](./arena-milestone-commit-map.md) now records exact changed-file lists for milestone-labelled commits M07–M45, M47–M48 and M50–M86. It also preserves duplicate M25 history and the original commit phase labels. This patch map is distinct from current subsystem ownership and does not prove test execution or artifact provenance.
 
 ## 7. Phase summaries
 
 | Phase | Milestones | Research/build focus | Current inventory confidence |
 |---|---:|---|---|
-| P1 — Simulation Engine | M01–M20 | Establish a running world, simulation loop, rendering and early integrated foundations. | M07–M20 titles visible; M01–M06 unresolved; roadmap grouping authoritative. |
+| P1 — Simulation Engine | M01–M20 | Establish a running world, simulation loop, rendering and early integrated foundations. | M07–M20 titles visible; M01–M06 numbered identities unresolved despite recovered early foundation commits; roadmap grouping authoritative. |
 | P2 — Agents & Decision-Making | M21–M30 | Perception, decisions, actions, autonomous behaviour and policy abstraction. | Titles visible in milestone commit history; source mapping pending. |
 | P3 — Resource Systems | M31–M40 | Resource/world visualisation, placement, spawning, collection and regeneration. | Titles visible; historical phase-label discrepancy noted. |
 | P4 — Analytics Foundation | M41–M43 | Resource dynamics and population/environment analytics. | Titles visible; detailed metric definitions require source mapping. |
@@ -287,4 +287,4 @@ The phase assignment below follows the authoritative twelve-phase roadmap, not n
 5. Check whether milestone commit subjects are supported by the resulting source tree; record any discrepancies.
 6. Review the diagrams against implementation details before treating them as code-level architecture specifications.
 
-**R0.1 status: In progress.** This catalogue is a structured milestone map with explicit uncertainty. It is not the final evidence ledger or reproducibility audit.
+**R0.1 status: In progress.** The milestone catalogue and patch-level commit map now cover the verified milestone-labelled history through M86, with explicit gaps for M01–M06, M46 and M49. This is not the final evidence ledger or reproducibility audit.
