@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { EvidenceMarkdown } from "@/app/components/evidence-markdown";
 import { getExperimentEvidenceBySlug, getExperimentSlugs } from "@/app/lib/experiment-content";
 import { experimentRecords } from "@/app/lib/research-content";
+import { researchAreas } from "@/app/lib/research-areas";
 
 type ExperimentPageProps = {
   params: Promise<{ slug: string }>;
@@ -40,6 +41,10 @@ export default async function ExperimentDetailPage({ params }: ExperimentPagePro
   }
 
   const { record } = evidence;
+  const researchArea = researchAreas.find((area) => area.slug === record.researchAreaSlug);
+  if (!researchArea) {
+    throw new Error(`Experiment record ${record.id} references unknown research area ${record.researchAreaSlug}.`);
+  }
   const relatedRecords = record.relatedRecordSlugs
     .map((relatedSlug) => experimentRecords.find((item) => item.slug === relatedSlug))
     .filter((item) => item !== undefined);
@@ -61,7 +66,9 @@ export default async function ExperimentDetailPage({ params }: ExperimentPagePro
         <p className="record-detail-summary">{record.description}</p>
         <div className="detail-metadata-row">
           <span>{record.milestones}</span>
-          <span>Neural Networks &amp; Learning Systems</span>
+          <Link href={`/research/${researchArea.slug}`}>
+            {researchArea.phase} · {researchArea.title} ↗
+          </Link>
           <span>{record.reproducibility}</span>
         </div>
       </header>

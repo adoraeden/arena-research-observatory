@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeading } from "@/app/components/page-heading";
 import { experimentRecords, publicationCandidates } from "@/app/lib/research-content";
+import { researchAreas } from "@/app/lib/research-areas";
 
 type PublicationPageProps = {
   params: Promise<{ id: string }>;
@@ -38,9 +39,21 @@ export default async function PublicationDetailPage({ params }: PublicationPageP
     notFound();
   }
 
-  const relatedExperiments = publication.relatedExperimentSlugs
-    .map((slug) => experimentRecords.find((record) => record.slug === slug))
-    .filter((record) => record !== undefined);
+  const relatedExperiments = publication.relatedExperimentSlugs.map((slug) => {
+    const record = experimentRecords.find((item) => item.slug === slug);
+    if (!record) {
+      throw new Error(`Publication candidate ${publication.id} references unknown experiment record ${slug}.`);
+    }
+    return record;
+  });
+  const relatedResearchAreas = [...new Set(relatedExperiments.map((record) => record.researchAreaSlug))]
+    .map((slug) => {
+      const area = researchAreas.find((item) => item.slug === slug);
+      if (!area) {
+        throw new Error(`Publication candidate ${publication.id} references unknown research area ${slug}.`);
+      }
+      return area;
+    });
 
   return (
     <div className="page-shell subpage publication-detail-page">
@@ -93,6 +106,21 @@ export default async function PublicationDetailPage({ params }: PublicationPageP
               does not imply complete artifact verification or independent
               reproduction.
             </p>
+          </div>
+
+          <div className="candidate-next-step">
+            <p className="eyebrow">RELATED RESEARCH AREAS</p>
+            <ul className="publication-related-list">
+              {relatedResearchAreas.map((area) => (
+                <li key={area.slug}>
+                  <Link href={`/research/${area.slug}`}>
+                    <span>{area.phase} · {area.milestones}</span>
+                    <strong>{area.title}</strong>
+                    <span className="text-link">Explore research area <span aria-hidden="true">↗</span></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="candidate-next-step">
