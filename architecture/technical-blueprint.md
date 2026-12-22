@@ -257,7 +257,7 @@ The first actual UI starts after R0 Final approves the foundation.
 |---|---|---|
 | R1.1 — Application foundation | Next.js/TypeScript app, layout shell, theme tokens, navigation, typography, route conventions, CI/build. | Clean install/build; responsive shell; accessible navigation; no broken placeholder routes. |
 | R1.2 — Content engine | MDX/Markdown loader, schemas, stable IDs, relationship validation, seeded content from verified records. | Invalid metadata fails build; known content resolves; no invented records. |
-| R1.3 — Main pages | Home, research index, experiment archive/detail, publication index/detail, findings, About. | Page acceptance checks and cross-links verified against current content. |
+| R1.3 — Main pages | Home, research index, experiment archive/detail, publication index/detail, findings, About. | Page acceptance checks and cross-links verified against current content. The findings index starts with an honest empty/introduction state until standalone finding records are curated. |
 | R1.4 — Discovery | Global search, filters, related research and URL-state behaviour. | Representative query set returns relevant records; keyboard interaction works. |
 | R1.5 — Scientific visuals | Reusable figure component, first charts and evidence tables, responsive diagrams. | Figures trace to source data; captions/alternatives present; no fabricated data. |
 | R1.6 — Release quality | Responsive/accessibility/performance/security review, metadata, deployment and release snapshot. | Review checklist passed; preview and production build verified; rollback path documented. |
