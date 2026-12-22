@@ -31,7 +31,7 @@
   border: 1px solid var(--line-strong);
   border-radius: 2px;
   outline: none;
-  background: var(--background);
+  background: var(--page);
   color: var(--text);
   font: inherit;
   font-size: 13px;
@@ -78,7 +78,7 @@
   border: 1px solid var(--line);
   border-radius: 2px;
   outline: none;
-  background: var(--background);
+  background: var(--page);
   color: var(--text-soft);
   font: inherit;
   font-size: 10px;
