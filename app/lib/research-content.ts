@@ -25,7 +25,7 @@ export const experimentRecords: ExperimentRecord[] = [
     title: "Learning from Demonstrations",
     milestones: "M82",
     description:
-      "A RuleBasedPolicy demonstration dataset and supervised 11–16–4 policy network. The primary target is teacher-label agreement; the related evaluation uses overlapping scenario templates.",
+      "A RuleBasedPolicy demonstration dataset and supervised 11–16–4 policy network. The primary target is teacher-label agreement. The M82 training/evaluation split uses variations of the same controlled scenario templates.",
     reproducibility: "R1 — Configured",
     evidencePath: "evidence/experiments/ARENA-P8-M82.md",
   },
