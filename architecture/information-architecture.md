@@ -74,7 +74,7 @@ Recommended sequence:
 2. **Research in focus:** one featured question or investigation with its actual evidence status.
 3. **Research areas:** a small set of navigable domains, labelled according to the evidence actually present.
 4. **Recent research records:** a short chronological list with dates only when verified.
-5. **Findings under examination:** selected evidence-backed observations with their qualifications visible.
+5. **Evidence and open questions:** carefully qualified observations drawn from verified experiment records only after review; omit this feature or use it to surface open research questions until standalone finding records have been curated.
 6. **Publication shelf:** candidate and released work distinguished by publication status.
 7. **Research principles:** a concise link to methods, provenance and reproducibility standards.
 
@@ -244,7 +244,7 @@ These can be grouped under a broader Learning Systems area, but their methods an
 
 The broader system inventory can provide navigable context for simulation, agents and decision-making, resources, artificial-life lifecycle, evolutionary foundations and neuroevolution. These system/milestone pages must not be presented as standalone experiments or publications unless their own evidence records support that status.
 
-No standalone Finding records are currently established by the publication/evidence register. The Findings & Evaluation area should initially show only claims that have been explicitly curated from evidence. Until then, it can explain the distinction and route readers to the existing experiment records; it must not promote every result paragraph into a separate formal finding.
+No standalone Finding records are currently established by the publication/evidence register. The Findings & Evaluation area should initially show only claims that have been explicitly curated from evidence. Until then, it should use a transparent introductory/empty state and route readers to the existing experiment records; it must not promote every result paragraph into a separate formal finding.
 
 ## 7. Cross-linking and discovery rules
 
