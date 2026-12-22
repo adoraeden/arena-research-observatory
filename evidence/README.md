@@ -94,7 +94,7 @@ M68–M78 provide the implementation and validation foundation. M79–M81 contai
 
 ### Tabular reinforcement-learning investigation
 
-M84 defines the transition representation and reward model; M85 adds tabular Q-learning and exploration; M86 integrates learning with fixed-step simulation episodes. The committed runner defines 500 training episodes across five seeds, but the generated reports and charts were not present in the tracked repository tree inspected for the audit. Results claims remain pending artifact recovery and verification.
+M84 defines the transition representation and reward model; M85 adds tabular Q-learning and exploration; M86 integrates learning with fixed-step simulation episodes. The committed runner defines 500 training episodes across five seeds. The generated per-seed reports, aggregate report, analysis JSON/Markdown and charts were subsequently recovered from the user's local ignored results directory. Individual and aggregate episode records were reconciled across 500 episodes and seven fields; stage and block statistics were independently recalculated and matched the saved analysis. This is internal numerical reconciliation, not an independent rerun. Training results show a higher late-window mean resource collection, but exploration remained active and no frozen greedy-policy or baseline evaluation was conducted.
 
 ## Publication register
 
