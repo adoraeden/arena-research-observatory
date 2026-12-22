@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeading } from "@/app/components/page-heading";
+import styles from "./search.module.css";
 import {
   filterSearchRecords,
   getSearchFacets,
@@ -63,33 +64,32 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   const hasActiveFilters = Object.values(filters).some(Boolean);
 
   return (
-    <div className="page-shell subpage search-page">
+    <div className={`page-shell subpage ${styles.searchPage}`}>
       <PageHeading
         eyebrow="DISCOVERY / ARCHIVE SEARCH"
         title="Find what the archive knows."
         description="Search across research areas, experiment evidence, publication candidates and planned work. Results stay tied to their original record type and evidence status."
       />
 
-      <section className="search-panel" aria-label="Search and filter the archive">
-        <form action="/search" method="get" className="search-form">
-          <div className="search-query-row">
-            <label className="search-query-field">
+      <section className={styles.searchPanel} aria-label="Search and filter the archive">
+        <form action="/search" method="get" className={styles.searchForm}>
+          <div className={styles.searchQueryRow}>
+            <label className={styles.searchQueryField}>
               <span className="eyebrow">SEARCH TERMS</span>
               <input
                 autoComplete="off"
-                autoFocus
                 name="q"
                 placeholder="Try “learning rate”, “teacher demonstrations” or “Q-learning”"
                 type="search"
                 defaultValue={query}
               />
             </label>
-            <button className="button button-primary search-submit" type="submit">
+            <button className={`button button-primary ${styles.searchSubmit}`} type="submit">
               Search archive <span aria-hidden="true">↗</span>
             </button>
           </div>
 
-          <div className="search-filters">
+          <div className={styles.searchFilters}>
             <label>
               <span>Content type</span>
               <select defaultValue={filters.type ?? ""} name="type">
@@ -140,7 +140,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             </label>
           </div>
 
-          <div className="search-form-footer">
+          <div className={styles.searchFormFooter}>
             <p>Combine terms and filters to narrow the archive.</p>
             {query || hasActiveFilters ? (
               <Link className="inline-link" href="/search">Clear search and filters</Link>
@@ -149,31 +149,31 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         </form>
       </section>
 
-      <section className="search-results-section" aria-labelledby="search-results-heading">
-        <div className="search-results-heading">
+      <section className={styles.searchResultsSection} aria-labelledby="search-results-heading">
+        <div className={styles.searchResultsHeading}>
           <div>
             <p className="eyebrow">ARCHIVE INDEX</p>
             <h2 id="search-results-heading">
               {query || hasActiveFilters ? "Search results" : "Browse the archive"}
             </h2>
           </div>
-          <p className="search-result-count">
+          <p className={styles.searchResultCount}>
             <strong>{results.length.toString().padStart(2, "0")}</strong>
             <span>{results.length === 1 ? "matching record" : "matching records"}</span>
           </p>
         </div>
 
         {results.length > 0 ? (
-          <div className="search-results-list">
+          <div className={styles.searchResultsList}>
             {results.map((record) => (
-              <article className="search-result" key={record.id}>
-                <div className="search-result-topline">
-                  <span className="search-result-type">{record.contentType}</span>
+              <article className={styles.searchResult} key={record.id}>
+                <div className={styles.searchResultTopline}>
+                  <span className={styles.searchResultType}>{record.contentType}</span>
                   <span className="record-id">{record.id}</span>
                 </div>
                 <h3><Link href={record.href}>{record.title}</Link></h3>
-                <p className="search-result-summary">{record.summary}</p>
-                <div className="search-result-details">
+                <p className={styles.searchResultSummary}>{record.summary}</p>
+                <div className={styles.searchResultDetails}>
                   {record.phase ? (
                     <Link href={record.phase.href}>
                       {record.phase.code} · {record.phase.title}
@@ -189,17 +189,12 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                   {record.reproducibility ? (
                     <span>{record.reproducibility}</span>
                   ) : null}
-                  {record.relatedResearchHref && record.relatedResearchLabel ? (
-                    <Link href={record.relatedResearchHref}>
-                      Related research: {record.relatedResearchLabel}
-                    </Link>
-                  ) : null}
                 </div>
               </article>
             ))}
           </div>
         ) : (
-          <div className="search-empty-state" role="status">
+          <div className={styles.searchEmptyState} role="status">
             <p className="eyebrow">NO MATCHES</p>
             <h3>No archive records match this search.</h3>
             <p>
@@ -213,7 +208,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         )}
       </section>
 
-      <aside className="search-scope-note">
+      <aside className={styles.searchScopeNote}>
         <strong>WHAT IS INDEXED</strong>
         <p>
           Search covers public record identifiers, titles, summaries, curated
