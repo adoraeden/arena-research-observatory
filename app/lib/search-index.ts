@@ -32,8 +32,6 @@ export type SearchRecord = {
   methods: string[];
   status: string[];
   reproducibility?: string;
-  relatedResearchHref?: string;
-  relatedResearchLabel?: string;
 };
 
 const experimentMethods: Record<string, string[]> = {
@@ -198,8 +196,6 @@ const experimentSearchRecords: SearchRecord[] = experimentRecords.map((record) =
     methods: experimentMethods[record.slug] ?? [],
     status: ["Unpublished evidence"],
     reproducibility: record.reproducibility,
-    relatedResearchHref: `/research/${area.slug}`,
-    relatedResearchLabel: `${area.phase} · ${area.phaseName}`,
   };
 });
 
@@ -243,8 +239,6 @@ const publicationSearchRecords: SearchRecord[] = publicationCandidates.map((publ
             slug: area.slug,
             href: `/research/${area.slug}`,
           },
-          relatedResearchHref: `/research/${area.slug}`,
-          relatedResearchLabel: `${area.phase} · ${area.phaseName}`,
         }
       : {}),
     methods,
@@ -270,8 +264,8 @@ const plannedPhaseRecords: SearchRecord[] = plannedRoadmapPhases.map((phase) => 
   status: ["Planned"],
 }));
 
-// This compact index is assembled from the validated, source-controlled
-// metadata registries at build time. Only explicitly selected public fields
+// This compact index is assembled from the source-controlled metadata
+// registries during the Next.js build. Only explicitly selected public fields
 // enter the index; evidence paths and Markdown bodies are never imported.
 export const searchIndex: SearchRecord[] = [
   ...areaRecords,
@@ -286,6 +280,38 @@ export const searchContentTypes: SearchContentType[] = [
   "Publication candidate",
   "Planned phase",
 ];
+
+function validateSearchIndex(records: SearchRecord[]): void {
+  const ids = new Set<string>();
+  for (const record of records) {
+    if (ids.has(record.id)) {
+      throw new Error(`Duplicate search record ID: ${record.id}`);
+    }
+    ids.add(record.id);
+
+    if (!record.href.startsWith("/") || record.href.startsWith("//")) {
+      throw new Error(`Search record ${record.id} has an invalid local route.`);
+    }
+    if (
+      /(?:^|\/)(?:evidence|checkpoints|results)(?:\/|$)|\.npz\b/i.test(
+        [record.href, record.summary, ...record.tags].join(" "),
+      )
+    ) {
+      throw new Error(`Search record ${record.id} contains a restricted path or artifact reference.`);
+    }
+    if (record.contentType === "Planned phase" && !record.status.includes("Planned")) {
+      throw new Error(`Planned phase ${record.id} must retain its Planned status.`);
+    }
+    if (
+      record.contentType === "Publication candidate" &&
+      !record.status.includes("Not published")
+    ) {
+      throw new Error(`Publication candidate ${record.id} must remain labelled Not published.`);
+    }
+  }
+}
+
+validateSearchIndex(searchIndex);
 
 export type SearchFilters = {
   type?: string;
@@ -311,10 +337,7 @@ export function getSearchFacets(records: SearchRecord[] = searchIndex): SearchFa
 
   for (const record of records) {
     if (record.phase) {
-      areas.set(
-        record.phase.slug,
-        `${record.phase.code} · ${record.phase.title}`,
-      );
+      areas.set(record.phase.slug, `${record.phase.code} · ${record.phase.title}`);
     }
     record.methods.forEach((method) => methods.add(method));
     record.status.forEach((status) => statuses.add(status));
