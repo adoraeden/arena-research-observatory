@@ -44,12 +44,12 @@ R0.2 and R0.3 remain in progress because artifact-level hashes, historical run-t
 ## R0.5 completion criteria
 
 - [x] The information architecture and primary navigation are approved.
-- [ ] Page responsibilities and content hierarchy are clear enough to wireframe and implement.
-- [ ] Research entities and their relationships are defined without conflating experiment records, runs, results and publications.
-- [ ] The visual direction is defined, including typography, colour, page composition, responsive behaviour and accessibility requirements.
-- [ ] The technical recommendation is justified and avoids unnecessary backend complexity.
-- [ ] R1 implementation sequence and acceptance gates are agreed.
-- [ ] R0.2/R0.3 limitations remain explicit in the final foundation review.
+- [x] Page responsibilities and content hierarchy are clear enough to wireframe and implement.
+- [x] Research entities and their relationships are defined without conflating experiment records, runs, results and publications.
+- [x] The visual direction is defined, including typography, colour, page composition, responsive behaviour and accessibility requirements.
+- [x] The technical recommendation is justified and avoids unnecessary backend complexity.
+- [x] R1 implementation sequence and acceptance gates are agreed.
+- [x] R0.2/R0.3 limitations remain explicit in the final foundation review.
 
 **Review outcome:** R0.5 was approved in the R0 Final Foundation Review. The next authorised step is R1.1 — Application Foundation.
 
