@@ -2433,3 +2433,13 @@ button {
     transform: none;
   }
 }
+
+
+.about-roadmap > .text-link {
+  display: inline-block;
+  margin-top: 18px;
+}
+
+.about-planned-roadmap {
+  margin-top: 22px;
+}
