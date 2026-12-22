@@ -71,6 +71,8 @@ R0.1 has a repository-level inventory in [ARENA Research Inventory](../evidence/
 
 The current source/test inventory is now recorded in [ARENA Source, Test & Artifact Map](../evidence/arena-source-map.md). It maps the inspected M86 source tree and phase-level test families; per-milestone commit-patch attribution remains open.
 
+R0.2 has begun with the [ARENA Evidence Ledger & Provenance Register](../evidence/arena-evidence-ledger.md), consolidating Phase 8 experiment status, source anchors, artifact availability, validation scope and provenance gaps. R0.2 remains in progress pending artifact manifests and cross-record review.
+
 ## R0.1 next steps
 
 1. Verify the current ARENA repository state and authoritative roadmap.
