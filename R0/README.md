@@ -71,7 +71,7 @@ R0.1 has a repository-level inventory in [ARENA Research Inventory](../evidence/
 
 R0.2 has begun with the [ARENA Evidence Ledger & Provenance Register](../evidence/arena-evidence-ledger.md), consolidating Phase 8 experiment status, source anchors, artifact availability, validation scope and provenance gaps. R0.2 remains in progress: Phase 8 evidence records are consolidated, while artifact hashes, historical source-to-output lineage and final cross-record consistency review remain open.
 
-R0.3 has begun with the [Phase 8 Reproducibility Audit](../evidence/phase-8-reproducibility-audit.md), covering configuration completeness, source linkage, artifact availability, validation scope and independent-rerun gaps for M79–M86. It defines a manifest specification for future runs. No historical experiment was rerun.
+R0.3 has a [Phase 8 Reproducibility Audit](../evidence/phase-8-reproducibility-audit.md) covering configuration completeness, source linkage, artifact availability, validation scope and independent-rerun gaps for M79–M86. The audit now assigns conservative evidence levels: all four investigation groups are R1 — Configured; partial source anchors do not meet the complete R2 execution/environment requirement. It also distinguishes the two historical M83 file hashes from a complete R3 artifact-verifiable bundle. A reusable manifest specification is defined. No historical experiment or full test suite was rerun. R0.3 remains in progress pending artifact-level verification and final cross-record review.
 
 ## R0.1 completion boundary
 
