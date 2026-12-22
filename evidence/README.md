@@ -47,25 +47,26 @@ Multiple statuses may apply to a record. State limitations and outstanding verif
 
 | Record ID | Investigation | ARENA milestone | Status | Primary record |
 |---|---|---|---|---|
+| [ARENA-P8-M82](experiments/ARENA-P8-M82.md) | Learning from demonstrations and supervised imitation training | Phase 8, M82 | Implemented; tested; experimentally evaluated; provenance-qualified; unpublished | [Open evidence record](experiments/ARENA-P8-M82.md) |
 | [ARENA-P8-M83](experiments/ARENA-P8-M83.md) | Imitation policy simulation evaluation | Phase 8, M83 | Experimentally evaluated; evidence-reconciled; unpublished | [Open evidence record](experiments/ARENA-P8-M83.md) |
 
 ## Research relationships
 
 ### Imitation Learning Investigation
 
-The current documented relationship is:
+The documented relationship is:
 
 ```text
 M82 — Learning from Demonstrations
   ├── Teacher policy and demonstration dataset
   ├── Feature representation
   ├── Supervised neural-network training
-  ├── Weight initialisation and class-imbalance investigations
-  └── Trained checkpoint
+  ├── Xavier initialisation and class-imbalance investigations
+  └── Trained checkpoint(s)
           |
           v
 M83 — Simulation Evaluation
-  ├── Rule-based teacher comparison
+  ├── Xavier-named checkpoint evaluated against RuleBasedPolicy
   ├── Paired initial scenarios
   ├── Five seed groups
   ├── Resource collection, energy, survival, and fitness
@@ -76,7 +77,9 @@ Proposed combined publication:
 “Imitation Learning in ARENA: From Demonstrations to Behaviour”
 ```
 
-M82 is identified here as the upstream training investigation because its committed runner specifies the checkpoint filename consumed by M83. The exact historical checkpoint-to-training-run identity remains not independently established; see the M83 record for the detailed provenance boundary. A dedicated M82 evidence record has not yet been added.
+M82 is the upstream training investigation. Its committed Xavier runner specifies the checkpoint filename consumed by M83. The M82 record documents multiple training variants and distinguishes teacher-label metrics from simulation behaviour.
+
+The exact historical checkpoint-to-training-run identity for the M83 checkpoint remains not independently established; see the M83 record for the detailed provenance boundary. M83 evaluates the Xavier-named checkpoint only, not the baseline or weighting variants.
 
 ## Adding future records
 
@@ -91,4 +94,4 @@ When a new investigation is ready to enter the inventory:
 
 ## Current inventory scope
 
-This is the initial evidence inventory. It currently indexes M83 only. It is not a complete catalogue of ARENA milestones, experiments, datasets, or publications. Additional records should be added only after their evidence has been inspected and their status accurately established.
+This is the initial evidence inventory. It currently indexes M82 and M83 only. It is not a complete catalogue of ARENA milestones, experiments, datasets, or publications. Additional records should be added only after their evidence has been inspected and their status accurately established.
