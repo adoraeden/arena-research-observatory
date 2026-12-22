@@ -96,7 +96,7 @@ These are structural wireframe descriptions, not finished visual mockups.
     ├─────────────────────────────────────────────────────────────────┤
     │ RESEARCH OBSERVATORY                                             │
     │                                                                  │
-    │ How do adaptive agents learn, decide and survive in changing    │
+    │ Studying how agents learn, decide and adapt in changing            │
     │ artificial-life environments?                                   │
     │ A short, precise explanation of ARENA and the research archive.  │
     │ [Explore research]  [Browse experiments]                         │
@@ -114,7 +114,7 @@ These are structural wireframe descriptions, not finished visual mockups.
     │ Research principles · reproducibility · about                   │
     └─────────────────────────────────────────────────────────────────┘
 
-Use the hero to communicate the research question, not to show a fake dashboard summary. The illustration may be a carefully labelled simulation still, system diagram or abstract scientific motif.
+The headline in this sketch is a project-level positioning statement, not a formal experimental research question. Use the hero to communicate the research purpose, not to show a fake dashboard summary. The illustration may be a carefully labelled simulation still, system diagram or abstract scientific motif.
 
 ### 6.2 Explore Research
 
