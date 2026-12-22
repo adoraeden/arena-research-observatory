@@ -50,12 +50,13 @@ export default async function ResearchAreaPage({ params }: ResearchAreaPageProps
     return record;
   });
 
-  const unassignedRecords = experimentRecords.filter(
-    (record) => !researchAreas.some((item) => item.slug === record.researchAreaSlug),
-  );
-  if (unassignedRecords.length > 0) {
+  const invalidAreaRelationships = experimentRecords.filter((record) => {
+    const owningArea = researchAreas.find((item) => item.slug === record.researchAreaSlug);
+    return !owningArea || !owningArea.recordSlugs.includes(record.slug);
+  });
+  if (invalidAreaRelationships.length > 0) {
     throw new Error(
-      `Experiment records reference unknown research areas: ${unassignedRecords.map((record) => record.id).join(", ")}.`,
+      `Experiment records have missing or inconsistent research-area links: ${invalidAreaRelationships.map((record) => record.id).join(", ")}.`,
     );
   }
 
