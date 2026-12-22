@@ -6,6 +6,7 @@ export type ExperimentRecord = {
   description: string;
   reproducibility: "R1 — Configured";
   evidencePath: string;
+  researchAreaSlug: string;
   relatedRecordSlugs: string[];
 };
 
@@ -19,6 +20,7 @@ export const experimentRecords: ExperimentRecord[] = [
       "A controlled 2–16–1 NumPy network study on a synthetic nested-tanh function, covering learning curves, a one-seed learning-rate comparison and a five-seed comparison.",
     reproducibility: "R1 — Configured",
     evidencePath: "evidence/experiments/ARENA-P8-M79-M81.md",
+    researchAreaSlug: "p8-learning-systems",
     relatedRecordSlugs: [],
   },
   {
@@ -30,6 +32,7 @@ export const experimentRecords: ExperimentRecord[] = [
       "A RuleBasedPolicy demonstration dataset and supervised 11–16–4 policy network. The primary target is teacher-label agreement. The M82 training/evaluation split uses variations of the same controlled scenario templates.",
     reproducibility: "R1 — Configured",
     evidencePath: "evidence/experiments/ARENA-P8-M82.md",
+    researchAreaSlug: "p8-learning-systems",
     relatedRecordSlugs: ["arena-p8-m83"],
   },
   {
@@ -41,6 +44,7 @@ export const experimentRecords: ExperimentRecord[] = [
       "A paired simulation evaluation of an imitation-trained policy against RuleBasedPolicy across five seed groups. The evidence is limited to one scenario family and short episodes, with no independent rerun.",
     reproducibility: "R1 — Configured",
     evidencePath: "evidence/experiments/ARENA-P8-M83.md",
+    researchAreaSlug: "p8-learning-systems",
     relatedRecordSlugs: ["arena-p8-m82"],
   },
   {
@@ -52,6 +56,7 @@ export const experimentRecords: ExperimentRecord[] = [
       "Tabular Q-learning connected to fixed-step simulation. Recovered training outputs across 500 episodes were numerically reconciled; exploration remained active and no frozen greedy-policy evaluation was conducted.",
     reproducibility: "R1 — Configured",
     evidencePath: "evidence/experiments/ARENA-P8-M84-M86.md",
+    researchAreaSlug: "p8-learning-systems",
     relatedRecordSlugs: [],
   },
 ];
