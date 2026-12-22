@@ -88,7 +88,7 @@ export default async function PublicationDetailPage({ params }: PublicationPageP
             <p className="eyebrow">EVIDENCE QUALIFICATION</p>
             <p>{publication.qualification}</p>
             <p>
-              R1 — Configured indicates that the investigation's configuration
+              R1 — Configured indicates that the investigation&apos;s configuration
               is documented at the level established by the current audit. It
               does not imply complete artifact verification or independent
               reproduction.
@@ -138,7 +138,7 @@ export default async function PublicationDetailPage({ params }: PublicationPageP
             </div>
           </dl>
           <p className="sidebar-muted">
-            The publication register is the source for this candidate's current
+            The publication register is the source for this candidate&apos;s current
             status. It will change only through a reviewed content update.
           </p>
         </aside>
