@@ -167,7 +167,7 @@ A stronger follow-up should evaluate a frozen greedy policy (epsilon = 0, no Q-t
 
 ## 8. Validation and provenance
 
-The M84, M85 and M86 commits add implementation and test files. The Phase 8 audit inspected their source and test presence but did not execute the test suite or training runner. The present evidence reconciliation did not rerun the training experiment or test suite.
+The M84, M85 and M86 commits add implementation and test files, including `tests/test_reinforcement_learning.py` and `tests/test_q_learning_experiment.py`. The Phase 8 audit inspected their source and test presence but did not execute the test suite or training runner. The [source/test map](../arena-source-map.md) and [milestone commit map](../arena-milestone-commit-map.md) provide subsystem and historical patch-level traceability. The present evidence reconciliation did not rerun the training experiment or test suite.
 
 The M86 source commit is known, but the exact source revision used to generate the historical local artifacts has not been independently established. The recovered artifacts were in an ignored local results directory and were not committed to the ARENA engine repository during this audit. Artifact hashes and a cryptographically verifiable run manifest have not yet been added to this record.
 
