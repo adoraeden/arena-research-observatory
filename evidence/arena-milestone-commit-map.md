@@ -46,7 +46,7 @@
 
 1. **M01–M06:** The milestone-labelled commit search used for this pass returned no matching records for these milestones. This is not proof that no relevant commits exist; earlier work may use different commit subjects or precede the milestone naming convention. Recover from repository history and contemporaneous records before assigning provenance.
 2. **M25:** Two distinct commits carry the same Phase 2 M25 subject. Both are preserved as M25-A and M25-B here; the project catalogue should not collapse them into one commit.
-3. **Phase labels:** The commit subjects for M16–M20 label them Phase 1, while the authoritative current roadmap assigns the associated evolutionary foundations to later phases. Likewise, M38–M40 commit subjects label Phase 4 while the authoritative roadmap assigns M31–M40 to Phase 3. The roadmap is used for current phase organisation; original commit subjects remain unchanged.
+3. **Phase labels:** M16–M20 commit subjects label them Phase 1, consistent with the authoritative current roadmap's M01–M20 Phase 1 grouping. M38–M40 commit subjects label them Phase 4 while the authoritative roadmap assigns M31–M40 to Phase 3. The roadmap is used for current phase organisation; original commit subjects remain unchanged.
 4. **M46 and M49:** No corresponding milestone-labelled commits were returned in the inspected search results. Their known scope comes from established project continuity (M46 aging/lifespan; M49 reproduction), not a verified milestone-specific commit in this pass.
 5. **Coverage:** This document currently records the inspected M07–M30 tranche. Later milestones must be added from their individual commit patches before the milestone-to-source/test map can be considered complete.
 
