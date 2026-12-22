@@ -124,3 +124,8 @@ The [ARENA Source, Test & Artifact Map](./arena-source-map.md) connects the curr
 ## Current inventory scope
 
 This is an initial evidence inventory, not a complete catalogue of all ARENA milestones, experiments, datasets or publications. It currently indexes four Phase 8 evidence records covering M79–M86; the separate Phase 8 audit describes the broader M68–M86 scope. Additional records should be added only after their evidence has been inspected and their status accurately established.
+
+
+## Milestone commit traceability
+
+The [ARENA Milestone Commit-to-Source/Test Traceability Map](arena-milestone-commit-map.md) records the first inspected tranche of milestone-labelled commit patches (M07–M30), including changed source and test files, duplicate M25 history and explicit provenance gaps. It is a partial map; later milestones and older non-labelled history remain to be inspected.
