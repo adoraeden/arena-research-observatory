@@ -6,6 +6,7 @@ export type ExperimentRecord = {
   description: string;
   reproducibility: "R1 — Configured";
   evidencePath: string;
+  relatedRecordSlugs: string[];
 };
 
 export const experimentRecords: ExperimentRecord[] = [
@@ -18,6 +19,7 @@ export const experimentRecords: ExperimentRecord[] = [
       "A controlled 2–16–1 NumPy network study on a synthetic nested-tanh function, covering learning curves, a one-seed learning-rate comparison and a five-seed comparison.",
     reproducibility: "R1 — Configured",
     evidencePath: "evidence/experiments/ARENA-P8-M79-M81.md",
+    relatedRecordSlugs: [],
   },
   {
     id: "ARENA-P8-M82",
@@ -28,6 +30,7 @@ export const experimentRecords: ExperimentRecord[] = [
       "A RuleBasedPolicy demonstration dataset and supervised 11–16–4 policy network. The primary target is teacher-label agreement. The M82 training/evaluation split uses variations of the same controlled scenario templates.",
     reproducibility: "R1 — Configured",
     evidencePath: "evidence/experiments/ARENA-P8-M82.md",
+    relatedRecordSlugs: ["arena-p8-m83"],
   },
   {
     id: "ARENA-P8-M83",
@@ -38,6 +41,7 @@ export const experimentRecords: ExperimentRecord[] = [
       "A paired simulation evaluation of an imitation-trained policy against RuleBasedPolicy across five seed groups. The evidence is limited to one scenario family and short episodes, with no independent rerun.",
     reproducibility: "R1 — Configured",
     evidencePath: "evidence/experiments/ARENA-P8-M83.md",
+    relatedRecordSlugs: ["arena-p8-m82"],
   },
   {
     id: "ARENA-P8-M84-M86",
@@ -48,6 +52,7 @@ export const experimentRecords: ExperimentRecord[] = [
       "Tabular Q-learning connected to fixed-step simulation. Recovered training outputs across 500 episodes were numerically reconciled; exploration remained active and no frozen greedy-policy evaluation was conducted.",
     reproducibility: "R1 — Configured",
     evidencePath: "evidence/experiments/ARENA-P8-M84-M86.md",
+    relatedRecordSlugs: [],
   },
 ];
 
@@ -58,6 +63,7 @@ export type PublicationCandidate = {
   status: string;
   qualification: string;
   reproducibility: "R1 — Configured";
+  relatedExperimentSlugs: string[];
 };
 
 export const publicationCandidates: PublicationCandidate[] = [
@@ -69,6 +75,7 @@ export const publicationCandidates: PublicationCandidate[] = [
     qualification:
       "A narrow synthetic task and small seed sample. It is not a benchmark of general AI capability or agent behaviour.",
     reproducibility: "R1 — Configured",
+    relatedExperimentSlugs: ["arena-p8-m79-m81"],
   },
   {
     id: "ARENA-RP-02",
@@ -78,6 +85,7 @@ export const publicationCandidates: PublicationCandidate[] = [
     qualification:
       "Checkpoint-to-run provenance is not independently established; evaluation uses one scenario family and short episodes.",
     reproducibility: "R1 — Configured",
+    relatedExperimentSlugs: ["arena-p8-m82", "arena-p8-m83"],
   },
   {
     id: "ARENA-RP-03",
@@ -87,6 +95,7 @@ export const publicationCandidates: PublicationCandidate[] = [
     qualification:
       "Recovered training outputs were internally reconciled, not independently rerun. No frozen greedy-policy evaluation or matched baseline exists.",
     reproducibility: "R1 — Configured",
+    relatedExperimentSlugs: ["arena-p8-m84-m86"],
   },
 ];
 
