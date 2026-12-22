@@ -3,7 +3,7 @@
 **Observatory stage:** R0.3 — Reproducibility audit  
 **Scope:** M79–M86  
 **Engine source reference:** `57d62f3468de01b2077986f042fef8b4356a9282`  
-**Audit status:** Initial reproducibility assessment; no experiments or full test suite rerun as part of this audit.
+**Audit status:** Reproducibility levels assessed against the available evidence; artifact-level verification remains incomplete. No experiments or full test suite were rerun as part of this audit.
 
 ## 1. Purpose
 
@@ -39,6 +39,20 @@ A level is not awarded merely because a document lists its requirements. This au
 | **M82** imitation training | Dataset seed 42; network seed 123; shuffle seed 456; 11–16–4; LR .05; 10 epochs; 50,400 train / 25,200 eval | M82 commit `99a12ce45235e896a4c473ff8ca162e202beeba2`; multiple runners and source modules | Local ignored reports/checkpoints described in evidence record | Source/tests inspected; local reports/checkpoints inspected; no independent rerun | Exact artifact-to-run linkage incomplete; ordinary class-weighted generating version unknown; no complete immutable dataset bundle or run manifest |
 | **M83** imitation policy evaluation | Five seeds; 10 episodes per seed per policy; 5 agents, 3 resources; 10 s; dt 1/60; Xavier-named 11–16–4 checkpoint | Evaluation commit `a93931f98788a1878d6b20767efb81653e41f52d`; training commit `99a12ce45235e896a4c473ff8ca162e202beeba2` | Local seed reports, aggregate, analysis and plots; checkpoint/report hashes are recorded in M83 evidence record | Targeted test commands and Ruff checks recorded; seed-level and aggregate outputs reconciled; no independent experiment rerun | Checkpoint has no embedded run/source identity; exact historical producing revision not independently proven; environment manifest absent |
 | **M84–M86** tabular Q-learning | Five seeds × 100 episodes; one agent, three resources, 600 steps, dt 1/60; epsilon 1.0→minimum .05, decay .99; learning rate .1; discount .99 | M84, M85 and M86 commits recorded; source, runner, analysis and tests inspected | Five per-seed JSONs, aggregate JSON, analysis JSON/Markdown, two charts recovered from local ignored directory | 500 episodes × seven fields reconciled; stage and block statistics independently recalculated; no fresh training rerun | Artifact hashes absent; exact generating source revision not established; no run manifest; no Q-table snapshot; no frozen greedy-policy evaluation |
+
+
+## 3.1 Current evidence level assessment
+
+The levels below describe the strongest level fully supported by the evidence currently recorded, not the level that a future run could reach. Partial source linkage is noted separately; it does not satisfy every requirement of the next level.
+
+| Investigation | Highest fully supported level | Evidence supporting the assessment | Missing evidence for the next level |
+|---|---|---|---|
+| **M79–M81** | **R1 — Configured** | Architecture, task, sample counts, learning rates and seed configurations are documented; source modules, runners and tracked reports are identified. | A complete execution record tying an exact command, clean/dirty source revision, Python/platform and dependency snapshot to each reported run. Raw machine-readable per-run outputs are not preserved as a complete immutable bundle. |
+| **M82** | **R1 — Configured** | Dataset, network and shuffle seeds, architecture, training settings, data dimensions, class counts and relevant source commit are documented. | Exact generating script/version for every training variant, immutable dataset/checkpoint/report bundle, per-run manifest, dependency/environment record and cryptographic artifact inventory. |
+| **M83** | **R1 — Configured** | Evaluation and training source commits, scenario settings, seed groups, episode counts, local reports and checkpoint are documented; report summaries were reconciled. | A manifest binding the checkpoint to its exact training run and source revision, plus environment/command metadata and hashes for the complete evaluation output bundle. |
+| **M84–M86** | **R1 — Configured** | State/reward design, Q-learning settings, five seeds, 500-episode configuration, source commits and recovered episode-level outputs are documented; saved summaries were recalculated and reconciled. | Exact source revision and working-tree state that generated the ignored outputs, run manifest, artifact hashes, dependency/environment record and Q-table snapshot. |
+
+**Interpretation:** all four investigation groups are at R1 on a strict reading of the published level definitions. M79–M81, M83 and M84–M86 have meaningful source/runner anchors, but none has a complete execution-and-environment record that justifies awarding R2. M83 has two recorded file hashes, but that alone does not make its entire output bundle R3 artifact-verifiable.
 
 ## 4. Experiment-specific findings
 
@@ -79,6 +93,10 @@ Create a versioned run manifest for future executions, including exact command, 
 For future runs, save an immutable run manifest beside each report and checkpoint. Include dataset hash, script path, source commit, seed values, architecture, hyperparameters, class weights, metric definitions and artifact hashes. Do not retroactively assert unknown metadata for historical files.
 
 ### 4.3 M83: imitation policy evaluation
+
+**Recorded artifact hashes**
+
+The M83 evidence record contains SHA-256 values for the local Xavier checkpoint (`3ADCF45365E98F05FB06CCC3DF10040818E6BF303C83B2C1C099D4C23C62DC6B`) and its training report (`E71B227E7760BADD246D71EFBB7CA2720EB89CFF225799695EBF4F49A42FF5BA`). These identify the inspected file bytes as recorded in that historical evidence record. They do not prove when the files were generated, which exact source revision produced them, or that all evaluation outputs belong to the same run. The audit did not recompute these hashes.
 
 **Strengths**
 - The evaluation commit and training commit are identified.
@@ -178,6 +196,7 @@ Before a future experiment is considered ready for publication:
 |---|---|---|---|
 | **P0** | Preserve historical reports/checkpoints and avoid overwriting | Protects existing evidence | M79–M86 |
 | **P0** | Record hashes for recovered M86 outputs if the original files remain available | Adds byte-level identity without claiming historical provenance | M86 |
+| **P0** | Recompute and manifest M83 checkpoint/report hashes if the exact local files remain available; extend to the complete evaluation bundle | Confirms present file identity and improves bundle integrity without retroactively proving run lineage | M83 |
 | **P0** | Keep the M82/M83 checkpoint provenance qualification visible | Prevents unsupported source-to-checkpoint claims | M82–M83 |
 | **P1** | Add manifest generation to future experiment runners | Makes future runs traceable | New experiments |
 | **P1** | Persist Q-table snapshots for future RL evaluation | Enables frozen-policy evaluation | Follow-up to M86 |
@@ -199,10 +218,10 @@ Before a future experiment is considered ready for publication:
 R0.3 can close when:
 
 1. Each experiment record has a reproducibility level supported by evidence.
-2. Existing artifact hashes are recorded where the exact files are available.
+2. Existing artifact hashes are recorded where the exact files are available, and the M83 hashes are rechecked against the exact files if they remain accessible.
 3. Historical provenance gaps remain explicit.
 4. A reusable run-manifest specification is adopted.
 5. Follow-up experiments are clearly separated from historical results.
 6. The publication register reflects the actual reproducibility status.
 
-**Current status: In progress.** Initial Phase 8 reproducibility findings and a future-run manifest specification are documented. Historical artifact hashing and cross-record consistency checks remain outstanding.
+**Current status: In progress.** The four investigation groups have been assessed conservatively at R1 — Configured; source/runner anchors and partial artifact evidence are documented without overstating R2 or R3. The M83 record contains two historical SHA-256 values, but this audit did not recompute them and they do not establish complete bundle provenance. M86 artifact hashes, exact historical source-to-output linkage, complete artifact manifests and final cross-record consistency remain outstanding. No experiment or test suite was rerun.
