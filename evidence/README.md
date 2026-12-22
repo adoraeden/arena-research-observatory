@@ -54,6 +54,10 @@ Multiple statuses may apply to a record. “Evidence-reconciled” does not mean
 
 The [ARENA Evidence Ledger & Provenance Register](arena-evidence-ledger.md) consolidates evidence status, source anchors, artifact availability, validation scope and unresolved provenance across M79–M86. It does not replace the individual experiment records.
 
+## Reproducibility audit
+
+The [Phase 8 reproducibility audit](phase-8-reproducibility-audit.md) assesses configuration completeness, source linkage, artifact availability, validation scope and independent-rerun gaps for M79–M86. It also defines a future-run manifest specification; it does not claim that historical experiments were rerun.
+
 ## Phase 8 audit
 
 The [Phase 8 research audit](phase-8-audit.md) covers M68–M86, including the supervised-learning foundations, the imitation-learning investigation, and the tabular reinforcement-learning implementation.
