@@ -136,8 +136,8 @@ Use the following labels consistently in the Observatory:
 
 1. **M01–M06:** no milestone-specific titles or source mapping are established by the inspected milestone-labelled history. Recover original notes, old repository snapshots or early commit history before filling this gap.
 2. **M46 and M49:** lifecycle scopes are recorded from established project continuity, but exact milestone commit provenance remains unresolved.
-3. **M25:** two milestone-labelled commits share the same identifier. Preserve both and determine their distinct changed-file contributions in the detailed commit-patch audit.
-4. **P1–P7 historical mapping:** current source/test ownership is mapped by subsystem and milestone range. A milestone-by-milestone changed-file/test attribution pass remains outstanding.
+3. **M25:** two milestone-labelled commits share the same identifier. Their distinct changed-file contributions are recorded separately as M25-A and M25-B in the commit map.
+4. **Patch-level boundary:** the companion commit map records changed-file attribution for milestone-labelled commits M07–M45, M47–M48 and M50–M86. It does not prove test execution, complete line-level authorship, or current runtime call order.
 5. **Phase labels:** historical subjects for M38–M40 differ from the authoritative roadmap grouping. The Observatory uses the roadmap for phase navigation and preserves original subjects as history.
 6. **Ignored experiment artifacts:** local checkpoints and reports may exist outside the tracked tree. Their provenance, hashes and exact source revision must be recorded individually before publication use.
 7. **README discrepancy:** the ARENA README at the inspected revision contains older Phase 8 status language. The discrepancy is documented; this Observatory inventory does not modify the engine repository.
@@ -152,4 +152,4 @@ Use the following labels consistently in the Observatory:
 - Review diagrams against implementation call order before presenting them as code-level specifications.
 - Close R0.1 only after the inventory and its unresolved gaps have been reviewed.
 
-**R0.1 status: In progress.** The current source tree and major test families are mapped. Historical per-milestone attribution and remaining provenance gaps are still open.
+**R0.1 status: In progress.** The current source tree and major test families are mapped, and the companion [milestone commit map](./arena-milestone-commit-map.md) records patch-level changed-file attribution for milestone-labelled commits M07–M45, M47–M48 and M50–M86. M01–M06 numbered identities and M46/M49 milestone-specific provenance remain unresolved. Experiment artifact linkage and diagram/code-level review remain open.
