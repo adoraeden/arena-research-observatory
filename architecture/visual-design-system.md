@@ -97,7 +97,7 @@ These are structural wireframe descriptions, not finished visual mockups.
     │ RESEARCH OBSERVATORY                                             │
     │                                                                  │
     │ Studying how agents learn, decide and adapt in changing            │
-    │ artificial-life environments?                                   │
+    │ artificial-life environments.                                  │                                   │
     │ A short, precise explanation of ARENA and the research archive.  │
     │ [Explore research]  [Browse experiments]                         │
     │                                                                  │
@@ -109,7 +109,7 @@ These are structural wireframe descriptions, not finished visual mockups.
     │ RESEARCH AREAS                RECENT RECORDS                     │
     │ Compact topic index           M79–M81 / M82 / M83 / M84–M86      │
     ├─────────────────────────────────────────────────────────────────┤
-    │ FINDINGS UNDER EXAMINATION  |  RESEARCH PUBLICATIONS             │
+    │ EVIDENCE & OPEN QUESTIONS      |  RESEARCH PUBLICATIONS             │
     ├─────────────────────────────────────────────────────────────────┤
     │ Research principles · reproducibility · about                   │
     └─────────────────────────────────────────────────────────────────┘
