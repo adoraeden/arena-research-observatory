@@ -89,3 +89,58 @@ M46 and M49 remain deliberately unmapped: their scopes are known from project co
 - M51–M86 still require their patch-level rows in this document.
 - M01–M06 still require recovery from non-milestone-labelled history or contemporaneous records.
 - Exact changed-file lists identify patch scope only; they do not establish test execution, current runtime behaviour, or experiment provenance.
+
+
+## Verified continuation: M51–M86
+
+Each entry below was checked against the corresponding GitHub commit metadata and changed-file list. The commit subject is preserved as recorded in ARENA history.
+
+| Milestone | Commit subject | Commit | Changed files |
+|---|---|---|---|
+| M51 | Phase 6 — Implement generation fitness evaluation | [70272df](https://github.com/adoraeden/ARENA/commit/70272df8dae62e6ebad8851185eb8de4f11e9f13) | `src/arena/analytics/population.py`; `tests/test_generation.py` |
+| M52 | Phase 6 — Implement tournament selection | [4be2623](https://github.com/adoraeden/ARENA/commit/4be262398ed53850f09a043b3a1cb9c866bee290) | `src/arena/evolution/selection.py`; `tests/test_selection.py` |
+| M53 | Phase 6 — Integrate Selection with Reproduction | [b8fa58a](https://github.com/adoraeden/ARENA/commit/b8fa58a3b16acbfaa02631ef9cbc42adce040d91) | `src/arena/simulation/engine.py`; `tests/test_reproduction.py` |
+| M54 | Phase 6 — Orchestrate generation cycles | [ca1cab1](https://github.com/adoraeden/ARENA/commit/ca1cab127524cdb5da4ab68335ab75642d83a102) | `src/arena/simulation/engine.py`; `tests/test_generation.py` |
+| M55 | Phase 6 — Add simulation-level random seed | [e659b5b](https://github.com/adoraeden/ARENA/commit/e659b5b0c5b73476251797d4f2debcee1b1c3cb6) | `src/arena/simulation/engine.py`; `tests/test_generation.py` |
+| M56 | Phase 6 — Compare Selection Strategies Across Generations | [279025e](https://github.com/adoraeden/ARENA/commit/279025e769bb76119978be8700a9304d88c33c22) | `src/arena/experiments/selection_comparison.py`; `src/arena/simulation/engine.py`; `tests/test_selection_comparison.py` |
+| M57 | Phase 6 — Evaluate Selection Strategies Through Simulation Episodes | [b9a025c](https://github.com/adoraeden/ARENA/commit/b9a025c3e4706915a4d494566ca23c3e1a6da3f1) | `src/arena/experiments/selection_comparison.py`; `tests/test_selection_comparison.py` |
+| M58 | Phase 7 — Build a Minimal Feedforward Neural Network | [0f963d7](https://github.com/adoraeden/ARENA/commit/0f963d7522b77c35ae9272f85ef0d686dd800273) | `src/arena/intelligence/network.py`; `tests/test_neural_network.py` |
+| M59 | Phase 7 — Implement Neural Network Genome Representation | [86cc557](https://github.com/adoraeden/ARENA/commit/86cc557a399105d3643832d3116f66dd93bc19f1) | `src/arena/intelligence/genome.py`; `tests/test_neural_network_genome.py` |
+| M60 | Phase 7 — Implement Genome Mutation | [6f1651a](https://github.com/adoraeden/ARENA/commit/6f1651a07ad6b111314aef2274eab61cf6a8679e) | `src/arena/intelligence/mutation.py`; `tests/test_neural_network_mutation.py` |
+| M61 | Phase 7 — Implement Neural Network-Based Agent Policy | [ecd774c](https://github.com/adoraeden/ARENA/commit/ecd774cd0d3f85012481d69cd8812b6fe9433815) | `src/arena/intelligence/policy.py`; `tests/test_neural_network_policy.py` |
+| M62 | Phase 7 — Integrate Neural Genomes with Agent Reproduction | [ae97d99](https://github.com/adoraeden/ARENA/commit/ae97d9962e2a1950d5627c8da39a3794d839d883) | `src/arena/agents/agent.py`; `src/arena/evolution/reproduction.py`; `tests/test_reproduction.py` |
+| M63 | Phase 7 — Integrate Individual Neural Policies into Simulation | [ffb3580](https://github.com/adoraeden/ARENA/commit/ffb3580746a33dd8145f973864544a681a2db9b9) | `src/arena/agents/agent.py`; `src/arena/simulation/engine.py`; `tests/test_simulation_integration.py` |
+| M64 | Phase 7 — Integrate Genome Mutation with Reproduction | [9ad280e](https://github.com/adoraeden/ARENA/commit/9ad280ee724611e4c13bd00345b158b69d493fdb) | `src/arena/evolution/reproduction.py`; `tests/test_reproduction.py` |
+| M65 | Phase 7 — Integrate Fitness Selection with Neural Inheritance | [da21279](https://github.com/adoraeden/ARENA/commit/da21279a37c361a62bf2cbdd08ebd8b9e5cbc7ff) | `tests/test_evolutionary_lifecycle.py` |
+| M66 | Phase 7 — Measure Neural Population Diversity | [0f0a375](https://github.com/adoraeden/ARENA/commit/0f0a375d2cb831d03ddfe9eb3e5fbf99686ee4fc) | `src/arena/analytics/population.py`; `tests/test_population_statistics.py` |
+| M67 | Phase 7 — Compare Rule-Based, Random, and Evolved Neural Agents | [40cf39d](https://github.com/adoraeden/ARENA/commit/40cf39dd8d24e27c7a9e41f90a90e8548b7d2dbc) | `src/arena/agents/decision.py`; `src/arena/agents/policy.py`; `src/arena/experiments/policy_comparison.py`; `src/arena/intelligence/policy.py`; `tests/test_decision.py`; `tests/test_neural_network_policy.py`; `tests/test_policy_comparison.py` |
+| M68 | Phase 8 — Implement Mean Squared Error Loss | [0ada45d](https://github.com/adoraeden/ARENA/commit/0ada45d2eaee4acb0a1e5c07ef3629a37d26e658) | `src/arena/intelligence/loss.py`; `tests/test_loss.py` |
+| M69 | Phase 8 — Calculate MSE Gradients | [fe7aa0c](https://github.com/adoraeden/ARENA/commit/fe7aa0c20753f13ae6d1c5a6a46be0e65828cc5d) | `src/arena/intelligence/loss.py`; `tests/test_loss.py` |
+| M70 | Phase 8 — Implement Output Layer Backpropagation | [7ca556b](https://github.com/adoraeden/ARENA/commit/7ca556bc000fb2df8f4270bc8d34070d84e7c672) | `src/arena/intelligence/backpropagation.py`; `src/arena/intelligence/network.py`; `tests/test_backpropagation.py`; `tests/test_neural_network.py` |
+| M71 | Phase 8 — Implement Hidden Layer Backpropagation | [c1832a4](https://github.com/adoraeden/ARENA/commit/c1832a4ec67940a1da2e0cb509a088d35a837093) | `src/arena/intelligence/backpropagation.py`; `tests/test_backpropagation.py` |
+| M72 | Phase 8 — Implement Gradient Descent | [d939942](https://github.com/adoraeden/ARENA/commit/d939942cd5dc356205e5e860df6a13467f4fe8f5) | `src/arena/intelligence/optimizer.py`; `tests/test_optimizer.py` |
+| M73 | Phase 8 — Connect Neural Network Training Step | [c243b8a](https://github.com/adoraeden/ARENA/commit/c243b8af5b40614a343760a64c6914288441186c) | `src/arena/intelligence/training.py`; `tests/test_training.py` |
+| M74 | Phase 8 — Implement Complete Training Loop | [ba04e56](https://github.com/adoraeden/ARENA/commit/ba04e568b422165c412bcf87d85b165ff9ddf35a) | `src/arena/intelligence/training.py`; `tests/test_training.py` |
+| M75 | Phase 8 — Implement Neural Network Evaluation | [8303b60](https://github.com/adoraeden/ARENA/commit/8303b60e6a0fad848568a5857d3c943e9ab07c4b) | `src/arena/intelligence/training.py`; `tests/test_training.py` |
+| M76 | Phase 8 — Build Reproducible Supervised Dataset | [d15e01e](https://github.com/adoraeden/ARENA/commit/d15e01e2031fff9d37081553a8c32f6fdf166d2e) | `src/arena/experiments/supervised_dataset.py`; `tests/test_supervised_dataset.py` |
+| M77 | Phase 8 — Run Controlled Supervised Learning Experiment | [0651c40](https://github.com/adoraeden/ARENA/commit/0651c40c10cdb1e3c9603f144948347a3f8c3673) | `src/arena/experiments/supervised_experiment.py`; `tests/test_supervised_experiment.py` |
+| M78 | Phase 8 — Track Training and Evaluation Loss Across Epochs | [c77b799](https://github.com/adoraeden/ARENA/commit/c77b7996aaf4f18f425cfc7aed83eb296c8e924d) | `src/arena/experiments/supervised_experiment.py`; `tests/test_supervised_experiment.py` |
+| M79 | Phase 8 — Visualize Supervised Learning Curves | [a015a77](https://github.com/adoraeden/ARENA/commit/a015a7768040daef37ed11429e88ec2cb0c404ea) | `pyproject.toml`; `src/arena/visualization/learning_curves.py`; `tests/test_learning_curves.py` |
+| M80 | Phase 8 — Compare Learning Rates in Controlled Experiments | [f42afec](https://github.com/adoraeden/ARENA/commit/f42afecdd8b0070ddb54c35e494155301e23fef0) | `results/learning_rate_comparison.md`; `results/learning_rate_comparison.png`; `scripts/run_learning_rate_comparison.py`; `src/arena/experiments/learning_rate_comparison.py`; `src/arena/visualization/learning_rate_comparison.py`; `tests/test_learning_curves.py`; `tests/test_learning_rate_comparison.py`; `tests/test_learning_rate_comparison_visualization.py` |
+| M81 | Phase 8 — Investigate Learning-Rate Robustness Across Multiple Seeds | [11fd532](https://github.com/adoraeden/ARENA/commit/11fd53283a261aa458befbe397abf7fa716e43be) | `README.md`; `results/learning_rate_robustness.md`; `results/learning_rate_robustness.png`; `scripts/run_learning_rate_robustness.py`; `src/arena/experiments/learning_rate_robustness.py`; `src/arena/visualization/learning_rate_robustness.py`; `tests/test_learning_rate_robustness.py`; `tests/test_learning_rate_robustness_visualization.py` |
+| M82 | Phase 8 — Investigate Imitation Learning | [99a12ce](https://github.com/adoraeden/ARENA/commit/99a12ce45235e896a4c473ff8ca162e202beeba2) | Seven analysis/diagnostic scripts; three training/dataset runner scripts; `src/arena/experiments/imitation_dataset.py`; `src/arena/intelligence/network.py`; `src/arena/intelligence/training.py`; `src/arena/visualization/imitation_comparison.py`; `tests/test_imitation_dataset.py`; `tests/test_training.py` |
+| M83 | Phase 8 — Evaluate Imitation Policy in Simulation | [a93931f](https://github.com/adoraeden/ARENA/commit/a93931f98788a1878d6b20767efb81653e41f52d) | `scripts/analyze_imitation_policy_evaluation.py`; `scripts/run_imitation_policy_evaluation.py`; `src/arena/experiments/imitation_policy_evaluation.py`; `tests/test_imitation_policy_analysis.py`; `tests/test_imitation_policy_evaluation.py` |
+| M84 | Phase 8 — Define the Reinforcement Learning Transition Model | [60451bf](https://github.com/adoraeden/ARENA/commit/60451bf4fbc3bfb633622679b0e01dc62ee35a54) | `src/arena/intelligence/reinforcement_learning.py`; `tests/test_reinforcement_learning.py` |
+| M85 | Phase 8 — Implement Tabular Q-Learning and Epsilon-Greedy Exploration | [52a99e3](https://github.com/adoraeden/ARENA/commit/52a99e3cd29f7987d2aa942a584810d4aff18bdc) | `src/arena/intelligence/reinforcement_learning.py`; `tests/test_reinforcement_learning.py` |
+| M86 | Phase 8 — Integrate Tabular Q-Learning with Fixed-Step Simulation Episodes | [57d62f3](https://github.com/adoraeden/ARENA/commit/57d62f3468de01b2077986f042fef8b4356a9282) | `scripts/analyze_q_learning_experiment.py`; `scripts/run_q_learning_experiment.py`; `src/arena/experiments/q_learning_experiment.py`; `tests/test_q_learning_experiment.py` |
+
+**M82 note:** the commit changes seven diagnostic/analysis scripts and three runner scripts. The compact table groups these by role to remain readable; the linked commit contains the authoritative full file list.
+
+## Coverage update and remaining work
+
+- Patch-level changed-file mapping has now been verified for milestone-labelled commits M07–M45, M47–M48 and M50–M86.
+- M46 and M49 remain milestone-provenance gaps; continuity establishes their scope, but no corresponding milestone-labelled commit was found in the searches performed.
+- M01–M06 remain unresolved as numbered milestones. Early foundational commits have been recovered separately; they are not assigned invented milestone numbers.
+- The original M07–M30 rows have also been fetched and checked against their corresponding commit metadata during this pass.
+- The map records commit patch scope, not test execution, current runtime call order, or experimental artifact provenance.
+- The exact full file list for M82 is available from its linked commit; the grouped description above is not a substitute for that metadata.
