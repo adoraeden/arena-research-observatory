@@ -69,6 +69,8 @@ The repository already contains a Phase 8 audit, four Phase 8 experiment evidenc
 
 R0.1 has a repository-level inventory in [ARENA Research Inventory](../evidence/arena-research-inventory.md) and a milestone catalogue with system diagrams and workflows in [ARENA Milestone Catalogue & System Workflows](../evidence/arena-milestone-catalogue.md). The catalogue covers M01–M86, records unresolved history explicitly, and distinguishes implementation history from experimental evidence. R0.1 is not complete: M01–M06, M46 and M49 provenance and milestone-to-source/test/artifact mapping remain to be resolved.
 
+The current source/test inventory is now recorded in [ARENA Source, Test & Artifact Map](../evidence/arena-source-map.md). It maps the inspected M86 source tree and phase-level test families; per-milestone commit-patch attribution remains open.
+
 ## R0.1 next steps
 
 1. Verify the current ARENA repository state and authoritative roadmap.
