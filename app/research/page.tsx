@@ -24,9 +24,10 @@ export default function ResearchPage() {
         <SectionHeading
           eyebrow="CURRENT EXPERIMENT EVIDENCE"
           title="Learning systems."
+          id="research-strands-title"
           description="The current experiment collection is concentrated in Phase 8. These four evidence records cover distinct learning approaches and should not be treated as one comparable benchmark."
         />
-        <div className="experiment-grid research-record-grid" id="research-strands-title">
+        <div className="experiment-grid research-record-grid">
           {experimentRecords.map((record, index) => (
             <ExperimentCard index={index} key={record.id} record={record} />
           ))}
