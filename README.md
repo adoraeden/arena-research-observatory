@@ -6,9 +6,9 @@ The Observatory documents research questions, experiment records, evidence, anal
 
 ## Current application stage
 
-R1.2 — Experiment and publication detail pages.
+R1.3 — Research-area pages and cross-linked archive.
 
-The application uses Next.js App Router, React, TypeScript and CSS. The homepage and core archive routes are in place, and the four indexed Phase 8 experiment records and three publication candidates have statically generated detail pages. Experiment evidence is rendered from the existing Markdown records under `evidence/`; the application must not invent missing runs, artifacts, findings or provenance.
+The application uses Next.js App Router, React, TypeScript and CSS. The homepage and core archive routes are in place; the eight P1–P8 research-area pages, four indexed Phase 8 experiment detail pages and three publication-candidate detail pages are statically generated. Experiment evidence is rendered from the existing Markdown records under `evidence/`. P9–P12 are shown separately as planned roadmap phases. The application must not invent missing runs, artifacts, findings or provenance.
 
 ## Requirements
 
