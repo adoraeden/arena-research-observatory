@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ExperimentCard } from "@/app/components/experiment-card";
 import { PageHeading } from "@/app/components/page-heading";
 import { SectionHeading } from "@/app/components/section-heading";
-import { experimentRecords, systemFoundations } from "@/app/lib/research-content";
+import { experimentRecords } from "@/app/lib/research-content";
+import { plannedRoadmapPhases, researchAreas } from "@/app/lib/research-areas";
+import { ResearchAreaCard } from "@/app/components/research-area-card";
 
 export const metadata: Metadata = {
   title: "Explore Research",
@@ -34,17 +36,29 @@ export default function ResearchPage() {
         </div>
       </section>
 
-      <section className="subsection" aria-labelledby="system-foundations-title">
+      <section className="subsection" aria-labelledby="research-areas-title">
         <div className="subsection-heading">
-          <h2 id="system-foundations-title">System foundations</h2>
-          <span>Roadmap context · P1–P7</span>
+          <h2 id="research-areas-title">Research and system areas</h2>
+          <span>{String(researchAreas.length).padStart(2, "0")} phase pages</span>
         </div>
         <div className="system-foundation-grid">
-          {systemFoundations.map((area) => (
-            <article className="system-foundation-card" key={area.title}>
-              <p className="record-milestones">{area.scope}</p>
-              <h3>{area.title}</h3>
-              <p>{area.note}</p>
+          {researchAreas.map((area) => (
+            <ResearchAreaCard area={area} key={area.slug} />
+          ))}
+        </div>
+      </section>
+
+      <section className="subsection planned-roadmap" aria-labelledby="planned-roadmap-title">
+        <div className="subsection-heading">
+          <h2 id="planned-roadmap-title">Planned roadmap</h2>
+          <span>P9–P12 · not yet implemented</span>
+        </div>
+        <div className="planned-roadmap-grid">
+          {plannedRoadmapPhases.map((phase) => (
+            <article className="planned-roadmap-item" key={phase.phase}>
+              <p className="record-milestones">{phase.phase} / PLANNED</p>
+              <h3>{phase.title}</h3>
+              <p>{phase.note}</p>
             </article>
           ))}
         </div>
