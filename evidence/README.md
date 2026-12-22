@@ -109,6 +109,10 @@ The [Research Publication Register](../publications/README.md) tracks candidate 
 5. Add one row to the experiment register and update research relationships.
 6. Verify relative links and confirm committed files can be retrieved.
 
+## ARENA source and test traceability
+
+The [ARENA Source, Test & Artifact Map](./arena-source-map.md) connects the current implementation tree to phase-level test families, experiment runners and tracked outputs. It explicitly distinguishes current subsystem ownership from historical milestone-to-file attribution, which remains a separate provenance task.
+
 ## Current inventory scope
 
 This is an initial evidence inventory, not a complete catalogue of all ARENA milestones, experiments, datasets or publications. It currently indexes four Phase 8 evidence records covering M79–M86; the separate Phase 8 audit describes the broader M68–M86 scope. Additional records should be added only after their evidence has been inspected and their status accurately established.
