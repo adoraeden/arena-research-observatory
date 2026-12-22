@@ -48,16 +48,9 @@ export default function PublicationsPage() {
         <p>
           A manuscript may be labelled Published only after a stable release
           exists and the register records its location, release type, date and
-          version. Read the{" "}
-          <a
-            className="inline-link"
-            href="https://github.com/adoraeden/arena-research-observatory/blob/main/publications/standards.md"
-            rel="noreferrer"
-            target="_blank"
-          >
-            publication standards
-          </a>{" "}
-          for the evidence and review requirements.
+          version. The publication framework sets the evidence, provenance
+          and review requirements that must be met before a candidate can be
+          released.
         </p>
       </aside>
     </div>
