@@ -142,7 +142,7 @@ Relevant source modules include:
 
 Relevant runners, reports and tests are present in the ARENA main-branch tree. The Phase 8 audit records the M80 and M81 milestone commit anchors and inspected report values.
 
-The repository contains automated tests for dataset reproducibility, target generation, experiment loss tracking, reproducibility, learning-rate comparison and robustness analysis. Their presence was inspected; this record does not claim a fresh test execution.
+The repository contains automated tests for dataset reproducibility, target generation, experiment loss tracking, reproducibility, learning-rate comparison and robustness analysis. The relevant test modules include `tests/test_supervised_dataset.py`, `tests/test_supervised_experiment.py`, `tests/test_learning_curves.py`, `tests/test_learning_rate_comparison.py` and `tests/test_learning_rate_robustness.py`. Their presence was inspected; this record does not claim a fresh test execution. The [source/test map](../arena-source-map.md) and [milestone commit map](../arena-milestone-commit-map.md) provide the corresponding subsystem and historical patch-level traceability.
 
 The tracked Markdown reports and figures provide repository-visible experiment evidence. This record does not claim that all raw per-run arrays or machine-readable result files are committed.
 

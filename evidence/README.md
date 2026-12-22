@@ -41,6 +41,10 @@ Do not silently modify original experiment artifacts to fit the Observatory. Pre
 
 Multiple statuses may apply to a record. “Evidence-reconciled” does not mean independently reproduced or scientifically generalisable.
 
+## Repository inventory and milestone traceability
+
+The [ARENA Research Inventory](arena-research-inventory.md) establishes the repository snapshot and research-domain coverage. The [ARENA Milestone Catalogue & System Workflows](arena-milestone-catalogue.md) records the authoritative phase/milestone grouping and distinguishes conceptual workflows from the inspected simulation sequence. The [ARENA Source, Test & Artifact Map](arena-source-map.md) maps current source/test domains and Phase 8 experiment paths. The [Milestone Commit-to-Source/Test Traceability Map](arena-milestone-commit-map.md) records verified changed-file attribution for the available milestone-labelled history, with unresolved identities stated explicitly.
+
 ## Experiment register
 
 | Record ID | Investigation | ARENA milestone | Status | Primary record |
@@ -119,11 +123,11 @@ The [Research Publication Register](../publications/README.md) tracks candidate 
 
 ## ARENA source and test traceability
 
-The [ARENA Source, Test & Artifact Map](./arena-source-map.md) connects the current implementation tree to phase-level test families, experiment runners and tracked outputs. It explicitly distinguishes current subsystem ownership from historical milestone-to-file attribution, which remains a separate provenance task.
+The [ARENA Source, Test & Artifact Map](./arena-source-map.md) connects the current implementation tree to phase-level test families, experiment runners and tracked outputs. The separate [Milestone Commit-to-Source/Test Traceability Map](./arena-milestone-commit-map.md) records verified patch-level historical attribution; neither map claims line-level authorship or test execution.
 
 ## Current inventory scope
 
-This is an initial evidence inventory, not a complete catalogue of all ARENA milestones, experiments, datasets or publications. It currently indexes four Phase 8 evidence records covering M79–M86; the separate Phase 8 audit describes the broader M68–M86 scope. Additional records should be added only after their evidence has been inspected and their status accurately established.
+This is an initial evidence inventory, not a complete catalogue of all ARENA experiments, datasets or publications. The broader phase/milestone structure is documented in the [ARENA Milestone Catalogue](arena-milestone-catalogue.md). It currently indexes four Phase 8 evidence records covering M79–M86; the separate Phase 8 audit describes the broader M68–M86 scope. Additional records should be added only after their evidence has been inspected and their status accurately established.
 
 
 ## Milestone commit traceability
