@@ -32,4 +32,4 @@ The first implementation ranks identifiers and titles above methods and curated 
 
 The index is built from selected public metadata only. It does not include canonical Markdown bodies, raw artifacts, private paths, checkpoints, run IDs or credentials. The empty findings index remains empty; a search for findings must not manufacture a finding record.
 
-The current CI workflow checks TypeScript, lint and production build. These query examples define the review set for relevance checks; they do not claim an independent user study, search-analytics sample or production relevance measurement.
+The index module runs these representative ranking checks and the documented facet checks as build-time integrity assertions. The current CI workflow checks TypeScript, lint and production build, so a failed assertion prevents the production build from passing. These checks do not claim an independent user study, search-analytics sample or production relevance measurement.
