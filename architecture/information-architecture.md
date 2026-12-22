@@ -229,6 +229,23 @@ Keep the following independent:
 
 A single investigation can be implemented, have tests present, have an executed historical run, remain at R1 and feed a draftable preliminary publication. These facts are compatible.
 
+### 6.3 Initial corpus taxonomy
+
+The first release should be honest about the difference between evidence-backed experiment strands and the broader ARENA system map.
+
+**Current Phase 8 experiment strands represented by existing evidence records:**
+
+- Supervised numerical function approximation — M79–M81.
+- Imitation learning: dataset/training — M82.
+- Imitation policy simulation evaluation — M83.
+- Tabular reinforcement learning — M84–M86.
+
+These can be grouped under a broader Learning Systems area, but their methods and evidence must remain distinct.
+
+The broader system inventory can provide navigable context for simulation, agents and decision-making, resources, artificial-life lifecycle, evolutionary foundations and neuroevolution. These system/milestone pages must not be presented as standalone experiments or publications unless their own evidence records support that status.
+
+No standalone Finding records are currently established by the publication/evidence register. The Findings & Evaluation area should initially show only claims that have been explicitly curated from evidence. Until then, it can explain the distinction and route readers to the existing experiment records; it must not promote every result paragraph into a separate formal finding.
+
 ## 7. Cross-linking and discovery rules
 
 Every detail page should expose a compact "Related research" section. Links should be evidence-driven:
@@ -266,7 +283,21 @@ A static build-time search index is sufficient for the current corpus. A hosted 
 - Do not expose private checkpoints, secrets, ignored local paths or restricted artifacts in public pages.
 - A figure must link to its data or evidence record where available and include a caption and provenance note.
 
-## 10. First-release scope
+## 10. Core reader journeys
+
+**New visitor:** Home → Explore Research → research area → question/investigation → experiment record → evidence and limitations.
+
+**Technical reader:** Experiment Archive → filter by method/phase → experiment record → source references → run/provenance and artifacts → related publications.
+
+**Publication reader:** Research Publications → publication detail → methods/results → linked experiment records → evidence and version history.
+
+**Critical reader:** Finding → exact bounded claim → supporting evidence and analysis → alternative explanations and limitations → publication, if any.
+
+**Contributor:** Existing experiment evidence → structured metadata/relationship check → reviewed content change → build/link validation → release.
+
+These journeys are the acceptance paths for navigation and end-to-end testing in R1.
+
+## 11. First-release scope
 
 **Include:** home, research index, publication index/detail, experiment archive/detail, finding index/detail, about, global search, related-content links, responsive navigation and accessible figures/tables.
 
