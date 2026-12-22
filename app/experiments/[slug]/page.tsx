@@ -42,6 +42,9 @@ export default async function ExperimentDetailPage({ params }: ExperimentPagePro
 
   const { record } = evidence;
   const researchArea = researchAreas.find((area) => area.slug === record.researchAreaSlug);
+  if (!researchArea) {
+    throw new Error(`Experiment record ${record.id} references unknown research area ${record.researchAreaSlug}.`);
+  }
   const relatedRecords = record.relatedRecordSlugs
     .map((relatedSlug) => experimentRecords.find((item) => item.slug === relatedSlug))
     .filter((item) => item !== undefined);
@@ -63,11 +66,9 @@ export default async function ExperimentDetailPage({ params }: ExperimentPagePro
         <p className="record-detail-summary">{record.description}</p>
         <div className="detail-metadata-row">
           <span>{record.milestones}</span>
-          {researchArea ? (
-            <Link href={`/research/${researchArea.slug}`}>
-              {researchArea.phase} · {researchArea.title} ↗
-            </Link>
-          ) : null}
+          <Link href={`/research/${researchArea.slug}`}>
+            {researchArea.phase} · {researchArea.title} ↗
+          </Link>
           <span>{record.reproducibility}</span>
         </div>
       </header>
