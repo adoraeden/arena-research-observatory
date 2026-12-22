@@ -53,3 +53,39 @@
 ## Next inspection
 
 Continue with M31 onward, preserving exact changed-file lists and commit subjects. Then compare every mapped patch with the current source/test map and experiment records. Inspect non-milestone-labelled history for M01–M06, M46 and M49, and record any recovered evidence with its actual commit identity.
+
+
+## Verified continuation: M31–M50
+
+The following entries were added after fetching each milestone commit's metadata and exact changed-file list. The phase label is reproduced from the original commit subject.
+
+| Milestone | Commit subject (phase label as committed) | Commit | Changed files |
+|---|---|---|---|
+| M31 | Phase 3 — Render simulation world boundary | [4e77762](https://github.com/adoraeden/ARENA/commit/4e777622ad0a22a50cfef7b0537f5ed906b110a6) | `src/arena/visualization/renderer.py`; `tests/test_renderer.py` |
+| M32 | Phase 3 — Distinguish living and dead agents | [05e9c31](https://github.com/adoraeden/ARENA/commit/05e9c3100f75011b44a237480b82ded95de003a7) | `src/arena/visualization/renderer.py`; `tests/test_renderer.py` |
+| M33 | Phase 3 — Visualize agent energy | [aea1e67](https://github.com/adoraeden/ARENA/commit/aea1e67a507824c914a816e4622a6000e64d99da) | `src/arena/visualization/renderer.py`; `tests/test_renderer.py` |
+| M34 | Phase 3 — Visualize resource availability | [ebad9b3](https://github.com/adoraeden/ARENA/commit/ebad9b301832f04ef0c09185f68e3555320cdb85) | `src/arena/visualization/renderer.py`; `tests/test_renderer.py` |
+| M35 | Phase 3 — Document simulation progress | [71782ca](https://github.com/adoraeden/ARENA/commit/71782ca281e2430b3ccbbd10841858a244006b0f) | `README.md` |
+| M36 | Phase 3 — Visualize agent energy states | [c5e257c](https://github.com/adoraeden/ARENA/commit/c5e257c18c2ec6d20cc508a35a6e06713007e533) | `src/arena/visualization/renderer.py`; `tests/test_renderer.py` |
+| M37 | Phase 3 — Visualize agent resource collection | [ea59939](https://github.com/adoraeden/ARENA/commit/ea599395a198bc11fa9c7059e14f31bd184b9bee) | `src/arena/visualization/renderer.py`; `tests/test_renderer.py` |
+| M38 | Phase 4 — Implement reproducible resource placement | [1cb1db6](https://github.com/adoraeden/ARENA/commit/1cb1db67b87e1fe90887e4e850d4c8c0a4df98da) | `src/arena/__main__.py`; `src/arena/resources/__init__.py`; `src/arena/resources/placement.py`; `tests/test_main.py`; `tests/test_resource_placement.py` |
+| M39 | Phase 4 — Implement dynamic resource spawning | [0034745](https://github.com/adoraeden/ARENA/commit/0034745c3169897899697b72e511d716fc167efc) | `src/arena/resources/placement.py`; `src/arena/resources/spawner.py`; `src/arena/simulation/engine.py`; `tests/test_resource_spawner.py`; `tests/test_simulation.py` |
+| M40 | Phase 4 — Implement resource regeneration | [5c43b06](https://github.com/adoraeden/ARENA/commit/5c43b0673bef8db3799adcd56466305e34c88cf3) | `src/arena/resources/resource.py`; `src/arena/simulation/engine.py`; `tests/test_resource_regeneration.py`; `tests/test_simulation.py` |
+| M41 | Phase 4 — Track resource depletion and recovery dynamics | [f45ebc5](https://github.com/adoraeden/ARENA/commit/f45ebc5500ccfa691617b47f58f295e794e061d1) | `src/arena/resources/resource.py`; `tests/test_resource_regeneration.py` |
+| M42 | Phase 4 — Implement resource population statistics | [910272b](https://github.com/adoraeden/ARENA/commit/910272b360f0a4e891bc270fb7985daa71c29c1f) | `src/arena/simulation/engine.py`; `tests/test_simulation.py` |
+| M43 | Phase 4 — Implement environmental resource analytics | [a525cfd](https://github.com/adoraeden/ARENA/commit/a525cfd8f67808805a703eb5a4c3a2a268cb3ec2) | `src/arena/analytics/resources.py`; `src/arena/simulation/engine.py`; `tests/test_resource_analytics.py`; `tests/test_simulation.py` |
+| M44 | Phase 5 — Implement accurate energy-limited survival | [11c90bb](https://github.com/adoraeden/ARENA/commit/11c90bbeae67c33ef0205738f2e7b83105f93616) | `src/arena/simulation/engine.py`; `tests/test_energy_consumption.py` |
+| M45 | Phase 5 — Implement resource-dependent survival | [7109112](https://github.com/adoraeden/ARENA/commit/7109112f0a76b3a4c9d67f29c1ac725399049d85) | `src/arena/simulation/engine.py`; `tests/test_energy_consumption.py` |
+| M47 | Phase 5 — Implement agent death | [47b1628](https://github.com/adoraeden/ARENA/commit/47b1628215606cfe2debe17217d2203524f6bc2f) | `src/arena/agents/agent.py`; `src/arena/simulation/engine.py`; `tests/test_survival.py` |
+| M48 | Phase 5 — Implement population updates | [fdc60b4](https://github.com/adoraeden/ARENA/commit/fdc60b40feb1568ecfc6f9c6a3d7d350acf2ff71) | `src/arena/simulation/engine.py`; `src/arena/visualization/renderer.py`; `tests/test_survival.py` |
+| M50 | Phase 5 — Add simulation integration tests | [7e850a8](https://github.com/adoraeden/ARENA/commit/7e850a833c775aa731cc9d36330d8a0e132278e9) | `tests/test_simulation_integration.py` |
+
+M46 and M49 remain deliberately unmapped: their scopes are known from project continuity, but this inspection has not recovered a milestone-specific commit. Do not infer a commit from nearby implementation changes.
+
+## Coverage update and remaining work
+
+- Patch-level entries now cover M07–M45, M47–M48 and M50, subject to a separate validation pass over the previously documented M07–M30 rows.
+- M46 and M49 remain provenance gaps.
+- M51–M86 still require their patch-level rows in this document.
+- M01–M06 still require recovery from non-milestone-labelled history or contemporaneous records.
+- Exact changed-file lists identify patch scope only; they do not establish test execution, current runtime behaviour, or experiment provenance.
