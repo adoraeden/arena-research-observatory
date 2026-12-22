@@ -103,26 +103,3 @@ export const publicationCandidates: PublicationCandidate[] = [
     relatedExperimentSlugs: ["arena-p8-m84-m86"],
   },
 ];
-
-export const systemFoundations = [
-  {
-    title: "Simulation and world foundations",
-    scope: "P1 · Simulation Engine",
-    note: "The environment and fixed-step simulation context in which agent behaviour is studied.",
-  },
-  {
-    title: "Agents, perception and decision-making",
-    scope: "P2 · Agents & Decision-Making",
-    note: "Agent state, perception, actions and interchangeable decision policies.",
-  },
-  {
-    title: "Resources and artificial-life lifecycle",
-    scope: "P3–P5",
-    note: "Resource systems, survival, energy, aging, death and reproduction foundations.",
-  },
-  {
-    title: "Evolution and neuroevolution",
-    scope: "P6–P7",
-    note: "Fitness, selection, generations, genomes, mutation and neural policies.",
-  },
-];
