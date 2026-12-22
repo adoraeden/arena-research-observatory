@@ -70,6 +70,7 @@ const experimentTags: Record<string, string[]> = {
   ],
   "arena-p8-m84-m86": [
     "Q-table",
+    "Q-learning fixed-step",
     "epsilon-greedy",
     "discrete state",
     "reward function",
@@ -411,7 +412,9 @@ function scoreRecord(record: SearchRecord, query: string): number {
   if (fields.title === query) score += 180;
   else if (fields.title.includes(query)) score += 90;
   if (fields.methods.includes(query)) score += 45;
-  if (fields.tags.includes(query)) score += 35;
+  // A complete curated phrase is a stronger relevance signal than separate
+  // token matches scattered across unrelated fields such as a candidate title.
+  if (fields.tags.includes(query)) score += 80;
 
   return score;
 }
