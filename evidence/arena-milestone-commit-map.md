@@ -1,0 +1,55 @@
+# ARENA Milestone Commit-to-Source/Test Traceability
+
+**Status:** First-pass historical patch inspection; not yet a complete source/test/artifact attribution audit.  
+**ARENA revision inspected:** Main-branch history through `57d62f3468de01b2077986f042fef8b4356a9282`.  
+**Method:** GitHub commit search for milestone-labelled history, followed by inspection of individual commit metadata and changed-file lists. The table records files changed by the milestone-labelled commit, not every file that participates in the resulting feature.
+
+## Interpretation rules
+
+- A changed source file is evidence that the commit modified that file; it does not prove the file was created in that commit or that all of its current contents originated there.
+- A changed test file is evidence of test-code changes, not proof that tests were executed successfully.
+- A milestone commit may touch shared integration files as well as the primary subsystem.
+- Milestone labels in commit subjects and the authoritative project roadmap are separate historical facts. The roadmap governs current phase assignment; the commit subject is preserved verbatim in the source history.
+- This map is a patch-level index. It is not yet a complete line-level history, runtime call graph, or validation record.
+
+## Commit-to-file map
+
+| Milestone | Commit subject (phase label as committed) | Commit | Changed files |
+|---|---|---|---|
+| M07 | Phase 1 — Create foundational ARENA simulation window | [b20191c](https://github.com/adoraeden/ARENA/commit/b20191c30daa51f184c6064ec157dcd235e6d398) | `src/arena/visualization/window.py`; `tests/test_window.py` |
+| M08 | Phase 1 — Implement continuous application loop | [d484185](https://github.com/adoraeden/ARENA/commit/d484185100efefadbfaca31b24fee8a36727910f) | `src/arena/application.py`; `tests/test_application.py` |
+| M09 | Phase 1 — Connect and launch the ARENA simulation | [02451d1](https://github.com/adoraeden/ARENA/commit/02451d1436f0fcd9677a1b98b497eeb32840b86a) | `src/arena/__main__.py`; `tests/test_main.py` |
+| M10 | Phase 1 — Implement agent rendering | [6ce1bd5](https://github.com/adoraeden/ARENA/commit/6ce1bd544e053d55193af005e59051be1c3684e5) | `src/arena/__main__.py`, `application.py`, `visualization/renderer.py`; `tests/test_renderer.py` |
+| M11 | Phase 1 — Implement environment boundaries and agent collisions | [7b6c776](https://github.com/adoraeden/ARENA/commit/7b6c776971badcd4dd710af628498c542536d5ae) | `agents/agent.py`, `simulation/engine.py`, `simulation/world.py`, `visualization/renderer.py`, `__main__.py`; tests for agent, engine, main, renderer, simulation, loop, runner and world |
+| M12 | Phase 1 — Implement resource gathering system | [bda8fb3](https://github.com/adoraeden/ARENA/commit/bda8fb3e3ebf49f93cd60c9e7bcb74288806073b) | Resource module; agent, application, vector, simulation engine/loop/runner/world, renderer/window and main; tests for agent, application, engine, main, renderer, resource, simulation, loop, runner, vector, window and world |
+| M13 | Phase 1 — Implement agent energy system | [85ad8cb](https://github.com/adoraeden/ARENA/commit/85ad8cb2645379b0052721373c69d430d92261fa) | `src/arena/agents/agent.py`; `tests/test_agent.py` |
+| M14 | Phase 1 — Implement automatic energy consumption | [0adf9b6](https://github.com/adoraeden/ARENA/commit/0adf9b6d1b02a5d913300643b4d3dff32ba34bbb) | `src/arena/simulation/engine.py`; `tests/test_energy_consumption.py` |
+| M15 | Phase 1 — Implement agent survival and death | [1ba98b8](https://github.com/adoraeden/ARENA/commit/1ba98b8d792a945cfbcb5cea087816501e353a29) | `agents/agent.py`, `simulation/engine.py`; `tests/test_survival.py` |
+| M16 | Phase 1 — Implement fitness evaluation system | [876ebb8](https://github.com/adoraeden/ARENA/commit/876ebb8cd9c14b974fc83d33ae24f6652bf3c904) | `agents/agent.py`, `evolution/fitness.py`; tests for fitness and survival time |
+| M17 | Phase 1 — Implement agent reproduction | [9c79b97](https://github.com/adoraeden/ARENA/commit/9c79b97e5760281170abd5cc8d974cf2cdce6e05) | `evolution/reproduction.py`, `simulation/engine.py`; `tests/test_reproduction.py` |
+| M18 | Phase 1 — Implement evolutionary selection | [535bb46](https://github.com/adoraeden/ARENA/commit/535bb469886a12f5903a0d5223aee1979709efb8) | `evolution/selection.py`, `simulation/engine.py`; `tests/test_selection.py` |
+| M19 | Phase 1 — Implement generation management and population statistics | [1fc62e9](https://github.com/adoraeden/ARENA/commit/1fc62e94e7ec3697018d0994bf3838589f1ca859) | `analytics/population.py`, `evolution/generation.py`, `simulation/engine.py`; tests for generation and population statistics |
+| M20 | Phase 1 — Validate integrated evolutionary simulation | [a0eeb70](https://github.com/adoraeden/ARENA/commit/a0eeb70350a51cdef5805abb5e4cf805d394267b) | Tests for evolutionary lifecycle, population stability and simulation runner |
+| M21 | Phase 2 — Implement agent perception system | [84e156d](https://github.com/adoraeden/ARENA/commit/84e156dbfa09a71ef89e9f25a3a3518d1e6ed94c) | `agents/perception.py`, `simulation/engine.py`; `tests/test_perception.py` |
+| M22 | Phase 2 — Implement agent decision system | [bd577f8](https://github.com/adoraeden/ARENA/commit/bd577f8ee0a6055815b74ce081328e8f63c24f31) | `agents/decision.py`, `simulation/engine.py`; `tests/test_decision.py` |
+| M23 | Phase 2 — Implement agent action execution | [6173cd6](https://github.com/adoraeden/ARENA/commit/6173cd66191152f4df749e1678d9a1f23d2787f6) | `agents/action.py`, `simulation/engine.py`; `tests/test_action.py` |
+| M24 | Phase 2 — Implement autonomous agent behaviour | [0cc58e0](https://github.com/adoraeden/ARENA/commit/0cc58e03052ba0813d76542162c6d998f6ba8bd6) | `simulation/engine.py`; `tests/test_autonomous_behaviour.py` |
+| M25-A | Phase 2 — Integrate autonomous simulation loop | [33528ee](https://github.com/adoraeden/ARENA/commit/33528eebffef5acc7debf0fc7b7f7470582eb2cf) | `simulation/loop.py`; `tests/test_simulation_loop.py` |
+| M25-B | Phase 2 — Integrate autonomous simulation loop (second milestone-labelled commit) | [65ac1f9](https://github.com/adoraeden/ARENA/commit/65ac1f92a52943865e5b304d9e63e8e994393e5a) | `tests/test_autonomous_behaviour.py` |
+| M26 | Phase 2 — Introduce agent policy contract | [9d92927](https://github.com/adoraeden/ARENA/commit/9d92927435bd10d749218fd34206af54f6acf758) | `agents/policy.py`, `simulation/engine.py`; `tests/test_policy.py` |
+| M27 | Phase 2 — Implement rule-based policy | [ad4ff00](https://github.com/adoraeden/ARENA/commit/ad4ff0072f1ec29a52cc183c673b546e79c48e35) | `agents/decision.py`; `tests/test_policy.py` |
+| M28 | Phase 2 — Integrate rule-based policy | [ace4923](https://github.com/adoraeden/ARENA/commit/ace4923e12d6fbe10c479d6b504cd8b1502f1bbe) | `simulation/engine.py`; `tests/test_policy.py` |
+| M29 | Phase 2 — Support interchangeable agent policies | [ed672f6](https://github.com/adoraeden/ARENA/commit/ed672f69f2cf0979c50d47d2af7ffd6273deae24) | `tests/test_policy.py` |
+| M30 | Phase 2 — Validate policy integration | [53b3702](https://github.com/adoraeden/ARENA/commit/53b37028174cde4dee9d9a5168e29b24408fcb69) | `tests/test_policy.py` |
+
+## Confirmed historical gaps and discrepancies
+
+1. **M01–M06:** The milestone-labelled commit search used for this pass returned no matching records for these milestones. This is not proof that no relevant commits exist; earlier work may use different commit subjects or precede the milestone naming convention. Recover from repository history and contemporaneous records before assigning provenance.
+2. **M25:** Two distinct commits carry the same Phase 2 M25 subject. Both are preserved as M25-A and M25-B here; the project catalogue should not collapse them into one commit.
+3. **Phase labels:** The commit subjects for M16–M20 label them Phase 1, while the authoritative current roadmap assigns the associated evolutionary foundations to later phases. Likewise, M38–M40 commit subjects label Phase 4 while the authoritative roadmap assigns M31–M40 to Phase 3. The roadmap is used for current phase organisation; original commit subjects remain unchanged.
+4. **M46 and M49:** No corresponding milestone-labelled commits were returned in the inspected search results. Their known scope comes from established project continuity (M46 aging/lifespan; M49 reproduction), not a verified milestone-specific commit in this pass.
+5. **Coverage:** This document currently records the inspected M07–M30 tranche. Later milestones must be added from their individual commit patches before the milestone-to-source/test map can be considered complete.
+
+## Next inspection
+
+Continue with M31 onward, preserving exact changed-file lists and commit subjects. Then compare every mapped patch with the current source/test map and experiment records. Inspect non-milestone-labelled history for M01–M06, M46 and M49, and record any recovered evidence with its actual commit identity.
