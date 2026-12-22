@@ -143,13 +143,14 @@ Use the following labels consistently in the Observatory:
 7. **README discrepancy:** the ARENA README at the inspected revision contains older Phase 8 status language. The discrepancy is documented; this Observatory inventory does not modify the engine repository.
 8. **Audit execution:** this source map inspected the remote source tree and selected implementation/test files. It did not rerun the complete ARENA test suite or lint checks.
 
-## 8. Next R0.1 actions
+## 8. Remaining R0.1 review
 
-- Compare each milestone-labelled commit's changed-file list against the phase-level source/test map.
-- Record exact source paths and test paths for milestones where the patch supports a defensible attribution.
-- Recover M01–M06 history and M46/M49 provenance if records are available.
-- Link each experiment record to its runner, analysis implementation, tests, tracked outputs and any locally recovered artifacts.
-- Review diagrams against implementation call order before presenting them as code-level specifications.
-- Close R0.1 only after the inventory and its unresolved gaps have been reviewed.
+The following items are genuine remaining review tasks; completed patch-level attribution is not repeated as an open action.
 
-**R0.1 status: In progress.** The current source tree and major test families are mapped, and the companion [milestone commit map](./arena-milestone-commit-map.md) records patch-level changed-file attribution for milestone-labelled commits M07–M45, M47–M48 and M50–M86. M01–M06 numbered identities and M46/M49 milestone-specific provenance remain unresolved. Experiment artifact linkage and diagram/code-level review remain open.
+- Resolve M01–M06 numbered identities only if original project records, early repository snapshots or continuity exports provide defensible evidence. The recovered foundational commits remain unnumbered otherwise.
+- Recheck M46 and M49 against available history and preserve them as unresolved if no milestone-specific commit can be established.
+- Verify that each Phase 8 experiment record links to its relevant runner, analysis implementation, tests and tracked or recovered artifact evidence.
+- Check catalogue diagrams for a clear distinction between inspected execution flow and conceptual research workflows.
+- Review cross-document status language and the remaining evidence/provenance boundaries before closing R0.1.
+
+**R0.1 status: Inventory and patch-level milestone attribution established; final consistency review in progress.** The companion [milestone commit map](./arena-milestone-commit-map.md) records verified changed-file attribution for milestone-labelled commits M07–M45, M47–M48 and M50–M86. M01–M06 numbered identities and M46/M49 milestone-specific provenance remain unresolved. Phase 8 experiment records are linked in Section 5; artifact-level provenance and independent rerun status remain governed by the evidence ledger and reproducibility audit.
