@@ -39,12 +39,21 @@ export default async function PublicationDetailPage({ params }: PublicationPageP
     notFound();
   }
 
-  const relatedExperiments = publication.relatedExperimentSlugs
-    .map((slug) => experimentRecords.find((record) => record.slug === slug))
-    .filter((record) => record !== undefined);
+  const relatedExperiments = publication.relatedExperimentSlugs.map((slug) => {
+    const record = experimentRecords.find((item) => item.slug === slug);
+    if (!record) {
+      throw new Error(`Publication candidate ${publication.id} references unknown experiment record ${slug}.`);
+    }
+    return record;
+  });
   const relatedResearchAreas = [...new Set(relatedExperiments.map((record) => record.researchAreaSlug))]
-    .map((slug) => researchAreas.find((area) => area.slug === slug))
-    .filter((area) => area !== undefined);
+    .map((slug) => {
+      const area = researchAreas.find((item) => item.slug === slug);
+      if (!area) {
+        throw new Error(`Publication candidate ${publication.id} references unknown research area ${slug}.`);
+      }
+      return area;
+    });
 
   return (
     <div className="page-shell subpage publication-detail-page">
