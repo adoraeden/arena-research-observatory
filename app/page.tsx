@@ -122,9 +122,10 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="THE EXPERIMENT ARCHIVE / PHASE 08"
           title="Evidence, not just outcomes."
+          id="experiments-heading"
           description="Follow the work from a defined question through implementation, experiment records, measured results and the limits of what those results establish."
         />
-        <div className="experiment-grid" id="experiments-heading">
+        <div className="experiment-grid">
           {experimentRecords.map((record, index) => (
             <ExperimentCard index={index} key={record.id} record={record} />
           ))}
