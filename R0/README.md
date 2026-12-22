@@ -73,6 +73,8 @@ The current source/test inventory is now recorded in [ARENA Source, Test & Artif
 
 R0.2 has begun with the [ARENA Evidence Ledger & Provenance Register](../evidence/arena-evidence-ledger.md), consolidating Phase 8 experiment status, source anchors, artifact availability, validation scope and provenance gaps. R0.2 remains in progress pending artifact manifests and cross-record review.
 
+R0.3 has begun with the [Phase 8 Reproducibility Audit](../evidence/phase-8-reproducibility-audit.md), covering configuration completeness, source linkage, artifact availability, validation scope and independent-rerun gaps for M79–M86. It defines a manifest specification for future runs. No historical experiment was rerun.
+
 ## R0.1 next steps
 
 1. Verify the current ARENA repository state and authoritative roadmap.
