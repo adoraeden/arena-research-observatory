@@ -88,6 +88,8 @@ sequenceDiagram
 
 ## 4. Lifecycle and evolutionary workflow
 
+**Diagram status:** conceptual lifecycle/evolutionary workflow derived from the roadmap and documented subsystem responsibilities; it is not a literal call graph or a claim that every transition is automatically orchestrated in one runtime loop.
+
 Phase 5 introduced the survival lifecycle; Phase 6 formalised generation-level fitness, selection and generation progression. Phase 7 connected neural-network parameters to the evolutionary process.
 
 ```mermaid
@@ -115,6 +117,8 @@ flowchart TD
 **Interpretation boundary:** a fitness score is a chosen measurement under a particular objective. It is not a direct measurement of general intelligence. Evolutionary selection changes which candidates reproduce; it does not automatically demonstrate adaptation to unseen environments. In the inspected implementation, `run_generation_cycle()` is an explicit operation that records statistics, reproduces selected candidates and advances the generation; it is not automatically invoked by every fixed-step simulation update.
 
 ## 5. Learning-system workflows
+
+**Diagram status:** these are conceptual experiment/data-flow summaries. They describe the documented learning procedures, not exact runtime call graphs or proof that every stage was executed in a single run. Experiment-specific configurations and evidence status are recorded separately.
 
 ### 5.1 Supervised learning from scratch (M68–M81)
 
