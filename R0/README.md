@@ -82,3 +82,6 @@ R0.3 has begun with the [Phase 8 Reproducibility Audit](../evidence/phase-8-repr
 3. Identify research strands, source commits, tracked artifacts and local/ignored outputs where evidence is available.
 4. Mark unknowns and provenance gaps rather than filling them with assumptions.
 5. Review the inventory and its cross-links before the R0.1 grouped commit.
+
+
+R0.4 now has a first publication framework: [Research Publication Standards](../publications/standards.md), a [Research Article Template](../publications/templates/research-article.md), and a [Publication Review Checklist](../publications/review-checklist.md). The [publication register](../publications/README.md) has also been corrected to reflect the recovered and numerically reconciled M84–M86 training outputs while retaining the distinction between reconciliation and independent rerunning. R0.4 remains in progress pending review and cross-record consistency checks.
