@@ -48,7 +48,11 @@ Multiple statuses may apply to a record. “Evidence-reconciled” does not mean
 | [ARENA-P8-M79-M81](experiments/ARENA-P8-M79-M81.md) | Controlled supervised-learning curves and learning-rate studies | Phase 8, M79–M81 | Experimentally reported; repository evidence inspected; unpublished | [Open evidence record](experiments/ARENA-P8-M79-M81.md) |
 | [ARENA-P8-M82](experiments/ARENA-P8-M82.md) | Learning from demonstrations and supervised imitation training | Phase 8, M82 | Implemented; tested; experimentally evaluated; provenance-qualified; unpublished | [Open evidence record](experiments/ARENA-P8-M82.md) |
 | [ARENA-P8-M83](experiments/ARENA-P8-M83.md) | Imitation policy simulation evaluation | Phase 8, M83 | Experimentally evaluated; evidence-reconciled; unpublished | [Open evidence record](experiments/ARENA-P8-M83.md) |
-| [ARENA-P8-M84-M86](experiments/ARENA-P8-M84-M86.md) | Tabular reinforcement-learning model and simulation training pipeline | Phase 8, M84–M86 | Implemented; tests present; experiment outputs pending repository-level verification | [Open evidence record](experiments/ARENA-P8-M84-M86.md) |
+| [ARENA-P8-M84-M86](experiments/ARENA-P8-M84-M86.md) | Tabular reinforcement-learning model and simulation training pipeline | Phase 8, M84–M86 | Implemented; tests present; local training outputs recovered and numerically reconciled; no greedy-policy evaluation | [Open evidence record](experiments/ARENA-P8-M84-M86.md) |
+
+## Cross-record evidence ledger
+
+The [ARENA Evidence Ledger & Provenance Register](arena-evidence-ledger.md) consolidates evidence status, source anchors, artifact availability, validation scope and unresolved provenance across M79–M86. It does not replace the individual experiment records.
 
 ## Phase 8 audit
 
