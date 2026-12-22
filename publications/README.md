@@ -43,3 +43,14 @@ This candidate currently has a verified implementation path and an experiment ru
 5. Report uncertainty and limitations; do not overstate small seed samples.
 6. Do not treat a chart or README summary as a substitute for underlying machine-readable results where those results should exist.
 7. Preserve original ARENA artifacts and identifiers; the Observatory is an archive and presentation layer, not a reason to rewrite the experiments.
+
+
+## Publication framework
+
+The framework documents the expected lifecycle and review bar for future outputs:
+
+- [Research Publication Standards](standards.md) — manuscript structure, evidence discipline, methods, statistics, provenance, limitations and release/versioning rules.
+- [Research Article Template](templates/research-article.md) — reusable evidence-linked manuscript structure.
+- [Publication Review Checklist](review-checklist.md) — pre-release quality, provenance, validity and integrity review.
+
+These documents define a process; they do not imply that any current candidate has passed review or is ready for release.
