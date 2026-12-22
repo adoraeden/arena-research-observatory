@@ -1,24 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-type Theme = "light" | "dark";
-
 const STORAGE_KEY = "arena-observatory-theme";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
-
-  useEffect(() => {
-    const activeTheme = document.documentElement.dataset.theme;
-    setTheme(activeTheme === "light" ? "light" : "dark");
-  }, []);
-
   function toggleTheme() {
-    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
+    const currentTheme = document.documentElement.dataset.theme;
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
 
     document.documentElement.dataset.theme = nextTheme;
-    setTheme(nextTheme);
 
     try {
       window.localStorage.setItem(STORAGE_KEY, nextTheme);
@@ -29,16 +18,15 @@ export function ThemeToggle() {
 
   return (
     <button
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+      aria-label="Toggle colour theme"
       className="theme-toggle"
       onClick={toggleTheme}
-      title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+      title="Toggle colour theme"
       type="button"
     >
-      <span aria-hidden="true" className={theme === "dark" ? "theme-icon sun-icon" : "theme-icon moon-icon"}>
-        {theme === "dark" ? "☼" : "◐"}
-      </span>
-      <span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span>
+      <span aria-hidden="true" className="theme-toggle-icon">◐</span>
+      <span className="theme-label theme-label-light">Light</span>
+      <span className="theme-label theme-label-dark">Dark</span>
     </button>
   );
 }
