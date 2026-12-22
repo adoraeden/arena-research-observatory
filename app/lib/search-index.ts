@@ -453,3 +453,63 @@ export function filterSearchRecords(
     return true;
   });
 }
+
+
+function validateRepresentativeSearchQueries(): void {
+  const expectedLeaders = [
+    ["learning rate", "ARENA-P8-M79-M81"],
+    ["teacher demonstrations", "ARENA-P8-M82"],
+    ["imitation policy simulation", "ARENA-P8-M83"],
+    ["Q-learning fixed-step", "ARENA-P8-M84-M86"],
+    ["P6 selection generations", "ARENA-P6"],
+    ["genome mutation inheritance", "ARENA-P7"],
+    ["swarm intelligence", "ARENA-P10"],
+    ["M84-M86", "ARENA-P8-M84-M86"],
+  ] as const;
+
+  for (const [query, expectedId] of expectedLeaders) {
+    const actualId = searchRecords(query)[0]?.id;
+    if (actualId !== expectedId) {
+      throw new Error(
+        `Search quality check failed for "${query}": expected ${expectedId}, received ${actualId ?? "no result"}.`,
+      );
+    }
+  }
+
+  if (searchRecords("published paper DOI").length !== 0) {
+    throw new Error("Search quality check failed: unpublished candidates must not appear as published DOI records.");
+  }
+
+  const phaseEightExperiments = filterSearchRecords(searchIndex, {
+    type: "Experiment record",
+    area: "p8-learning-systems",
+    reproducibility: "R1 — Configured",
+  });
+  if (phaseEightExperiments.length !== 4) {
+    throw new Error(
+      `Search facet check failed: expected four R1 Phase 8 experiment records, received ${phaseEightExperiments.length}.`,
+    );
+  }
+
+  const plannedPhases = filterSearchRecords(searchIndex, {
+    type: "Planned phase",
+  });
+  if (
+    plannedPhases.length !== 4 ||
+    plannedPhases.some((record) => !record.status.includes("Planned"))
+  ) {
+    throw new Error("Search facet check failed: planned roadmap phases must remain separate and labelled Planned.");
+  }
+
+  const unpublishedCandidates = filterSearchRecords(searchIndex, {
+    type: "Publication candidate",
+    status: "Not published",
+  });
+  if (unpublishedCandidates.length !== 3) {
+    throw new Error(
+      `Search facet check failed: expected three unpublished candidates, received ${unpublishedCandidates.length}.`,
+    );
+  }
+}
+
+validateRepresentativeSearchQueries();
