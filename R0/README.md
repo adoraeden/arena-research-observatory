@@ -67,7 +67,7 @@ Existing commits are historical records and will not be rewritten or squashed me
 
 The repository already contains a Phase 8 audit, four Phase 8 experiment evidence records, a central evidence inventory and a publication register. These are useful starting material, not proof that the complete ARENA research inventory is finished.
 
-R0.1 has begun with a repository-level inventory in [ARENA Research Inventory](../evidence/arena-research-inventory.md). It records the inspected ARENA main-branch snapshot, authoritative roadmap grouping, major research strands, tracked source/test domains, tracked versus local/ignored outputs, README discrepancies and remaining inventory gaps. R0.1 is not complete: milestone-level evidence mapping and deeper provenance review remain.
+R0.1 has a repository-level inventory in [ARENA Research Inventory](../evidence/arena-research-inventory.md) and a milestone catalogue with system diagrams and workflows in [ARENA Milestone Catalogue & System Workflows](../evidence/arena-milestone-catalogue.md). The catalogue covers M01–M86, records unresolved history explicitly, and distinguishes implementation history from experimental evidence. R0.1 is not complete: M01–M06, M46 and M49 provenance and milestone-to-source/test/artifact mapping remain to be resolved.
 
 ## R0.1 next steps
 
