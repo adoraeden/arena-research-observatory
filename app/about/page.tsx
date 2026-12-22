@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeading } from "@/app/components/page-heading";
+import { plannedRoadmapPhases } from "@/app/lib/research-areas";
 
 export const metadata: Metadata = {
   title: "About",
@@ -77,6 +78,37 @@ export default function AboutPage() {
           ))}
         </aside>
       </div>
+
+      <section className="research-area-context about-roadmap" aria-labelledby="about-roadmap-title">
+        <p className="eyebrow">ARENA / RESEARCH ROADMAP</p>
+        <h2 id="about-roadmap-title">A growing research programme, with its current boundaries visible.</h2>
+        <p>
+          The authoritative ARENA roadmap records completed implementation work
+          through Phase 8 (M86). The Observatory currently indexes four Phase 8
+          experiment evidence groups; earlier phases are presented as system
+          foundations unless a separate experiment record has been curated.
+          The distinction keeps implementation history from being mistaken
+          for experimental evidence.
+        </p>
+        <p>
+          The next roadmap phases—multi-agent intelligence, swarm intelligence,
+          advanced artificial-life environments and the research/experimentation
+          platform—remain planned. They are not presented as implemented
+          capabilities or completed studies.
+        </p>
+        <Link className="text-link" href="/research">
+          Explore the phase index <span aria-hidden="true">↗</span>
+        </Link>
+        <div className="planned-roadmap-grid about-planned-roadmap">
+          {plannedRoadmapPhases.map((phase) => (
+            <article className="planned-roadmap-item" key={phase.phase}>
+              <p className="record-milestones">{phase.phase} / PLANNED</p>
+              <h3>{phase.title}</h3>
+              <p>{phase.note}</p>
+            </article>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
