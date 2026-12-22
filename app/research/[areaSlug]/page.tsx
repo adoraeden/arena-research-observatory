@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExperimentCard } from "@/app/components/experiment-card";
-import { PageHeading } from "@/app/components/page-heading";
 import { experimentRecords } from "@/app/lib/research-content";
 import { researchAreas } from "@/app/lib/research-areas";
 
@@ -40,9 +39,25 @@ export default async function ResearchAreaPage({ params }: ResearchAreaPageProps
     notFound();
   }
 
-  const relatedRecords = area.recordSlugs
-    .map((slug) => experimentRecords.find((record) => record.slug === slug))
-    .filter((record) => record !== undefined);
+  const relatedRecords = area.recordSlugs.map((slug) => {
+    const record = experimentRecords.find((item) => item.slug === slug);
+    if (!record) {
+      throw new Error(`Research area ${area.slug} references unknown experiment record ${slug}.`);
+    }
+    if (record.researchAreaSlug !== area.slug) {
+      throw new Error(`Experiment record ${record.id} is linked to ${area.slug} but declares ${record.researchAreaSlug}.`);
+    }
+    return record;
+  });
+
+  const unassignedRecords = experimentRecords.filter(
+    (record) => !researchAreas.some((item) => item.slug === record.researchAreaSlug),
+  );
+  if (unassignedRecords.length > 0) {
+    throw new Error(
+      `Experiment records reference unknown research areas: ${unassignedRecords.map((record) => record.id).join(", ")}.`,
+    );
+  }
 
   return (
     <div className="page-shell subpage research-area-page">
