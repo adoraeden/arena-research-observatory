@@ -60,9 +60,14 @@ Use dynamic route generation from known content IDs/slugs. Next.js documents gen
 
 ## 4. Content storage and schema
 
+The existing Observatory documents remain the initial evidence source of truth: experiment records under evidence/experiments/, the central evidence ledger and reproducibility audit under evidence/, and publication standards/register under publications/. R1 must not copy-paste those records into a second competing archive.
+
+The application should first build a typed content registry that points to the canonical Markdown evidence files and adds only the structured metadata needed for routes, facets and relationships. If a document is later migrated to MDX or a richer content format, preserve its stable ID, history and provenance; the migration must be deliberate and non-destructive.
+
 Suggested R1 content layout:
 
-    content/
+    content/                 # curated pages and typed registry; not duplicate evidence
+      registry/
       research-areas/
       research-questions/
       investigations/
