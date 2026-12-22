@@ -57,24 +57,33 @@ flowchart LR
 
 ## 3. Core simulation workflow
 
-The fixed-step simulation loop separates the passage of simulated time from rendering. At a conceptual level, each update gathers current agent/world state, obtains decisions, applies actions and updates the world. Exact internal call order and edge-case handling should be cited to source code in the deeper technical map.
+The fixed-step loop accumulates elapsed wall-clock time and performs zero or more fixed-size simulation updates. Its `autonomous` flag defaults to `false`; when enabled, each step first gathers decisions for all living agents, then executes those decisions, then advances the simulation. Rendering is separate. The diagram below reflects the inspected implementation at ARENA commit `57d62f3`; the ordinary non-autonomous path calls `Simulation.update` without the decision/action pass.
 
 ```mermaid
 sequenceDiagram
     participant Loop as SimulationLoop
     participant Sim as Simulation
-    participant Agent as Agent
-    participant Policy as AgentPolicy
+    participant Perception as PerceptionSystem
+    participant Policy as AgentPolicy / NeuralPolicy
+    participant Action as ActionExecutor
     participant World as World / Resources
-    Loop->>Sim: advance(fixed_delta_time)
-    Sim->>Agent: obtain current perception
-    Agent->>Policy: decide(perception)
-    Policy-->>Agent: selected decision
-    Agent->>World: execute action / movement
-    Sim->>World: update simulation state
-    Sim->>Agent: update energy, age and lifecycle
-    Sim-->>Loop: updated state
-    Note over Loop,World: Rendering observes state separately from simulation updates.
+    Loop->>Sim: update_autonomous(fixed_delta_time)
+    Note over Sim,Policy: Build decisions for all living agents from current state first.
+    loop Each living agent
+        Sim->>Perception: observe(agent, agents, resources, world)
+        Perception-->>Sim: 11-feature AgentPerception
+        Sim->>Policy: decide(perception)
+        Policy-->>Sim: AgentDecision
+    end
+    Note over Sim,Action: Execute the collected decisions after perception/decision pass.
+    loop Each collected decision
+        Sim->>Action: execute(agent, decision)
+        Action-->>Sim: velocity updated
+    end
+    Sim->>World: update(fixed_delta_time)
+    Note over Sim,World: Regenerate resources; update living agents, resolve bounds, collect resources, consume energy, archive deaths and update simulation metrics/spawning.
+    Sim-->>Loop: fixed-step update complete
+    Note over Loop,World: autonomous mode is opt-in; the default loop calls Simulation.update directly. Rendering is separate.
 ```
 
 ## 4. Lifecycle and evolutionary workflow
@@ -103,7 +112,7 @@ flowchart TD
     N3 -. policy for descendants .-> A
 ```
 
-**Interpretation boundary:** a fitness score is a chosen measurement under a particular objective. It is not a direct measurement of general intelligence. Evolutionary selection changes which candidates reproduce; it does not automatically demonstrate adaptation to unseen environments.
+**Interpretation boundary:** a fitness score is a chosen measurement under a particular objective. It is not a direct measurement of general intelligence. Evolutionary selection changes which candidates reproduce; it does not automatically demonstrate adaptation to unseen environments. In the inspected implementation, `run_generation_cycle()` is an explicit operation that records statistics, reproduces selected candidates and advances the generation; it is not automatically invoked by every fixed-step simulation update.
 
 ## 5. Learning-system workflows
 
