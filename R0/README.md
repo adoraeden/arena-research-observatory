@@ -85,3 +85,6 @@ R0.3 has begun with the [Phase 8 Reproducibility Audit](../evidence/phase-8-repr
 
 
 R0.4 now has a first publication framework: [Research Publication Standards](../publications/standards.md), a [Research Article Template](../publications/templates/research-article.md), and a [Publication Review Checklist](../publications/review-checklist.md). The [publication register](../publications/README.md) has also been corrected to reflect the recovered and numerically reconciled M84–M86 training outputs while retaining the distinction between reconciliation and independent rerunning. R0.4 remains in progress pending review and cross-record consistency checks.
+
+
+The [ARENA Milestone Commit-to-Source/Test Traceability Map](../evidence/arena-milestone-commit-map.md) now records patch-level source/test attribution for the inspected M07–M30 commits. It confirms the duplicate M25 commit subjects and preserves original phase labels. This is a partial first tranche; M31 onward and older non-labelled history remain open. R0.1 is not complete.
