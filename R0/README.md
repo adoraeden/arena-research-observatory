@@ -3,7 +3,7 @@
 **Project:** ARENA's Research Observatory  
 **Repository:** `adoraeden/arena-research-observatory`  
 **Current stage:** R0 — Research Foundation  
-**Status:** In progress
+**Status:** R0 foundation reviewed; R1.1 authorised with R0.2/R0.3 evidence carryovers still open
 
 ## Purpose
 
@@ -73,11 +73,9 @@ R0.2 has begun with the [ARENA Evidence Ledger & Provenance Register](../evidenc
 
 R0.3 has a [Phase 8 Reproducibility Audit](../evidence/phase-8-reproducibility-audit.md) covering configuration completeness, source linkage, artifact availability, validation scope and independent-rerun gaps for M79–M86. The audit now assigns conservative evidence levels: all four investigation groups are R1 — Configured; partial source anchors do not meet the complete R2 execution/environment requirement. It also distinguishes the two historical M83 file hashes from a complete R3 artifact-verifiable bundle. A reusable manifest specification is defined. No historical experiment or full test suite was rerun. R0.3 remains in progress pending artifact-level verification and final cross-record review.
 
-## R0.5 — Observatory blueprint (in progress)
+## R0.5 — Observatory blueprint (complete within scope)
 
-R0.5 now has a drafted [architecture blueprint](../architecture/README.md), comprising the [information architecture](../architecture/information-architecture.md), [technical blueprint](../architecture/technical-blueprint.md), [visual design system](../architecture/visual-design-system.md) and [reference research](../architecture/reference-research.md). These documents specify the proposed six-destination navigation, page-level content, research entity relationships, static-first technical architecture, visual direction, accessibility requirements and an R1 implementation sequence. R0.5 remains in progress pending full diff review and cross-document consistency checks. No application scaffold, dependencies or UI have been added.
-
-The blueprint intentionally keeps the current R0.2 and R0.3 evidence/provenance gaps visible. The R0 Final review must decide whether the documented residual gaps can be accepted as explicit limitations for R1 or whether any remaining item is a genuine blocker. Once R0.5 is reviewed and R0 Final approves the handoff, R1 begins the actual application and main UI implementation.
+R0.5 has a reviewed [architecture blueprint](../architecture/README.md), comprising the [information architecture](../architecture/information-architecture.md), [technical blueprint](../architecture/technical-blueprint.md), [visual design system](../architecture/visual-design-system.md) and [reference research](../architecture/reference-research.md). These documents specify the six-destination navigation, page-level content, research entity relationships, static-first technical architecture, visual direction, accessibility requirements and R1 implementation sequence. The blueprint was reviewed and merged in PR #7. No application scaffold, dependencies or UI were added in R0.5.
 
 ## R0.1 completion boundary
 
@@ -88,3 +86,10 @@ R0.4 now has a first publication framework: [Research Publication Standards](../
 
 
 The [ARENA Milestone Commit-to-Source/Test Traceability Map](../evidence/arena-milestone-commit-map.md) records verified changed-file lists for milestone-labelled commits M07–M45, M47–M48 and M50–M86. Duplicate M25 commits and original phase labels are preserved. Early foundational commits were recovered but cannot yet be assigned to numbered M01–M06; M46 and M49 remain milestone-specific provenance gaps. R0.1 is complete within the stated evidence boundary. Its remaining historical identity gaps are retained as explicit limitations rather than completion blockers.
+
+
+## R0 Final review and R1 handoff
+
+The [R0 Final Foundation Review](final-foundation-review.md) has been completed. It approves starting R1.1 — Application Foundation while explicitly keeping R0.2 and R0.3 open for historical artifact and provenance work. This is not a claim that all Phase 8 artifacts have been recovered or independently reproduced. The first UI may render verified content and visibly mark unknown evidence; it must not invent runs, findings or artifact provenance.
+
+**Next stage:** R1.1 — build the actual Next.js/TypeScript application shell and first homepage preview. The main UI starts here, after the R0 Final handoff.
