@@ -166,13 +166,14 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="RESEARCH PUBLICATIONS"
             title="Work in preparation."
+            id="publications-heading"
             description="Candidate manuscripts remain distinct from released publications. Their evidence status is shown as recorded."
           />
           <Link className="text-link section-heading-link" href="/publications">
             View publication register <span aria-hidden="true">↗</span>
           </Link>
         </div>
-        <div className="publication-grid" id="publications-heading">
+        <div className="publication-grid">
           {publicationCandidates.map((publication) => (
             <PublicationCard key={publication.id} publication={publication} />
           ))}
