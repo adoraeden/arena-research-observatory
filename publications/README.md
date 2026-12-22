@@ -53,4 +53,8 @@ The framework documents the expected lifecycle and review bar for future outputs
 - [Research Article Template](templates/research-article.md) — reusable evidence-linked manuscript structure.
 - [Publication Review Checklist](review-checklist.md) — pre-release quality, provenance, validity and integrity review.
 
-These documents define a process; they do not imply that any current candidate has passed review or is ready for release.
+These documents define a process; they do not imply that any current candidate has passed manuscript review or is ready for release.
+
+### R0.4 framework review — 2026-12-22
+
+The standards, article template, checklist and candidate register were reviewed together against the Phase 8 evidence ledger and reproducibility audit. The review tightened run-level provenance requirements (including working-tree state, exact invocation, runtime/platform, dependencies, seeds and artifact manifests), separated test records from experiment records, strengthened limits on causal/significance/generalisation claims, and made released-version preservation explicit. The three candidate entries and their R1 — Configured assessments remain unchanged. No publication is marked Published, no manuscript was approved, and no ARENA test suite or experiment was run as part of this documentation review.

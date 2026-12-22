@@ -6,7 +6,9 @@
 > **Prepared:** YYYY-MM-DD  
 > **Related experiment records:** [ARENA record IDs]  
 > **Related ARENA milestones:** [Phase/Milestone IDs]  
-> **Source revision:** [commit SHA or qualified range]
+> **Source revision:** [commit SHA or qualified range]  
+> **Release type:** [working draft / Observatory technical report / preprint / repository release / peer-reviewed publication]  
+> **Run IDs:** [stable run identifiers, where available]
 
 ## Abstract
 
@@ -43,8 +45,12 @@
 - Relevant source files:
 - Relevant tests:
 - Implementation caveats:
+- Experiment/run ID(s):
+- Run source commit(s):
+- Working-tree state at execution (`clean` / `dirty` / `unknown`):
+- Dirty-tree diff/patch reference, if applicable:
 
-[Do not claim a run used this revision unless run provenance supports it.]
+[Do not claim a run used the implementation revision above unless run provenance supports it. Distinguish the revision inspected for the manuscript from the revision that actually generated each run.]
 
 ## 4. Methods
 
@@ -66,7 +72,7 @@
 
 ### Data, seeds and sampling
 
-[Dataset construction, sample counts, seed list, split strategy, scenario families and exclusions.]
+[Dataset construction, sample counts, seed list and the role of each seed, split strategy, scenario families and exclusions. Identify input dataset/checkpoint versions and hashes where available.]
 
 ### Metrics
 
@@ -76,7 +82,28 @@
 
 ### Procedure
 
-[Ordered procedure sufficient for another researcher to understand and attempt the experiment.]
+[Ordered procedure sufficient for another researcher to understand and attempt the experiment. Include the exact invocation command, working directory, relevant environment variables, execution order and stopping criteria.]
+
+### Run-level provenance
+
+| Field | Recorded value | Evidence / location | Qualification |
+|---|---|---|---|
+| Experiment/run ID | | | |
+| Repository and source commit | | | |
+| Working-tree state (`clean` / `dirty` / `unknown`) | | | |
+| Dirty-tree diff/patch reference | | | |
+| Exact command and arguments | | | |
+| Working directory / relevant environment | | | |
+| Runtime version | | | |
+| OS / platform | | | |
+| Dependency versions / lockfile | | | |
+| Configuration file or configuration values | | | |
+| Seeds and seed roles | | | |
+| Input dataset/checkpoint IDs and hashes | | | |
+| Output manifest and output hashes | | | |
+| Execution date/time and timezone | | | |
+
+[Use `unknown`, `not recorded` or `not applicable` for unavailable fields. Do not reconstruct historical run details by assumption.]
 
 ## 5. Results
 
@@ -118,19 +145,21 @@
 
 ## 8. Reproducibility and artifact availability
 
-| Artifact | Identifier / location | Hash | Availability | Provenance confidence |
-|---|---|---|---|---|
-| Source | | | | |
-| Configuration | | | | |
-| Dataset | | | | |
-| Checkpoint | | | | |
-| Raw outputs | | | | |
-| Analysis | | | | |
-| Figures | | | | |
+| Artifact | Identifier / relative path | Size (bytes) | SHA-256 | Availability / access | Provenance confidence |
+|---|---|---:|---|---|---|
+| Source revision / patch | | | | | |
+| Configuration / manifest | | | | | |
+| Dataset / inputs | | | | | |
+| Checkpoint / model state | | | | | |
+| Raw machine-readable outputs | | | | | |
+| Analysis code / derived data | | | | | |
+| Figures / supplementary files | | | | |
 
 - Reproducibility level:
 - Environment and dependency versions:
-- Execution command/procedure:
+- Exact execution command and working directory:
+- Source working-tree state and dirty diff reference, if applicable:
+- Test/validation commands and outcomes (separate from experiment results):
 - Deviations from the documented procedure:
 - Access restrictions:
 
@@ -157,6 +186,15 @@
 | Claim | Claim type (observed / derived / interpreted / hypothesised) | Supporting record/artifact | Verification state | Qualification |
 |---|---|---|---|---|
 | | | | | |
+
+## Release and version record
+
+- Release type:
+- Canonical release location:
+- Release date:
+- Immutable archive/tag/commit identifier:
+- Archive checksum, where applicable:
+- Supersedes / corrected by:
 
 ## Revision history
 

@@ -14,6 +14,11 @@ Use this checklist before a manuscript moves from draft to release. Mark each it
 
 - [ ] The relevant ARENA phase, milestones and source files are identified.
 - [ ] The source commit is recorded, or uncertainty about the source revision is explicit.
+- [ ] The manuscript distinguishes the source revision inspected from the revision that generated each run.
+- [ ] Run IDs and run-to-record links are recorded where available.
+- [ ] Working-tree state at execution (`clean`, `dirty` or `unknown`) is recorded; dirty-tree diffs are referenced where available.
+- [ ] Exact commands, arguments, working directory and material environment settings are recorded, or their absence is explicit.
+- [ ] Runtime/platform and dependency versions or an environment lockfile are identified, or their absence is explicit.
 - [ ] The experiment design and comparison conditions are described.
 - [ ] Configuration values, seeds, sample counts and stopping criteria are reported.
 - [ ] Dataset construction, splits and scenario-family relationships are explained.
@@ -31,14 +36,20 @@ Use this checklist before a manuscript moves from draft to release. Mark each it
 - [ ] Training metrics are distinguished from evaluation metrics.
 - [ ] Teacher agreement is distinguished from task performance.
 - [ ] Exploratory trends are not presented as causal effects.
-- [ ] Statistical significance is claimed only when a suitable analysis supports it.
+- [ ] Statistical significance is claimed only when a suitable analysis, assumptions and unit of analysis support it.
+- [ ] Causal claims are supported by a design that permits causal inference.
+- [ ] Generalisation claims do not exceed the evaluated data, tasks, seeds, scenario families or conditions.
+- [ ] Effect estimates and uncertainty are reported where inferential comparisons are appropriate.
 - [ ] Failed runs, exclusions and contradictory results are not hidden.
 
 ## D. Evidence and provenance
 
 - [ ] All material claims link to an experiment record or primary evidence.
 - [ ] Source, dataset, checkpoint, configuration and output identities are recorded where available.
-- [ ] Hashes are provided for important artifacts where feasible.
+- [ ] Hashes and byte sizes are provided for important input/output artifacts where feasible.
+- [ ] The artifact manifest identifies relative paths, availability/access conditions and provenance confidence.
+- [ ] Dataset/checkpoint identities and hashes are distinguished from output identities and hashes.
+- [ ] Test commands/results are recorded separately from experiment commands/results.
 - [ ] A timestamp or filename is not treated as proof of source/run identity.
 - [ ] Recovered local or ignored outputs are labelled as such.
 - [ ] Internal numerical reconciliation is not described as independent reproduction.
@@ -65,7 +76,10 @@ Use this checklist before a manuscript moves from draft to release. Mark each it
 - [ ] Figures are faithful to the underlying data and analysis.
 - [ ] Artifact links resolve and access restrictions are stated.
 - [ ] No secrets, private data or restricted files are exposed.
-- [ ] The publication ID, version, status and revision history are present.
+- [ ] The publication ID, version, status, release type and revision history are present.
+- [ ] A released version has a stable canonical location and an immutable, retrievable snapshot (tag/commit or archive identifier and checksum where applicable).
+- [ ] Corrections and later versions retain links to prior released versions.
+- [ ] A preprint, repository release or technical report is not mislabelled as peer-reviewed.
 
 ## G. Release decision
 
