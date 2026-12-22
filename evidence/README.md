@@ -128,4 +128,4 @@ This is an initial evidence inventory, not a complete catalogue of all ARENA mil
 
 ## Milestone commit traceability
 
-The [ARENA Milestone Commit-to-Source/Test Traceability Map](arena-milestone-commit-map.md) records the first inspected tranche of milestone-labelled commit patches (M07–M30), including changed source and test files, duplicate M25 history and explicit provenance gaps. It is a partial map; later milestones and older non-labelled history remain to be inspected.
+The [ARENA Milestone Commit-to-Source/Test Traceability Map](arena-milestone-commit-map.md) records verified changed-file lists for milestone-labelled commits M07–M45, M47–M48 and M50–M86, including duplicate M25 history and original phase labels. It preserves unresolved M01–M06 numbered identities and M46/M49 milestone-specific provenance gaps. Early foundation commits have been recovered but are not assigned invented milestone numbers.
