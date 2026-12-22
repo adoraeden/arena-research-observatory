@@ -73,9 +73,11 @@ R0.2 has begun with the [ARENA Evidence Ledger & Provenance Register](../evidenc
 
 R0.3 has a [Phase 8 Reproducibility Audit](../evidence/phase-8-reproducibility-audit.md) covering configuration completeness, source linkage, artifact availability, validation scope and independent-rerun gaps for M79–M86. The audit now assigns conservative evidence levels: all four investigation groups are R1 — Configured; partial source anchors do not meet the complete R2 execution/environment requirement. It also distinguishes the two historical M83 file hashes from a complete R3 artifact-verifiable bundle. A reusable manifest specification is defined. No historical experiment or full test suite was rerun. R0.3 remains in progress pending artifact-level verification and final cross-record review.
 
-## Next work package: R0.5
+## R0.5 — Observatory blueprint (in progress)
 
-R0.5 is the next step: define the Observatory's information architecture, research navigation, content relationships, page responsibilities, key interaction flows, visual direction and implementation options. It includes reference research and a concrete screen/content blueprint, but still does not include application scaffolding or UI implementation. The current R0.2 and R0.3 evidence/provenance gaps must remain visible in the blueprint and be carried into the final R0 risk review rather than hidden or guessed. Once R0.5 is reviewed and R0 Final approves the foundation, R1 begins the actual application and main UI implementation.
+R0.5 now has a drafted [architecture blueprint](../architecture/README.md), comprising the [information architecture](../architecture/information-architecture.md), [technical blueprint](../architecture/technical-blueprint.md), [visual design system](../architecture/visual-design-system.md) and [reference research](../architecture/reference-research.md). These documents specify the proposed six-destination navigation, page-level content, research entity relationships, static-first technical architecture, visual direction, accessibility requirements and an R1 implementation sequence. R0.5 remains in progress pending full diff review and cross-document consistency checks. No application scaffold, dependencies or UI have been added.
+
+The blueprint intentionally keeps the current R0.2 and R0.3 evidence/provenance gaps visible. The R0 Final review must decide whether the documented residual gaps can be accepted as explicit limitations for R1 or whether any remaining item is a genuine blocker. Once R0.5 is reviewed and R0 Final approves the handoff, R1 begins the actual application and main UI implementation.
 
 ## R0.1 completion boundary
 
