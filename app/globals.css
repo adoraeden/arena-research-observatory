@@ -1021,6 +1021,7 @@ button {
   font-size: 22px;
 }
 
+.empty-state h1,
 .empty-state h2 {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
