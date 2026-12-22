@@ -66,20 +66,20 @@ The application should first build a typed content registry that points to the c
 
 Suggested R1 content layout:
 
-    content/                 # curated pages and typed registry; not duplicate evidence
-      registry/
-      research-areas/
-      research-questions/
-      investigations/
-      experiments/
-      runs/                 # only real, separately identified executions
-      findings/
-      publications/
-      systems/
-      shared/
+    content/
+      registry/              # typed metadata and links; not duplicate evidence bodies
+        research-areas/
+        research-questions/
+        investigations/
+        experiments/
+        runs/                 # only real, separately identified executions
+        findings/
+        publications/
+        systems/
         taxonomy.yml
         sources.yml
         glossary.yml
+      editorial/              # new Observatory-only explanatory pages
 
     public/
       figures/
