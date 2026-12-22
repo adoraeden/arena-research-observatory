@@ -1561,3 +1561,25 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+.inline-link {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent-strong) 48%, transparent);
+  text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.archive-note-top {
+  margin-top: -22px;
+}
+
+@media (max-width: 600px) {
+  .archive-note-top {
+    margin-top: -9px;
+  }
+}
