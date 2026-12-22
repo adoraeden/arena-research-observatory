@@ -67,24 +67,18 @@ Existing commits are historical records and will not be rewritten or squashed me
 
 The repository already contains a Phase 8 audit, four Phase 8 experiment evidence records, a central evidence inventory and a publication register. These are useful starting material, not proof that the complete ARENA research inventory is finished.
 
-R0.1 has a repository-level inventory in [ARENA Research Inventory](../evidence/arena-research-inventory.md), a [Milestone Catalogue & System Workflows](../evidence/arena-milestone-catalogue.md), a [Source, Test & Artifact Map](../evidence/arena-source-map.md), and a [Milestone Commit-to-Source/Test Traceability Map](../evidence/arena-milestone-commit-map.md). The verified patch-level commit map covers M07–M45, M47–M48 and M50–M86, preserving duplicate M25 history and original phase labels. M01–M06 numbered identities and M46/M49 milestone-specific provenance remain unresolved. Final R0.1 cross-record review is in progress; patch-level attribution is no longer an open task.
+R0.1 has a repository-level inventory in [ARENA Research Inventory](../evidence/arena-research-inventory.md), a [Milestone Catalogue & System Workflows](../evidence/arena-milestone-catalogue.md), a [Source, Test & Artifact Map](../evidence/arena-source-map.md), and a [Milestone Commit-to-Source/Test Traceability Map](../evidence/arena-milestone-commit-map.md). The verified patch-level commit map covers M07–M45, M47–M48 and M50–M86, preserving duplicate M25 history and original phase labels. M01–M06 numbered identities and M46/M49 milestone-specific provenance remain unresolved. R0.1 is complete within its documented inventory scope: the phase/milestone catalogue, source/test map, patch-level commit map, experiment cross-links and evidence boundaries have been reviewed. The unresolved M01–M06, M46 and M49 identities remain explicit limitations, not silently filled gaps.
 
-R0.2 has begun with the [ARENA Evidence Ledger & Provenance Register](../evidence/arena-evidence-ledger.md), consolidating Phase 8 experiment status, source anchors, artifact availability, validation scope and provenance gaps. R0.2 remains in progress pending artifact manifests and cross-record review.
+R0.2 has begun with the [ARENA Evidence Ledger & Provenance Register](../evidence/arena-evidence-ledger.md), consolidating Phase 8 experiment status, source anchors, artifact availability, validation scope and provenance gaps. R0.2 remains in progress: Phase 8 evidence records are consolidated, while artifact hashes, historical source-to-output lineage and final cross-record consistency review remain open.
 
 R0.3 has begun with the [Phase 8 Reproducibility Audit](../evidence/phase-8-reproducibility-audit.md), covering configuration completeness, source linkage, artifact availability, validation scope and independent-rerun gaps for M79–M86. It defines a manifest specification for future runs. No historical experiment was rerun.
 
-## R0.1 remaining review
+## R0.1 completion boundary
 
-1. Recheck M01–M06, M46 and M49 against available historical records; preserve unresolved status where exact provenance cannot be established.
-2. Verify Phase 8 experiment cross-links to runners, analysis scripts, tests and tracked or recovered artifacts.
-3. Review diagram labels to distinguish conceptual workflows from inspected runtime sequences.
-4. Check consistency across the inventory, catalogue, source map, milestone commit map and Phase 8 evidence records.
-5. Confirm that all claims preserve the distinction between implementation, tests present, recorded test execution, experiment outputs, reconciliation and independent reproduction.
-
-The milestone-level changed-file attribution is already recorded in the companion commit map; remaining work must not describe that completed patch-level mapping as pending.
+R0.1's completion means the available research inventory and historical patch-level traceability have been documented and cross-checked. It does not mean all milestone identities are known, every historical artifact has been recovered, or all source-to-output lineage is complete. M01–M06 numbered identities and M46/M49 milestone-specific commit provenance remain unresolved by design unless new primary evidence becomes available.
 
 
 R0.4 now has a first publication framework: [Research Publication Standards](../publications/standards.md), a [Research Article Template](../publications/templates/research-article.md), and a [Publication Review Checklist](../publications/review-checklist.md). The [publication register](../publications/README.md) has also been corrected to reflect the recovered and numerically reconciled M84–M86 training outputs while retaining the distinction between reconciliation and independent rerunning. R0.4 remains in progress pending review and cross-record consistency checks.
 
 
-The [ARENA Milestone Commit-to-Source/Test Traceability Map](../evidence/arena-milestone-commit-map.md) records verified changed-file lists for milestone-labelled commits M07–M45, M47–M48 and M50–M86. Duplicate M25 commits and original phase labels are preserved. Early foundational commits were recovered but cannot yet be assigned to numbered M01–M06; M46 and M49 remain milestone-specific provenance gaps. R0.1 remains in progress only for final cross-document consistency, experiment-link verification and evidence-boundary review.
+The [ARENA Milestone Commit-to-Source/Test Traceability Map](../evidence/arena-milestone-commit-map.md) records verified changed-file lists for milestone-labelled commits M07–M45, M47–M48 and M50–M86. Duplicate M25 commits and original phase labels are preserved. Early foundational commits were recovered but cannot yet be assigned to numbered M01–M06; M46 and M49 remain milestone-specific provenance gaps. R0.1 is complete within the stated evidence boundary. Its remaining historical identity gaps are retained as explicit limitations rather than completion blockers.
