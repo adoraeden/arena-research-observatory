@@ -25,7 +25,7 @@ export function ExperimentCard({ record, index }: ExperimentCardProps) {
           <span className="status-dot" aria-hidden="true" />
           {record.reproducibility}
         </span>
-        <Link className="text-link" href={`/experiments#${record.slug}`}>
+        <Link className="text-link" href={`/experiments/${record.slug}`}>
           View record <span aria-hidden="true">↗</span>
         </Link>
       </div>
