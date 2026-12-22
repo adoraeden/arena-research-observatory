@@ -35,6 +35,7 @@ export default function PublicationsPage() {
         <div className="publication-list">
           {publicationCandidates.map((publication) => (
             <PublicationCard
+              fullWidth
               key={publication.id}
               publication={publication}
             />
