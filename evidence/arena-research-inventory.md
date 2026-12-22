@@ -145,8 +145,8 @@ This discrepancy is recorded for Observatory inventory purposes. No change to th
 
 The following remain outside the scope of this initial repository-level inventory:
 
-1. A milestone-by-milestone evidence register for M01–M78, with source commit links and verified outcomes.
-2. A complete mapping of each milestone to its exact source files, tests and tracked/untracked experiment artifacts.
+1. Numbered identities and exact milestone provenance for M01–M06, M46 and M49, where original records may still be recoverable.
+2. A complete artifact-level register linking each experiment output to its exact run configuration, generating source revision, artifact hashes and validation history. The companion milestone commit map already records verified changed-file lists for M07–M45, M47–M48 and M50–M86; that patch-level mapping is not line-level authorship or artifact provenance.
 3. Local artifact inventory and SHA-256 hashes for ignored checkpoints and generated results.
 4. Exact source-revision-to-artifact provenance for historical M82/M83 and M86 outputs.
 5. Independent reproduction status for each experiment, separated from saved-output consistency checks.
@@ -156,6 +156,6 @@ The following remain outside the scope of this initial repository-level inventor
 
 ## 9. R0.1 completion assessment
 
-**Not complete.** This document establishes the repository snapshot, authoritative phase grouping, major research strands, tracked source/test domains, known tracked outputs and initial documentation discrepancies.
+**Inventory established; final R0.1 review remains open.** This document establishes the repository snapshot, authoritative phase grouping, major research strands, tracked source/test domains, known tracked outputs and documentation discrepancies. The companion [milestone commit map](arena-milestone-commit-map.md) records verified patch-level changed-file attribution for milestone-labelled commits M07–M45, M47–M48 and M50–M86.
 
-R0.1 still requires a deeper milestone-level inventory and evidence review before it can be marked complete. The next logical work package is to expand the evidence/provenance mapping without rerunning or overwriting historical experiments.
+Remaining gaps are explicit: M01–M06 numbered identities, M46/M49 milestone-specific provenance, exact source-revision-to-artifact linkage for historical ignored outputs, and independent reproduction status. The source/test map and experiment records provide subsystem and Phase 8 traceability, but do not claim line-level attribution or fresh test execution. R0.1 should close only after cross-document links, diagram labels and these evidence boundaries have been reviewed together.
