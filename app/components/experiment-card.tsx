@@ -17,7 +17,7 @@ export function ExperimentCard({ record, index }: ExperimentCardProps) {
       </div>
       <p className="record-milestones">{record.milestones} · PHASE 8</p>
       <h3>
-        <Link href={`/experiments#${record.slug}`}>{record.title}</Link>
+        <Link href={`/experiments/${record.slug}`}>{record.title}</Link>
       </h3>
       <p className="record-description">{record.description}</p>
       <div className="record-card-footer">
@@ -25,7 +25,7 @@ export function ExperimentCard({ record, index }: ExperimentCardProps) {
           <span className="status-dot" aria-hidden="true" />
           {record.reproducibility}
         </span>
-        <Link className="text-link" href={`/experiments#${record.slug}`}>
+        <Link className="text-link" href={`/experiments/${record.slug}`}>
           View record <span aria-hidden="true">↗</span>
         </Link>
       </div>
