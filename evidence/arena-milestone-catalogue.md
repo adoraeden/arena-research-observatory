@@ -268,9 +268,9 @@ The phase assignment below follows the authoritative twelve-phase roadmap, not n
 | Phase | Milestones | Research/build focus | Current inventory confidence |
 |---|---:|---|---|
 | P1 — Simulation Engine | M01–M20 | Establish a running world, simulation loop, rendering and early integrated foundations. | M07–M20 titles visible; M01–M06 numbered identities unresolved despite recovered early foundation commits; roadmap grouping authoritative. |
-| P2 — Agents & Decision-Making | M21–M30 | Perception, decisions, actions, autonomous behaviour and policy abstraction. | Titles visible in milestone commit history; source mapping pending. |
-| P3 — Resource Systems | M31–M40 | Resource/world visualisation, placement, spawning, collection and regeneration. | Titles visible; historical phase-label discrepancy noted. |
-| P4 — Analytics Foundation | M41–M43 | Resource dynamics and population/environment analytics. | Titles visible; detailed metric definitions require source mapping. |
+| P2 — Agents & Decision-Making | M21–M30 | Perception, decisions, actions, autonomous behaviour and policy abstraction. | Milestone commit patches and current source/test families mapped; M25 duplicate history preserved. |
+| P3 — Resource Systems | M31–M40 | Resource/world visualisation, placement, spawning, collection and regeneration. | Milestone commit patches and current source/test families mapped; historical phase-label discrepancy noted. |
+| P4 — Analytics Foundation | M41–M43 | Resource dynamics and population/environment analytics. | Milestone commit patches and current source/test families mapped; metric semantics remain a separate code-level review topic. |
 | P5 — Artificial-Life Lifecycle | M44–M50 | Energy, aging, death, population updates, reproduction and integration. | M46/M49 commit provenance needs further checking. |
 | P6 — Evolutionary Foundations | M51–M57 | Fitness, selection, reproduction, generation cycles, seeds and strategy comparisons. | Milestone commit subjects visible; experiment artifact audit is separate. |
 | P7 — Neuroevolution | M58–M67 | Neural networks as genomes, mutation, inherited policies and agent comparisons. | Milestone commit subjects visible; do not conflate evolution with gradient training. |
@@ -287,13 +287,12 @@ The phase assignment below follows the authoritative twelve-phase roadmap, not n
 - It does not describe tabular Q-learning as DQN.
 - It does not mark any research paper as published.
 
-## 9. Remaining R0.1 work
+## 9. Remaining R0.1 review
 
-1. Resolve M01–M06 using original project records, early repository snapshots or continuity exports.
-2. Resolve exact source commit provenance for M46 and M49.
-3. Map each milestone to concrete source paths and relevant tests.
-4. Link experiment-producing milestones to their experiment records, tracked reports or local/ignored artifact evidence.
-5. Check whether milestone commit subjects are supported by the resulting source tree; record any discrepancies.
-6. Review the diagrams against implementation details before treating them as code-level architecture specifications.
+1. Keep M01–M06 numbered identities unresolved unless original records establish their exact milestone titles and scopes; do not assign the recovered foundational commits invented numbers.
+2. Recheck M46 and M49 provenance against available historical records. Their lifecycle scope is retained from established project continuity, but their milestone-specific commit identities remain unverified.
+3. Verify cross-links from M79–M86 catalogue entries to the corresponding experiment records, source/test paths and artifact qualifications.
+4. Label the development, lifecycle and learning diagrams according to their evidence level: conceptual workflow versus inspected implementation sequence.
+5. Check status language across the inventory, source map, milestone map and R0 plan for consistency.
 
-**R0.1 status: In progress.** The milestone catalogue and patch-level commit map now cover the verified milestone-labelled history through M86, with explicit gaps for M01–M06, M46 and M49. This is not the final evidence ledger or reproducibility audit.
+**R0.1 status: Research inventory and verified milestone commit-patch map established; final consistency review in progress.** The patch map covers M07–M45, M47–M48 and M50–M86. M01–M06 numbered identities and M46/M49 milestone-specific provenance remain unresolved. The catalogue is not a substitute for the Phase 8 evidence ledger or reproducibility audit.
