@@ -63,9 +63,12 @@ export default async function ExperimentDetailPage({ params }: ExperimentPagePro
         <p className="record-detail-summary">{record.description}</p>
         <div className="detail-metadata-row">
           <span>{record.milestones}</span>
-          <span>Neural Networks &amp; Learning Systems</span>
+          {researchArea ? (
+            <Link href={`/research/${researchArea.slug}`}>
+              {researchArea.phase} · {researchArea.title} ↗
+            </Link>
+          ) : null}
           <span>{record.reproducibility}</span>
-          {researchArea ? <Link href={`/research/${researchArea.slug}`}>Research area: {researchArea.title} ↗</Link> : null}
         </div>
       </header>
 
