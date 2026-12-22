@@ -5,7 +5,6 @@ import styles from "./search.module.css";
 import {
   filterSearchRecords,
   getSearchFacets,
-  searchIndex,
   searchRecords,
   type SearchFilters,
 } from "@/app/lib/search-index";
@@ -100,7 +99,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               </select>
             </label>
             <label>
-              <span>Research area</span>
+              <span>Research phase</span>
               <select defaultValue={filters.area ?? ""} name="area">
                 <option value="">All phases</option>
                 {facets.areas.map((area) => (
