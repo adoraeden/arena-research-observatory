@@ -10,15 +10,15 @@ This register tracks potential research outputs arising from ARENA. A candidate 
 - **In preparation:** a manuscript is actively being written.
 - **Published:** formally released with a stable public reference.
 
-No entry is marked Published.
+No entry is marked Published. Reproducibility levels refer to the conservative assessment in the [Phase 8 Reproducibility Audit](../evidence/phase-8-reproducibility-audit.md). R1 — Configured does not mean independently rerun or artifact-verifiable.
 
 ## Publication candidates
 
-| ID | Working title | Research scope | Evidence base | Current status | Main qualification / next requirement |
+| ID | Working title | Research scope | Evidence base | Reproducibility level | Current status | Main qualification / next requirement |
 |---|---|---|---|---|---|
-| ARENA-RP-01 | Learning Dynamics in a NumPy MLP: Controlled Supervised Experiments | M68–M81, focused on M79–M81 | Synthetic 2–16–1 function-approximation task; learning curves; one-seed four-rate comparison; five-seed four-rate comparison | Evidence gathering | Narrow synthetic task and small seed sample. Preserve distinction between implementation validation and empirical claims; consider adding additional target functions or architectures before broad claims. |
-| ARENA-RP-02 | Imitation Learning in ARENA: From Demonstrations to Behaviour | M82–M83 | Demonstration dataset; baseline/Xavier/weighting reports; five-seed paired simulation evaluation | Draftable as a qualified preliminary study | Checkpoint-to-run provenance is not independently established; evaluation uses one scenario family and short episodes; only Xavier checkpoint tested in simulation. |
-| ARENA-RP-03 | Tabular Reinforcement Learning in a Fixed-Step Artificial-Life Simulation | M84–M86 | Discrete state/reward/experience model; Q-table; Q-learning; epsilon-greedy; simulation training runner and analysis pipeline | Evidence gathering — training outputs recovered and numerically reconciled; preliminary training trend documented | Outputs were recovered from local ignored artifacts and reconciled internally, not independently rerun. No frozen greedy-policy evaluation or matched baseline comparison exists; policy-performance claims are therefore unsupported. |
+| ARENA-RP-01 | Learning Dynamics in a NumPy MLP: Controlled Supervised Experiments | M68–M81, focused on M79–M81 | Synthetic 2–16–1 function-approximation task; learning curves; one-seed four-rate comparison; five-seed four-rate comparison | R1 — Configured | Evidence gathering | Narrow synthetic task and small seed sample. Preserve distinction between implementation validation and empirical claims; consider adding additional target functions or architectures before broad claims. |
+| ARENA-RP-02 | Imitation Learning in ARENA: From Demonstrations to Behaviour | M82–M83 | Demonstration dataset; baseline/Xavier/weighting reports; five-seed paired simulation evaluation | R1 — Configured | Draftable as a qualified preliminary study | Checkpoint-to-run provenance is not independently established; evaluation uses one scenario family and short episodes; only Xavier checkpoint tested in simulation. |
+| ARENA-RP-03 | Tabular Reinforcement Learning in a Fixed-Step Artificial-Life Simulation | M84–M86 | Discrete state/reward/experience model; Q-table; Q-learning; epsilon-greedy; simulation training runner and analysis pipeline | R1 — Configured | Evidence gathering — training outputs recovered and numerically reconciled; preliminary training trend documented | Outputs were recovered from local ignored artifacts and reconciled internally, not independently rerun. No frozen greedy-policy evaluation or matched baseline comparison exists; policy-performance claims are therefore unsupported. |
 
 ## Candidate boundaries
 
