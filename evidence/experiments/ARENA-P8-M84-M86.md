@@ -8,12 +8,12 @@
 | Project | ARENA — Adaptive Intelligence Research Laboratory |
 | Phase / milestones | Phase 8 — Neural Networks & Learning Systems / M84–M86 |
 | Research grouping | Tabular Reinforcement Learning |
-| Status | Implemented; tests present; experiment pipeline implemented; outcome evidence pending |
+| Status | Implementation confirmed; tests present in source; M86 training outputs recovered locally; numerical evidence reconciled; separate greedy-policy evaluation not conducted; unpublished |
 | M84 source commit | `60451bf4fbc3bfb633622679b0e01dc62ee35a54` |
 | M85 source commit | `52a99e3cd29f7987d2aa942a584810d4aff18bdc` |
 | M86 source commit | `57d62f3468de01b2077986f042fef8b4356a9282` |
 
-This is an implementation and experiment-design record. The generated M86 results were not present in the tracked repository tree inspected for the Phase 8 audit. No measured learning outcome is claimed here.
+This record documents the implementation and the recovered M86 training results. The M86 output artifacts were present in the user's local ignored results directory during the December 2026 evidence reconciliation, although they were not present in the tracked ARENA repository tree inspected for the initial Phase 8 audit. The local artifacts were not committed to the ARENA engine repository as part of this reconciliation.
 
 ## 1. Research question and scope
 
@@ -49,7 +49,7 @@ M85 adds:
 - Epsilon-greedy action selection: selects exploratory actions with probability epsilon and otherwise selects an action with the highest current Q-value.
 - `EpsilonScheduler`: controls exploration decay subject to configured bounds.
 
-The implementation uses a finite discrete state space derived from the encoder categories. The Q-table is explicit and inspectable in principle, but the M86 analysis script notes that Q-table snapshots were not recorded in its training report.
+The implementation uses a finite discrete state space derived from the encoder categories. The Q-table is explicit and inspectable in principle, but the M86 analysis report states that Q-table snapshots were not recorded in its training report.
 
 M85 committed implementation and tests. The presence of tests is not a fresh execution result from this Observatory audit.
 
@@ -88,75 +88,106 @@ The committed `scripts/run_q_learning_experiment.py` specifies:
 
 The runner creates a separate `QLearning` learner for each seed and writes per-seed JSON reports plus an aggregate JSON report under `results/q_learning_training/`.
 
-The committed analysis script specifies a learning rate of 0.1 and discount factor of 0.99 in its report. It analyses early (episodes 1–20), middle (41–60) and late (81–100) training windows, and ten-episode blocks across seed-level averages. It generates reward and resource-progression charts.
+The analysis script reports learning rate 0.1 and discount factor 0.99. It analyses early (episodes 1–20), middle (41–60) and late (81–100) training windows, and ten-episode blocks across seed-level averages. It generates reward and resource-progression charts.
 
-## 5. Evidence availability and result status
+## 5. Recovered M86 training results
 
-The inspected ARENA main-branch recursive tree contains:
+The following outputs were recovered from the local `results/q_learning_training/` directory:
 
-- `src/arena/intelligence/reinforcement_learning.py`
-- `src/arena/experiments/q_learning_experiment.py`
-- `scripts/run_q_learning_experiment.py`
-- `scripts/analyze_q_learning_experiment.py`
-- `tests/test_reinforcement_learning.py`
-- `tests/test_q_learning_experiment.py`
-
-It does not contain the generated files expected under `results/q_learning_training/`, including:
-
-- `m86_q_learning_training_seed_42.json` and corresponding reports for the other seeds;
-- `m86_q_learning_training_summary.json`;
-- `m86_q_learning_training_analysis.json`;
-- `m86_q_learning_training_analysis.md`;
-- `m86_reward_progression.png`;
+- Five per-seed JSON reports: seeds 42, 123, 7, 99 and 2026.
+- `m86_q_learning_training_summary.json`.
+- `m86_q_learning_training_analysis.json`.
+- `m86_q_learning_training_analysis.md`.
+- `m86_reward_progression.png`.
 - `m86_resource_progression.png`.
 
-Therefore, the repository evidence supports the existence of the implementation, runner and analysis pipeline, but not the actual measured M86 outcomes. The files may exist in a local ignored results directory; this record does not claim they do not exist. Their availability and integrity remain to be checked.
+Each per-seed report contains 100 episodes. The five reported run summaries are:
 
-No claims are made here about reward increasing, Q-values converging, survival improving, or the learned policy outperforming a baseline.
+| Seed | Mean reward | Mean resources collected | Mean survival time | Survival rate | Termination rate | Final epsilon |
+|---:|---:|---:|---:|---:|---:|---:|
+| 42 | 25.5133 | 15.5133 | 10.0 s | 100% | 0% | 0.366032 |
+| 123 | 29.8250 | 19.8250 | 10.0 s | 100% | 0% | 0.366032 |
+| 7 | 31.7000 | 21.7000 | 10.0 s | 100% | 0% | 0.366032 |
+| 99 | 30.3850 | 20.3850 | 10.0 s | 100% | 0% | 0.366032 |
+| 2026 | 30.0567 | 20.0567 | 10.0 s | 100% | 0% | 0.366032 |
 
-## 6. Important experimental limitations
+### Performance across training stages
 
-The committed analysis design itself notes several limitations:
+Values are mean ± sample standard deviation across the five seed-level averages (n = 5).
+
+| Training stage | Mean reward | Mean resources | Mean survival time | Survival rate |
+|---|---:|---:|---:|---:|
+| Early (episodes 1–20) | 28.42 ± 3.24 | 18.42 ± 3.24 | 10.00 ± 0.00 s | 100% ± 0% |
+| Middle (episodes 41–60) | 28.45 ± 9.71 | 18.45 ± 9.71 | 10.00 ± 0.00 s | 100% ± 0% |
+| Late (episodes 81–100) | 33.58 ± 6.55 | 23.58 ± 6.55 | 10.00 ± 0.00 s | 100% ± 0% |
+
+The late-window mean resource collection is approximately 28.0% higher than the early-window mean. Reward is exactly five points higher than resource collection in the reported stage means, consistent with the constant survival-time contribution for episodes in which the agent survives the full ten-second duration. Reward and resource collection therefore should not be treated as independent outcome measures.
+
+Survival is saturated at 100% in all three windows and does not distinguish the training stages in this experiment. The middle and late windows show notable between-seed variability; the reported sample standard deviations are descriptive and are based on only five seed-level averages.
+
+### Interpretation
+
+The saved training records show a higher mean resource-collection level in the late training window than in the early window. This is a descriptive training-performance trend across the five tested seeds. It does not by itself demonstrate that the learned greedy policy is better.
+
+Exploration remained active throughout training. The final epsilon for every seed was approximately 0.366032, above the configured minimum of 0.05. The recorded behaviour therefore includes exploratory action selection. The experiment does not isolate the effect of Q-value learning from the simultaneous reduction in exploration.
+
+The agent survived all 500 recorded episodes and completed all 600 simulation steps in each episode. Survival performance was already saturated in the early window. Resource collection is consequently the more discriminating outcome in these results.
+
+## 6. Numerical reconciliation and evidence integrity
+
+The following read-only checks were performed against the recovered local files:
+
+1. Confirmed that all five per-seed reports exist and each contains 100 episodes.
+2. Compared each per-seed report with its corresponding run in the aggregate summary. All seven episode-level fields — `total_reward`, `resources_collected`, `survival_time`, `final_energy`, `steps_completed`, `agent_survived` and `terminated` — matched across all 500 episodes, within a numerical tolerance of 1e-12 for numeric fields and exact equality for Boolean fields.
+3. Compared the Markdown stage table with the analysis JSON; the displayed values agree.
+4. Inspected the analysis implementation. It calculates a mean within each seed first, then calculates the mean and sample standard deviation across seed-level averages. This is an appropriate descriptive aggregation for repeated training runs in which episodes within a run share a developing Q-table.
+5. Independently recalculated the mean and sample standard deviation for four metrics across the three training windows directly from the aggregate episode records. All 12 comparisons matched the saved analysis JSON within 1e-10.
+6. Independently recalculated mean and sample standard deviation for reward and resource collection across all ten consecutive ten-episode blocks. All 20 comparisons matched the saved analysis JSON within 1e-10.
+
+The stage and block calculations are therefore numerically reproducible from the recovered episode records. The aggregate episode data are internally consistent with the individual seed reports.
+
+These checks establish internal consistency and reproducibility of the saved analysis from the saved records. They do not independently reproduce the original simulation runs, establish the exact historical source revision used at runtime, or prove that no earlier artifact was overwritten.
+
+## 7. Experimental limitations
 
 1. Measurements are from training episodes, not held-out evaluation.
-2. Exploration remains active during training.
-3. Total reward includes survival reward.
-4. Average performance alone does not establish that the learned policy improved.
-5. Q-table snapshots are not recorded, so Q-value evolution is not directly analysed.
-6. The runner uses five seeds, one learning agent and three resources per episode.
-7. No separate evaluation with learning and exploration disabled is described by the M86 runner/analysis.
+2. Exploration remains active during training; the final epsilon is approximately 0.366032.
+3. The learning process and exploration schedule both change over time, so the observed trend does not isolate their effects.
+4. Total reward includes survival reward and is not independent of resource collection in these results.
+5. Survival rate is 100% throughout and therefore does not demonstrate a survival improvement.
+6. Q-table snapshots were not recorded, so Q-value evolution and policy stability cannot be directly analysed.
+7. Five seeds provide limited information about run-to-run variability.
+8. Each episode uses one learning agent and three resources in the existing scenario generator.
+9. No separate evaluation with learning and exploration disabled was conducted.
+10. No comparison against the rule-based policy or another baseline was conducted.
+11. No evaluation on held-out scenario families or unseen environment configurations was conducted.
+12. The saved-output reconciliation verifies consistency of local artifacts, not independent reproduction of the training run.
 
-A results-led study should evaluate the learned greedy policy (epsilon = 0, no parameter updates) on separate episodes and scenario seeds. A baseline comparison should use matched initial conditions and clearly defined outcomes. If the aim is to claim generalisation, hold out scenario families or environment configurations rather than only changing random seeds.
+A stronger follow-up should evaluate a frozen greedy policy (epsilon = 0, no Q-table updates) on separate episodes. A baseline comparison should use matched initial conditions and clearly defined outcomes. If the aim is to claim generalisation, hold out scenario families or environment configurations rather than only changing random seeds.
 
-## 7. Validation and provenance
+## 8. Validation and provenance
 
-The M84, M85 and M86 commits add implementation and test files. The Phase 8 audit inspected their source and test presence but did not execute the test suite or training runner.
+The M84, M85 and M86 commits add implementation and test files. The Phase 8 audit inspected their source and test presence but did not execute the test suite or training runner. The present evidence reconciliation did not rerun the training experiment or test suite.
 
-The M86 runner defines output paths and a configuration, but the actual generated output files were not present in the tracked repository tree. A future evidence reconciliation should record:
+The M86 source commit is known, but the exact source revision used to generate the historical local artifacts has not been independently established. The recovered artifacts were in an ignored local results directory and were not committed to the ARENA engine repository during this audit. Artifact hashes and a cryptographically verifiable run manifest have not yet been added to this record.
 
-- exact source commit used for the run;
-- configuration and seed list;
-- hashes of each per-seed report and aggregate report;
-- hashes of analysis outputs and charts;
-- consistency between per-seed reports and aggregate data;
-- whether the runner completed all 500 episodes;
-- any interruptions, reruns or overwritten artifacts.
-
-## 8. Next evidence work
-
-Before upgrading this record into a results-bearing experiment report:
-
-1. Check the user's local `C:\Users\adora\ARENA\results\q_learning_training\` directory for the expected M86 files.
-2. Inspect per-seed JSON reports and aggregate consistency.
-3. Establish checkpoint/Q-table persistence, if any; the current runner code should not be assumed to save a reusable Q-table unless inspected.
-4. Run a separate greedy-policy evaluation on fresh scenarios, with learning updates disabled.
-5. Compare against an appropriate baseline using paired initial conditions.
-6. Report uncertainty across seeds and avoid equating training reward with learned-policy quality.
-
-Do not rerun the 500-episode training experiment or overwrite outputs merely to fill this Observatory record without first checking the existing local artifacts and obtaining explicit approval.
+No Q-table checkpoint or snapshot was identified in the recovered output listing. The aggregate and per-seed JSON files record episode-level outcomes, not a reusable learned Q-table.
 
 ## 9. Research relationship and publication assessment
 
-M84–M86 are a coherent tabular reinforcement-learning implementation strand. The working publication candidate is **“Tabular Reinforcement Learning in a Fixed-Step Artificial-Life Simulation.”**
+M84–M86 form a coherent tabular reinforcement-learning implementation and training-experiment strand. The working publication candidate is **“Tabular Reinforcement Learning in a Fixed-Step Artificial-Life Simulation.”**
 
-At present, the candidate is an implementation/methods record with empirical outcomes pending. A technical note may describe the state abstraction, reward design, Q-learning implementation and simulation integration. A results-led paper requires recovery and verification of M86 outputs and a separate policy evaluation that measures performance outside active training.
+The evidence now supports a results-bearing account of the training experiment and its descriptive performance trend, with explicit limitations. It does not yet support a claim that the learned policy outperforms a baseline or generalises to unseen scenarios. RP-03 should remain an evidence-gathering / preliminary-results candidate rather than being marked published.
+
+A technical note can describe the state abstraction, reward design, Q-learning implementation and simulation integration, alongside the reconciled training results. A stronger policy-performance study requires a separate greedy-policy evaluation, preferably with a matched rule-based baseline.
+
+## 10. Next evidence work
+
+1. Preserve the recovered local M86 outputs unchanged.
+2. If artifact-level provenance is required, calculate and record SHA-256 hashes for the five seed reports, aggregate report, analysis JSON, Markdown report and both charts.
+3. Inspect the runner and experiment implementation to determine whether a Q-table can be exported or whether a controlled persistence mechanism is needed for future evaluation. Do not infer a saved checkpoint from the episode reports.
+4. Design a separate evaluation with learning updates disabled and epsilon set to zero.
+5. Compare the frozen learned policy against an appropriate baseline using paired initial conditions and fresh scenario seeds.
+6. Report uncertainty across seeds and distinguish training performance from held-out policy performance.
+
+Do not rerun the 500-episode training experiment or overwrite outputs merely to fill this Observatory record. The recovered experiment evidence should be preserved.
