@@ -2210,3 +2210,226 @@ button {
     grid-column: auto;
   }
 }
+
+
+/* Research area navigation and phase detail pages */
+
+.research-area-card {
+  padding: 0;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.research-area-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.research-area-card > a {
+  display: grid;
+  min-height: 100%;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 11px;
+  padding: 22px 24px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.research-area-card > a:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: -4px;
+}
+
+.research-area-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.research-area-card-top .record-milestones {
+  margin: 0;
+}
+
+.research-area-arrow {
+  color: var(--accent-strong);
+  font-size: 15px;
+}
+
+.research-area-card .text-link {
+  margin-top: 7px;
+}
+
+.planned-roadmap {
+  margin-top: 62px;
+}
+
+.planned-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.planned-roadmap-item {
+  min-width: 0;
+  padding: 18px 19px;
+  border: 1px dashed var(--line-strong);
+  background: transparent;
+}
+
+.planned-roadmap-item h3 {
+  margin: 10px 0 7px;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.planned-roadmap-item p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.research-area-header {
+  max-width: 900px;
+  padding: 12px 0 38px;
+}
+
+.research-area-header h1 {
+  max-width: 850px;
+  margin: 11px 0 15px;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 5.7vw, 4.7rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+
+.research-area-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: start;
+  gap: clamp(28px, 5vw, 65px);
+  margin: 0 0 45px;
+  padding: 25px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.research-area-overview h2,
+.research-area-context h2 {
+  margin: 9px 0 12px;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.18;
+}
+
+.research-area-overview > div > p:last-child,
+.research-area-context > p:not(.eyebrow) {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted-strong);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.research-area-overview dl {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.research-area-overview dl > div {
+  display: grid;
+  gap: 4px;
+}
+
+.research-area-overview dt {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.research-area-overview dd {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.research-area-empty {
+  padding: 25px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.research-area-empty > p:not(.eyebrow) {
+  max-width: 850px;
+  margin: 10px 0 15px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.research-area-context {
+  margin-top: 60px;
+  padding: 27px 0 12px;
+  border-top: 1px solid var(--line);
+}
+
+.research-area-context h2 {
+  max-width: 720px;
+}
+
+.research-area-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 25px;
+  margin-top: 19px;
+}
+
+@media (max-width: 900px) {
+  .planned-roadmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .research-area-overview {
+    grid-template-columns: minmax(0, 1fr) 220px;
+  }
+}
+
+@media (max-width: 700px) {
+  .planned-roadmap-grid,
+  .research-area-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .research-area-overview {
+    gap: 22px;
+  }
+
+  .research-area-header h1 {
+    font-size: clamp(2.4rem, 12vw, 3.5rem);
+  }
+
+  .planned-roadmap {
+    margin-top: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-area-card {
+    transition: none;
+  }
+
+  .research-area-card:hover {
+    transform: none;
+  }
+}
