@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { basename, isAbsolute, relative, resolve } from "node:path";
+import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { experimentRecords, type ExperimentRecord } from "@/app/lib/research-content";
 
 export type LoadedExperimentEvidence = {
@@ -35,7 +35,7 @@ export async function getExperimentEvidenceBySlug(
     throw new Error(`Evidence path is outside the approved directory for ${record.id}.`);
   }
 
-  const filePath = resolve(evidenceRoot, sourceFilename);
+  const filePath = join(process.cwd(), "evidence", "experiments", sourceFilename);
   const relativePath = relative(evidenceRoot, filePath);
 
   if (
