@@ -129,7 +129,7 @@ The repository is linked to the dedicated Vercel project arena-research-observat
 
 **Verified preview**
 - Preview URL: https://arena-research-observatory-3ds1qjje3-adora10.vercel.app
-- Deployment ID: dpl_9z5MdNDSmMeJzB3EYFExXr4KgtHY
+- Deployment ID: dpl_9z5MdNDSmMeJzB3EYFExXr4KgtHY (R1.8 code preview); follow-up status/HTML preview: dpl_2ktJ4Luu9hWXZwTRZbJKiEuZdiez
 - Source commit: e768b2a371dd7f560b62ca30596a2260dbdd0d15
 - Merged PR: #17 — R1.8, squash-merge commit e07a771f0a4f509821c4ae7953ab3e86678ab034
 - PR-head CI: run 151 passed (typecheck, ESLint, production build)
@@ -176,7 +176,7 @@ For Vercel, rollback/promote actions must target the verified Observatory projec
 | Requirement | Status |
 |---|---|
 | Responsive source review | Source reviewed; preview routes delivered; visual viewport checks pending |
-| Accessibility source review | Source reviewed; keyboard, screen-reader and rendered contrast checks pending |
+| Accessibility source review | Source and structural HTML reviewed; keyboard, screen-reader and rendered contrast checks pending |
 | Reduced-motion support | Implemented in source; browser preference test pending |
 | Production build and static route generation | PR-head and main-branch CI passed; Vercel preview build READY |
 | Metadata and social cards | Implemented; canonical origin configuration for public release pending |
