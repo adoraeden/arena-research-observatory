@@ -22,6 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/publications",
     "/findings",
     "/about",
+    "/history",
+    "/mathematics",
+    "/roadmap",
   ];
   const researchRoutes = researchAreas.map((area) => "/research/" + area.slug);
   const experimentRoutes = experimentRecords.map((record) => "/experiments/" + record.slug);
