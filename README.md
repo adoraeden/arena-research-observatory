@@ -1,6 +1,6 @@
 # ARENA Research Observatory
 
-**[Open the Observatory preview](https://arena-research-observatory-14fc0qor7-adora10.vercel.app)** — Vercel preview deployment; access is restricted to authorised team members. This is a preview, not a public production release.
+**[Open the Observatory preview](https://arena-research-observatory-git-work-observatory-adora10.vercel.app)** — Vercel preview deployment; access is restricted to authorised team members. This is a preview, not a public production release.
 
 The public-facing research archive for ARENA — Adaptive Intelligence Research Laboratory.
 
