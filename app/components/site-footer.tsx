@@ -17,6 +17,9 @@ export function SiteFooter() {
           <Link href="/research">Research</Link>
           <Link href="/experiments">Experiments</Link>
           <Link href="/publications">Publications</Link>
+          <Link href="/history">Research history</Link>
+          <Link href="/mathematics">Mathematics</Link>
+          <Link href="/roadmap">Roadmap</Link>
           <Link href="/about">Research principles</Link>
         </div>
         <div className="footer-note">
