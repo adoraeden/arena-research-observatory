@@ -110,6 +110,18 @@ export default function MathematicsPage() {
             expression="θ′ⱼ = θⱼ + mⱼ ηⱼ"
             explanation="Each parameter is selected for mutation with probability p. The perturbation η is sampled from a zero-mean Gaussian distribution with configured standard deviation σ."
           />
+          <Formula
+            label="POPULATION ANALYTICS"
+            title="Genome diversity"
+            expression="D = meanᵢ₍<ⱼ₎ (‖θᵢ − θⱼ‖₂ / √d)"
+            explanation="For living agents with compatible neural genomes, ARENA averages normalized pairwise Euclidean distances in parameter space. It is not a measure of behavioural diversity."
+          />
+          <Formula
+            label="RESOURCE ANALYTICS"
+            title="Net resource change"
+            expression="ΔQₙₑₜ = regenerated + spawned − harvested"
+            explanation="The resource snapshot tracks cumulative harvesting, regeneration and spawning, along with depletion ratio and activity rates over simulation time."
+          />
         </div>
         <p className="math-source">
           Implementation: resource, fitness, selection, reproduction and genome
