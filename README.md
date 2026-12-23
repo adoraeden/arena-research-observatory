@@ -6,11 +6,13 @@ The Observatory documents research questions, experiment records, evidence, anal
 
 ## Current application stage
 
-R1.4 — Discovery and search.
+R1.5 — Scientific visualisations.
 
 The application uses Next.js App Router, React, TypeScript and CSS. The homepage and core archive routes are in place; the eight P1–P8 research-area pages, four indexed Phase 8 experiment detail pages and three publication-candidate detail pages are statically generated. P9–P12 remain visibly identified as planned roadmap phases.
 
 The global search uses a compact index assembled at build time from the source-controlled research-area, experiment and publication registries. It supports deterministic text ranking, filters for content type, research area, method, status and reproducibility, and shareable GET query parameters. The index includes planned roadmap entries as a separate content type. It does not index full evidence documents, private paths, ignored experiment outputs or checkpoints.
+
+R1.5 adds native SVG and accessible HTML-table figures to the four current Phase 8 experiment pages: supervised learning-rate results, imitation-dataset class counts, seed-level imitation-policy evaluation and Q-learning training-window resource results. Every figure identifies its canonical evidence source and retains the relevant limitations; no original engine artifacts are copied or modified.
 
 No standalone finding records are currently curated. The application must not invent missing runs, artifacts, findings or provenance.
 
