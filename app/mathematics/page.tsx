@@ -1,0 +1,252 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHeading } from "@/app/components/page-heading";
+
+export const metadata: Metadata = {
+  title: "Mathematical Foundations",
+  description:
+    "Understand the equations behind ARENA's simulation, artificial life, evolution, neural learning and tabular reinforcement learning.",
+  alternates: { canonical: "/mathematics" },
+};
+
+type FormulaProps = {
+  title: string;
+  expression: string;
+  explanation: string;
+  label: string;
+};
+
+function Formula({ title, expression, explanation, label }: FormulaProps) {
+  return (
+    <article className="formula-card">
+      <p className="eyebrow">{label}</p>
+      <h3>{title}</h3>
+      <p className="formula-expression" role="math" aria-label={expression}>
+        {expression}
+      </p>
+      <p>{explanation}</p>
+    </article>
+  );
+}
+
+export default function MathematicsPage() {
+  return (
+    <div className="page-shell subpage mathematics-page">
+      <PageHeading
+        eyebrow="METHODS / MATHEMATICAL REFERENCE"
+        title="The mathematics behind the system."
+        description="A guided entry into the models ARENA actually implements: from fixed-step movement and artificial-life measurements to neural-network training and tabular reinforcement learning."
+      />
+
+      <div className="math-intro">
+        <p className="eyebrow">HOW TO READ THIS PAGE</p>
+        <p>
+          These equations describe inspected implementation or standard
+          mathematical definitions used to explain it. They are not evidence
+          that every method was independently validated or that every phase
+          produced a standalone experiment. Each topic links back to its
+          implementation or evidence record.
+        </p>
+        <Link className="text-link" href="https://github.com/adoraeden/arena-research-observatory/blob/main/docs/mathematical-foundations.md" target="_blank">
+          Read the complete mathematical reference <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
+
+      <section className="math-section" aria-labelledby="simulation-math-title">
+        <div className="math-section-heading">
+          <p className="eyebrow">01 / SIMULATION</p>
+          <h2 id="simulation-math-title">Space, movement and perception.</h2>
+          <p>
+            The world advances in fixed simulation steps. Agents receive a
+            normalized numerical view of nearby resources, other agents,
+            energy and world boundaries.
+          </p>
+        </div>
+        <div className="formula-grid">
+          <Formula
+            label="KINEMATICS"
+            title="Fixed-step movement"
+            expression="xₜ₊Δₜ = xₜ + vₜ Δt"
+            explanation="Position changes by velocity multiplied by the active simulation duration. At a lifespan boundary, the active duration is capped to the remaining lifespan."
+          />
+          <Formula
+            label="SPATIAL GEOMETRY"
+            title="Euclidean distance"
+            expression="d(x, y) = √((x₁ − y₁)² + (x₂ − y₂)²)"
+            explanation="The nearest-target calculation uses Euclidean distance. Direction is represented as a normalized displacement vector when the target is not at the same position."
+          />
+        </div>
+        <p className="math-source">
+          Implementation: ARENA perception and agent update modules.
+        </p>
+      </section>
+
+      <section className="math-section" aria-labelledby="life-math-title">
+        <div className="math-section-heading">
+          <p className="eyebrow">02 / ARTIFICIAL LIFE & EVOLUTION</p>
+          <h2 id="life-math-title">Measuring survival and selection.</h2>
+          <p>
+            Resource collection and survival time contribute to a chosen
+            fitness objective. Selection then determines which living agents
+            become reproduction candidates.
+          </p>
+        </div>
+        <div className="formula-grid">
+          <Formula
+            label="RESOURCE DYNAMICS"
+            title="Capped regeneration"
+            expression="Qₜ₊Δₜ = min(Qₘₐₓ, Qₜ + ρ Δt)"
+            explanation="A resource regenerates at rate ρ but cannot exceed its configured maximum quantity. Harvesting is also capped by the quantity currently available."
+          />
+          <Formula
+            label="FITNESS FUNCTION"
+            title="Resource and survival fitness"
+            expression="Fᵢ = wᵣ Rᵢ + wₛ Tᵢ"
+            explanation="R is collected resources and T is survival time. The default weights are both 1. Fitness is an objective-specific score, not a direct measure of general intelligence."
+          />
+          <Formula
+            label="GENETIC VARIATION"
+            title="Gaussian genome mutation"
+            expression="θ′ⱼ = θⱼ + mⱼ ηⱼ"
+            explanation="Each parameter is selected for mutation with probability p. The perturbation η is sampled from a zero-mean Gaussian distribution with configured standard deviation σ."
+          />
+        </div>
+        <p className="math-source">
+          Implementation: resource, fitness, selection, reproduction and genome
+          mutation modules.
+        </p>
+      </section>
+
+      <section className="math-section" aria-labelledby="network-math-title">
+        <div className="math-section-heading">
+          <p className="eyebrow">03 / NEURAL NETWORKS</p>
+          <h2 id="network-math-title">From inputs to learned predictions.</h2>
+          <p>
+            ARENA implements the feedforward pass, loss, backpropagation and
+            gradient-descent update directly in NumPy. The two network
+            architectures serve different research purposes.
+          </p>
+        </div>
+        <div className="network-comparison">
+          <article>
+            <p className="eyebrow">NUMERICAL EXPERIMENT</p>
+            <h3>2–16–1</h3>
+            <p>65 trainable parameters · M79–M81</p>
+            <p>Two synthetic numerical inputs and one prediction output.</p>
+          </article>
+          <article>
+            <p className="eyebrow">AGENT POLICY</p>
+            <h3>11–16–4</h3>
+            <p>260 trainable parameters · M82–M83</p>
+            <p>Eleven perception features and four action scores.</p>
+          </article>
+        </div>
+        <div className="formula-grid">
+          <Formula
+            label="FORWARD PASS"
+            title="Two-layer tanh network"
+            expression="h = tanh(W₁x + b₁)  ·  ŷ = tanh(W₂h + b₂)"
+            explanation="The hidden layer transforms the input; the output layer maps hidden activations to predictions or action scores. Both layers use tanh."
+          />
+          <Formula
+            label="LOSS FUNCTION"
+            title="Mean squared error"
+            expression="MSE = (1 / N) Σᵢ (ŷᵢ − yᵢ)²"
+            explanation="The implementation averages squared prediction errors. Its gradient with respect to each prediction is 2(ŷᵢ − yᵢ) / N."
+          />
+          <Formula
+            label="OPTIMISATION"
+            title="Gradient descent"
+            expression="θ ← θ − α ∇θ L"
+            explanation="Each weight and bias is updated by subtracting the learning rate multiplied by its loss gradient."
+          />
+          <Formula
+            label="INITIALISATION"
+            title="Xavier uniform range"
+            expression="a = √(6 / (fan-in + fan-out))"
+            explanation="Weights are sampled uniformly from −a to +a, with zero biases. The aim is to control initial activation scale, not to guarantee successful training."
+          />
+        </div>
+        <p className="math-source">
+          Implementation: network, loss, backpropagation, optimizer and training
+          modules. Experiment records: <Link className="inline-link" href="/experiments">M79–M83</Link>.
+        </p>
+      </section>
+
+      <section className="math-section" aria-labelledby="rl-math-title">
+        <div className="math-section-heading">
+          <p className="eyebrow">04 / REINFORCEMENT LEARNING</p>
+          <h2 id="rl-math-title">Learning from state transitions.</h2>
+          <p>
+            M84–M86 implement tabular Q-learning over a hand-designed discrete
+            state representation. This is not a deep Q-network.
+          </p>
+        </div>
+        <div className="formula-grid">
+          <Formula
+            label="TRANSITION REWARD"
+            title="Reward from measured changes"
+            expression="rₜ = wᵣ ΔR + wₛ ΔT − d · 1(death)"
+            explanation="Reward combines the change in collected resources and survival time, then subtracts the death penalty when an agent transitions from alive to dead."
+          />
+          <Formula
+            label="Q-LEARNING"
+            title="Temporal-difference update"
+            expression="Q(s,a) ← Q(s,a) + α[r + γ maxₐ′ Q(s′,a′) − Q(s,a)]"
+            explanation="The current action value moves toward the observed reward plus the discounted best available next-state value. Terminal transitions use no future-value term."
+          />
+          <Formula
+            label="EXPLORATION"
+            title="Epsilon decay"
+            expression="εₖ₊₁ = max(εₘᵢₙ, εₖ λ)"
+            explanation="Exploration probability is multiplied by a decay factor but never falls below the configured minimum. In M86, exploration remained active at the end of training."
+          />
+        </div>
+        <p className="math-source">
+          Implementation and results: <Link className="inline-link" href="/experiments">M84–M86 evidence record</Link>.
+        </p>
+      </section>
+
+      <section className="math-section" aria-labelledby="statistics-math-title">
+        <div className="math-section-heading">
+          <p className="eyebrow">05 / EXPERIMENTAL ANALYSIS</p>
+          <h2 id="statistics-math-title">Summaries, variation and sample size.</h2>
+          <p>
+            ARENA's Phase 8 reports summarize results across seeds. The
+            aggregation level matters: episodes within one seed are not
+            independent random seeds.
+          </p>
+        </div>
+        <div className="formula-grid">
+          <Formula
+            label="CENTRAL TENDENCY"
+            title="Arithmetic mean"
+            expression="x̄ = (1 / n) Σᵢ xᵢ"
+            explanation="The average of the stated observations. Reports must say whether those observations are episodes, seed-level means or another unit."
+          />
+          <Formula
+            label="SPREAD"
+            title="Sample standard deviation"
+            expression="s = √(Σᵢ(xᵢ − x̄)² / (n − 1))"
+            explanation="The sample standard deviation describes observed spread. It is not a confidence interval, standard error or statistical significance test."
+          />
+        </div>
+      </section>
+
+      <aside className="math-integrity-note">
+        <p className="eyebrow">INTERPRETATION BOUNDARY</p>
+        <h2>An equation explains a method. It does not prove a result.</h2>
+        <p>
+          The full reference identifies which equations are directly backed by
+          source code, which are standard mathematical definitions, and which
+          reported metrics come from existing evidence. It deliberately avoids
+          inventing a universal energy-consumption formula, treating fitness
+          as intelligence, or describing tabular Q-learning as DQN.
+        </p>
+        <Link className="text-link" href="https://github.com/adoraeden/arena-research-observatory/blob/main/docs/mathematical-foundations.md" target="_blank">
+          Open implementation references and full derivations <span aria-hidden="true">↗</span>
+        </Link>
+      </aside>
+    </div>
+  );
+}
