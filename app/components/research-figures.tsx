@@ -5,6 +5,7 @@ type Series = {
   value: number;
   display: string;
   tone: "primary" | "secondary";
+  chartDisplay?: string;
 };
 
 type FigureRow = {
@@ -104,7 +105,7 @@ function BarFigure({
                         x={labelWidth + chartWidth + 12}
                         y={barY + 10}
                       >
-                        {series.display}
+                        {series.chartDisplay ?? series.display}
                       </text>
                     </g>
                   );
@@ -162,10 +163,10 @@ function M79M81Figure() {
       source="ARENA-P8-M79-M81, section 4 (M81 aggregate results)."
       note="The plotted bars show mean evaluation MSE. Sample SD values are retained in the table. Five selected seeds are a modest robustness check, not a universal learning-rate ranking; M80's single-seed best rate differed."
       rows={[
-        { label: "Learning rate 0.01", series: [{ label: "Mean evaluation MSE", value: 0.000223, display: "0.000223 ± 0.000228", tone: "primary" }] },
-        { label: "Learning rate 0.05", series: [{ label: "Mean evaluation MSE", value: 0.00009, display: "0.000090 ± 0.000085", tone: "primary" }] },
-        { label: "Learning rate 0.1", series: [{ label: "Mean evaluation MSE", value: 0.000079, display: "0.000079 ± 0.000071", tone: "primary" }] },
-        { label: "Learning rate 0.2", series: [{ label: "Mean evaluation MSE", value: 0.000128, display: "0.000128 ± 0.000122", tone: "primary" }] },
+        { label: "Learning rate 0.01", series: [{ label: "Mean evaluation MSE", value: 0.000223, display: "0.000223 ± 0.000228", chartDisplay: "0.000223", tone: "primary" }] },
+        { label: "Learning rate 0.05", series: [{ label: "Mean evaluation MSE", value: 0.00009, display: "0.000090 ± 0.000085", chartDisplay: "0.000090", tone: "primary" }] },
+        { label: "Learning rate 0.1", series: [{ label: "Mean evaluation MSE", value: 0.000079, display: "0.000079 ± 0.000071", chartDisplay: "0.000079", tone: "primary" }] },
+        { label: "Learning rate 0.2", series: [{ label: "Mean evaluation MSE", value: 0.000128, display: "0.000128 ± 0.000122", chartDisplay: "0.000128", tone: "primary" }] },
       ]}
     />
   );
@@ -250,9 +251,9 @@ function M86Figure() {
       source="ARENA-P8-M84-M86, section 5 (recovered M86 training results)."
       note="The late-window mean is higher than the early-window mean, but exploration remained active (final epsilon ≈ 0.366). These are training episodes, not frozen greedy-policy evaluation; the chart does not establish policy superiority or convergence."
       rows={[
-        { label: "Early · episodes 1–20", series: [{ label: "Mean resources", value: 18.42, display: "18.42 ± 3.24", tone: "primary" }] },
-        { label: "Middle · episodes 41–60", series: [{ label: "Mean resources", value: 18.45, display: "18.45 ± 9.71", tone: "primary" }] },
-        { label: "Late · episodes 81–100", series: [{ label: "Mean resources", value: 23.58, display: "23.58 ± 6.55", tone: "primary" }] },
+        { label: "Early · episodes 1–20", series: [{ label: "Mean resources", value: 18.42, display: "18.42 ± 3.24", chartDisplay: "18.42", tone: "primary" }] },
+        { label: "Middle · episodes 41–60", series: [{ label: "Mean resources", value: 18.45, display: "18.45 ± 9.71", chartDisplay: "18.45", tone: "primary" }] },
+        { label: "Late · episodes 81–100", series: [{ label: "Mean resources", value: 23.58, display: "23.58 ± 6.55", chartDisplay: "23.58", tone: "primary" }] },
       ]}
     />
   );
