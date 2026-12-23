@@ -1,6 +1,7 @@
 # Mathematical Foundations of ARENA
 
 **Purpose:** explain the mathematical models and metrics used by the inspected ARENA implementation and documented Phase 8 investigations.  
+**Start here:** if the notation feels unfamiliar, read the [Mathematics Behind ARENA — Explained in Plain English](mathematics-explained.md) guide first. It introduces the same ideas with everyday language and worked examples.  
 **Implementation reference:** adoraeden/ARENA at commit 57d62f3468de01b2077986f042fef8b4356a9282.  
 **Evidence boundary:** equations below are either direct mathematical descriptions of inspected source or clearly labelled standard definitions used to explain a method. They do not imply that every phase has a standalone empirical study.
 
