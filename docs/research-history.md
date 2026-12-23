@@ -121,7 +121,9 @@ The Observatory is a separate repository. Its history is organised into foundati
 - **R1.3:** research-area pages and integrity-checked relationships.
 - **R1.4:** deterministic build-time search, filters and URL state.
 - **R1.5:** evidence-linked SVG figures and accessible data tables for four Phase 8 investigations.
-- **R1.6:** release safeguards, metadata, sitemap/robots, reduced-motion handling and security headers; release verification remains in progress.
+- **R1.6:** release safeguards, metadata, sitemap/robots, reduced-motion handling and security headers; release verification remains in progress. A dedicated Vercel preview is available, but rendered browser audits remain open.
+- **R1.7:** added the Observatory roadmap, chronological ARENA research history and implementation-linked mathematical foundations; squash-merged as commit 8085e54.
+- **R1.8:** in progress — publishing those canonical documents as navigable website routes and adding entry points from About and the site footer.
 
 The light-theme muted and cyan contrast correction was subsequently merged in commit `ea33562`. The current source-token contrast calculations do not substitute for a browser accessibility audit.
 
