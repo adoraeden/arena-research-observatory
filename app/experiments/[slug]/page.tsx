@@ -30,6 +30,7 @@ export async function generateMetadata({
   return {
     title: record.title,
     description: record.description,
+    alternates: { canonical: "/experiments/" + record.slug },
   };
 }
 
