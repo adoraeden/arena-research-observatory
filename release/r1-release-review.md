@@ -21,6 +21,23 @@ No screenshots or browser-driven viewport tests are included in this review. Do 
 
 R1.8 adds long-form history and roadmap documents rendered from canonical Markdown, plus a mathematical-foundations page with labelled formula cards and responsive comparison layouts. The new routes have been fetched successfully over the protected preview deployment; this confirms HTTP delivery and server-rendered content, not visual fidelity at device breakpoints.
 
+### 1.1 Deployed route and semantic HTML smoke check
+
+The protected preview at https://arena-research-observatory-14fc0qor7-adora10.vercel.app (deployment dpl_2ktJ4Luu9hWXZwTRZbJKiEuZdiez) was checked after R1.8 integration.
+
+All 13 valid routes returned HTTP 200:
+- Home, research index, search, publications index, experiment archive, findings, About, history, mathematics and roadmap.
+- Experiment detail: /experiments/arena-p8-m79-m81.
+- Publication detail: /publications/ARENA-RP-01.
+- Research-area detail: /research/p8-learning-systems.
+
+An intentionally unknown route returned HTTP 404.
+
+Across the 13 valid routes, the server-rendered HTML contained exactly one main landmark and one H1 per route, with no unnamed links and no images missing alt attributes. The four new reader-facing pages (About, history, mathematics and roadmap) had no heading-level jumps. The history table and all four roadmap tables included header cells. The mathematics page exposed 18 role=math elements, each with an aria-label.
+
+These checks verify server-rendered structure and route delivery only. They do not exercise keyboard focus, interactive state, actual screen-reader output, CSS layout at viewport sizes, colour rendering or pointer target dimensions.
+
+
 ## 2. Accessibility review
 
 Implemented or present in source:
@@ -112,7 +129,7 @@ The repository is linked to the dedicated Vercel project arena-research-observat
 
 **Verified preview**
 - Preview URL: https://arena-research-observatory-3ds1qjje3-adora10.vercel.app
-- Deployment ID: dpl_9z5MdNDSmMeJzB3EYFExXr4KgtHY
+- Deployment ID: dpl_9z5MdNDSmMeJzB3EYFExXr4KgtHY (R1.8 code preview); follow-up status/HTML preview: dpl_2ktJ4Luu9hWXZwTRZbJKiEuZdiez
 - Source commit: e768b2a371dd7f560b62ca30596a2260dbdd0d15
 - Merged PR: #17 — R1.8, squash-merge commit e07a771f0a4f509821c4ae7953ab3e86678ab034
 - PR-head CI: run 151 passed (typecheck, ESLint, production build)
@@ -159,7 +176,7 @@ For Vercel, rollback/promote actions must target the verified Observatory projec
 | Requirement | Status |
 |---|---|
 | Responsive source review | Source reviewed; preview routes delivered; visual viewport checks pending |
-| Accessibility source review | Source reviewed; keyboard, screen-reader and rendered contrast checks pending |
+| Accessibility source review | Source and structural HTML reviewed; keyboard, screen-reader and rendered contrast checks pending |
 | Reduced-motion support | Implemented in source; browser preference test pending |
 | Production build and static route generation | PR-head and main-branch CI passed; Vercel preview build READY |
 | Metadata and social cards | Implemented; canonical origin configuration for public release pending |

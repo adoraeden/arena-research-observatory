@@ -59,11 +59,12 @@ R1.6 is not complete until all applicable checks are actually performed and reco
 - zoom/reflow, text-spacing, pointer-target and overflow checks;
 - phone, tablet and desktop browser inspection;
 - Lighthouse/Core Web Vitals and route/bundle measurements with test conditions;
+- HTTP and semantic-HTML smoke checks across 13 valid routes, including expected 404 behaviour;
 - deployed response-header and metadata verification;
 - preview URL, deployment ID, source commit and CI run recorded;
 - release snapshot and rollback target documented.
 
-The light-theme muted and cyan token correction is merged in ea33562. Its contrast values are source-token calculations, not a complete rendered WCAG audit. The R1.8 preview reached READY at dpl_9z5MdNDSmMeJzB3EYFExXr4KgtHY (source commit e768b2a371dd7f560b62ca30596a2260dbdd0d15). HTTP checks verified /history, /mathematics, /roadmap, /about, /sitemap.xml and /robots.txt; the security headers and preview noindex response were checked. The dynamic-filesystem tracing warning was removed by statically scoping experiment evidence reads to evidence/experiments. Browser-level accessibility and visual verification remains outstanding. The project is linked to the repository, and its Ignored Build Step was verified to skip the post-merge main-branch production-target deployment. The preview remains protected by the team's Vercel access settings.
+The light-theme muted and cyan token correction is merged in ea33562. Its contrast values are source-token calculations, not a complete rendered WCAG audit. The R1.8 code preview reached READY at dpl_9z5MdNDSmMeJzB3EYFExXr4KgtHY (source commit e768b2a371dd7f560b62ca30596a2260dbdd0d15). The follow-up status preview dpl_2ktJ4Luu9hWXZwTRZbJKiEuZdiez was used for the 13-route HTTP and semantic-HTML smoke checks, including expected 404 behaviour; checks confirmed one main landmark and one H1 per route, no unnamed links or images missing alt text, labelled mathematics roles and table headers. Security headers and preview noindex were checked. The dynamic-filesystem tracing warning was removed by statically scoping experiment evidence reads to evidence/experiments. Keyboard, screen-reader, responsive visual and performance verification remains outstanding. The project is linked to the repository, and its Ignored Build Step was verified to skip the post-merge main-branch production-target deployment. The preview remains protected by the team's Vercel access settings.
 
 ## 4. Research-content expansion — next work
 
