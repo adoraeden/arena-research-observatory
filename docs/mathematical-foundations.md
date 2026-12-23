@@ -420,6 +420,14 @@ The teacher policy supplies an action label for each recorded perception vector:
 
 The supervised policy learns a mapping from the 11-feature observation to four action scores. Teacher-label agreement is a measure of imitation, not automatically a measure of task success.
 
+The four output coordinates follow the fixed order SEEK_RESOURCE, AVOID_AGENT, AVOID_BOUNDARY, IDLE. The target is bipolar: the selected action receives (+1) and each of the other three coordinates receives (-1). For example, a SEEK_RESOURCE label is:
+
+\[
+\mathbf{y}_{\mathrm{seek}}=[+1,-1,-1,-1]
+\]
+
+The policy uses the tanh output layer and MSE training described above; it is not a softmax/cross-entropy classifier.
+
 ### 7.2 Class imbalance and recall
 
 For action class \(c\), recall is:
@@ -445,6 +453,19 @@ M84 encodes perception into a hand-designed state with four components:
 - boundary-danger flag.
 
 The representation is an abstraction chosen by thresholds. It is not a learned embedding and discards information from the original continuous perception vector.
+
+The default thresholds are:
+
+| Component | Classification rule |
+|---|---|
+| Energy LOW | (e\leq1/3) |
+| Energy MEDIUM | (1/3<e\leq2/3) |
+| Energy HIGH | (e>2/3) |
+| Resource NEARBY | normalized resource distance (leq0.25), unless the resource-absent sentinel applies |
+| Nearby agent | normalized agent distance (leq0.1) and a non-zero direction vector |
+| Boundary danger | minimum of the four normalized boundary distances (leq0.1) |
+
+The energy ratio is already normalized to ([0,1]). The resource-absent sentinel is distance 1.0 with a zero direction vector. The four state components yield at most (3\times3\times2\times2=36) theoretical state combinations before considering reachability. Available-action filtering further constrains which actions can be selected in a particular state.
 
 ### 8.2 Reward
 
