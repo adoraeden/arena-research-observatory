@@ -222,7 +222,7 @@ export default function MathematicsPage() {
           <Formula
             label="STATE ABSTRACTION"
             title="Continuous perception to discrete state"
-            expression="Energy: ≤⅓ / ≤⅔  ·  Resource: ≤0.25  ·  Agent & boundary: ≤0.1"
+            expression="Energy LOW ≤ ⅓, MEDIUM ≤ ⅔, HIGH > ⅔  ·  Resource ≤ 0.25  ·  Agent & boundary ≤ 0.1"
             explanation="M84 uses thresholds to encode energy into LOW/MEDIUM/HIGH, resource proximity into ABSENT/NEARBY/FAR, plus nearby-agent and boundary-danger flags. The four components define up to 36 theoretical state combinations."
           />
         </div>
