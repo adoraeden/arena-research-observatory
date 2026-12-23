@@ -178,6 +178,12 @@ export default function MathematicsPage() {
             expression="a = √(6 / (fan-in + fan-out))"
             explanation="Weights are sampled uniformly from −a to +a, with zero biases. The aim is to control initial activation scale, not to guarantee successful training."
           />
+          <Formula
+            label="IMITATION TARGETS"
+            title="Bipolar action encoding"
+            expression="y = [+1, −1, −1, −1]"
+            explanation="The target vector uses the fixed order SEEK_RESOURCE, AVOID_AGENT, AVOID_BOUNDARY, IDLE. The teacher-selected action receives +1; the other three receive −1."
+          />
         </div>
         <p className="math-source">
           Implementation: network, loss, backpropagation, optimizer and training
@@ -212,6 +218,12 @@ export default function MathematicsPage() {
             title="Epsilon decay"
             expression="εₖ₊₁ = max(εₘᵢₙ, εₖ λ)"
             explanation="Exploration probability is multiplied by a decay factor but never falls below the configured minimum. In M86, exploration remained active at the end of training."
+          />
+          <Formula
+            label="STATE ABSTRACTION"
+            title="Continuous perception to discrete state"
+            expression="Energy: ≤⅓ / ≤⅔  ·  Resource: ≤0.25  ·  Agent & boundary: ≤0.1"
+            explanation="M84 uses thresholds to encode energy into LOW/MEDIUM/HIGH, resource proximity into ABSENT/NEARBY/FAR, plus nearby-agent and boundary-danger flags. The four components define up to 36 theoretical state combinations."
           />
         </div>
         <p className="math-source">
