@@ -21,6 +21,23 @@ No screenshots or browser-driven viewport tests are included in this review. Do 
 
 R1.8 adds long-form history and roadmap documents rendered from canonical Markdown, plus a mathematical-foundations page with labelled formula cards and responsive comparison layouts. The new routes have been fetched successfully over the protected preview deployment; this confirms HTTP delivery and server-rendered content, not visual fidelity at device breakpoints.
 
+### 1.1 Deployed route and semantic HTML smoke check
+
+The protected preview at https://arena-research-observatory-14fc0qor7-adora10.vercel.app (deployment dpl_2ktJ4Luu9hWXZwTRZbJKiEuZdiez) was checked after R1.8 integration.
+
+All 13 valid routes returned HTTP 200:
+- Home, research index, search, publications index, experiment archive, findings, About, history, mathematics and roadmap.
+- Experiment detail: /experiments/arena-p8-m79-m81.
+- Publication detail: /publications/ARENA-RP-01.
+- Research-area detail: /research/p8-learning-systems.
+
+An intentionally unknown route returned HTTP 404.
+
+Across the 13 valid routes, the server-rendered HTML contained exactly one main landmark and one H1 per route, with no unnamed links and no images missing alt attributes. The four new reader-facing pages (About, history, mathematics and roadmap) had no heading-level jumps. The history table and all four roadmap tables included header cells. The mathematics page exposed 18 role=math elements, each with an aria-label.
+
+These checks verify server-rendered structure and route delivery only. They do not exercise keyboard focus, interactive state, actual screen-reader output, CSS layout at viewport sizes, colour rendering or pointer target dimensions.
+
+
 ## 2. Accessibility review
 
 Implemented or present in source:
