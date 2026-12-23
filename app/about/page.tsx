@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Learn about ARENA, the Research Observatory and the principles behind its evidence archive.",
+  alternates: { canonical: "/about" },
 };
 
 const principles = [

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Discoveries & Evaluation",
   description:
     "Explore evidence-backed findings, interpretations, limitations and open questions in ARENA research.",
+  alternates: { canonical: "/findings" },
 };
 
 export default function FindingsPage() {

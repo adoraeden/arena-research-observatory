@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Research Publications",
   description:
     "Browse ARENA research publication candidates and their current evidence and release status.",
+  alternates: { canonical: "/publications" },
 };
 
 export default function PublicationsPage() {

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Search the Archive",
   description:
     "Search ARENA research areas, experiment evidence records, publication candidates and planned roadmap phases.",
+  alternates: { canonical: "/search" },
 };
 
 type SearchPageProps = {

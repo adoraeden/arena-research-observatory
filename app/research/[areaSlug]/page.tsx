@@ -28,6 +28,7 @@ export async function generateMetadata({
   return {
     title: area.title,
     description: area.summary,
+    alternates: { canonical: "/research/" + area.slug },
   };
 }
 

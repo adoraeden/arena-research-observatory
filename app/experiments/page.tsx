@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Experiment Archive",
   description:
     "Browse ARENA experiment evidence records, methods, results and reproducibility qualifications.",
+  alternates: { canonical: "/experiments" },
 };
 
 export default function ExperimentsPage() {

@@ -18,7 +18,14 @@ const themeInitialization = `(() => {
   }
 })();`;
 
+const configuredSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
+    : undefined);
+
 export const metadata: Metadata = {
+  metadataBase: configuredSiteUrl ? new URL(configuredSiteUrl) : undefined,
   title: {
     default: "ARENA Research Observatory",
     template: "%s | ARENA Research Observatory",
@@ -26,6 +33,19 @@ export const metadata: Metadata = {
   description:
     "A research archive exploring adaptive intelligence, artificial life and learning systems through the ARENA project.",
   applicationName: "ARENA Research Observatory",
+  openGraph: {
+    type: "website",
+    siteName: "ARENA Research Observatory",
+    title: "ARENA Research Observatory",
+    description:
+      "A research archive exploring adaptive intelligence, artificial life and learning systems through the ARENA project.",
+  },
+  twitter: {
+    card: "summary",
+    title: "ARENA Research Observatory",
+    description:
+      "A research archive exploring adaptive intelligence, artificial life and learning systems through the ARENA project.",
+  },
   keywords: [
     "adaptive intelligence",
     "artificial life",
