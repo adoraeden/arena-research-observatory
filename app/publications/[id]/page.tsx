@@ -28,6 +28,7 @@ export async function generateMetadata({
   return {
     title: publication.title,
     description: publication.qualification,
+    alternates: { canonical: "/publications/" + publication.id },
   };
 }
 
