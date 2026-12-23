@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Explore Research",
   description:
     "Explore ARENA research areas, system foundations and existing experiment evidence records.",
+  alternates: { canonical: "/research" },
 };
 
 export default function ResearchPage() {
