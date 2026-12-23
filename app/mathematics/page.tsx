@@ -47,7 +47,7 @@ export default function MathematicsPage() {
           produced a standalone experiment. Each topic links back to its
           implementation or evidence record.
         </p>
-        <Link className="text-link" href="https://github.com/adoraeden/arena-research-observatory/blob/main/docs/mathematical-foundations.md" target="_blank">
+        <Link className="text-link" href="https://github.com/adoraeden/arena-research-observatory/blob/main/docs/mathematical-foundations.md" target="_blank" rel="noreferrer">
           Read the complete mathematical reference <span aria-hidden="true">↗</span>
         </Link>
       </div>
@@ -267,7 +267,7 @@ export default function MathematicsPage() {
           inventing a universal energy-consumption formula, treating fitness
           as intelligence, or describing tabular Q-learning as DQN.
         </p>
-        <Link className="text-link" href="https://github.com/adoraeden/arena-research-observatory/blob/main/docs/mathematical-foundations.md" target="_blank">
+        <Link className="text-link" href="https://github.com/adoraeden/arena-research-observatory/blob/main/docs/mathematical-foundations.md" target="_blank" rel="noreferrer">
           Open implementation references and full derivations <span aria-hidden="true">↗</span>
         </Link>
       </aside>
