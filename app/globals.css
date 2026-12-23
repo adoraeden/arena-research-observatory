@@ -29,13 +29,13 @@
   --surface-raised: #ffffff;
   --text: #1d2730;
   --text-soft: #3f4b55;
-  --muted: #687680;
+  --muted: #5f6d77;
   --muted-strong: #52616c;
   --line: rgba(35, 52, 65, 0.13);
   --line-strong: rgba(35, 52, 65, 0.23);
   --accent: #6554b5;
   --accent-strong: #51419d;
-  --accent-cyan: #147e8b;
+  --accent-cyan: #0b6975;
   --accent-wash: rgba(101, 84, 181, 0.09);
   --shadow: 0 24px 70px rgba(27, 41, 51, 0.09);
 }

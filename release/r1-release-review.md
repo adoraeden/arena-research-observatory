@@ -39,6 +39,19 @@ Still required before claiming WCAG 2.2 AA conformance:
 
 This is a source-level checklist, not a conformance certification.
 
+### 2.1 Colour-token contrast measurement
+
+A WCAG relative-luminance contrast calculation identified two light-theme tokens below the 4.5:1 AA threshold for normal-sized text when measured against the page background:
+
+| Token | Previous value | Previous contrast on `#f4f2ed` | Revised value | Revised contrast on page |
+|---|---|---:|---|---:|
+| Muted text | `#687680` | 4.18:1 | `#5f6d77` | 4.76:1 |
+| Cyan accent | `#147e8b` | 4.28:1 | `#0b6975` | 5.70:1 |
+
+The revised muted token also measures 5.11:1 on the light surface (`#fbfaf7`) and 5.33:1 on white. The revised cyan token measures 6.11:1 on the light surface and 6.38:1 on white. The dark-theme muted and cyan tokens measure 7.41:1 and 10.86:1 respectively on the dark page background.
+
+This is a reproducible calculation against the source-defined colour values, not a rendered-page contrast audit. Component-specific overlays, opacity, chart marks, focus indicators and all text/background pairings still require browser-based verification.
+
 ## 3. Performance and build review
 
 The application is static-first and its research registries drive statically generated detail routes. No database, user account service or runtime API is required by the current archive.
