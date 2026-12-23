@@ -18,6 +18,17 @@ R1.6 adds baseline security headers, environment-aware social metadata, canonica
 
 No standalone finding records are currently curated. The application must not invent missing runs, artifacts, findings or provenance.
 
+## Research documentation
+
+The Observatory maintains explanatory research documents separately from canonical evidence records:
+
+- [Research History](docs/research-history.md) — ARENA's phase-by-phase development, Phase 8 research strands, Observatory history and unresolved provenance.
+- [Mathematical Foundations](docs/mathematical-foundations.md) — simulation, artificial-life, evolutionary, neural-learning, imitation-learning, reinforcement-learning and statistical equations linked to implementation.
+- [Observatory Roadmap](ROADMAP.md) — the Observatory's own roadmap, distinct from ARENA's P1–P12 roadmap.
+- [Documentation Index](docs/README.md) — reading order and links to evidence, reproducibility and publication records.
+
+The [ARENA Milestone Catalogue](evidence/arena-milestone-catalogue.md) remains the detailed source for phase grouping and milestone chronology. The mathematical reference explains code-backed formulas and labels theoretical definitions; it does not create new experiment claims.
+
 ## Requirements
 
 - Node.js 20.9 or newer
