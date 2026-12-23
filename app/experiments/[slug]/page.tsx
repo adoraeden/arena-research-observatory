@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EvidenceMarkdown } from "@/app/components/evidence-markdown";
+import { ResearchFigures } from "@/app/components/research-figures";
 import { getExperimentEvidenceBySlug, getExperimentSlugs } from "@/app/lib/experiment-content";
 import { experimentRecords } from "@/app/lib/research-content";
 import { researchAreas } from "@/app/lib/research-areas";
@@ -82,6 +83,8 @@ export default async function ExperimentDetailPage({ params }: ExperimentPagePro
           that an independent rerun has been conducted.
         </p>
       </section>
+
+      <ResearchFigures recordSlug={record.slug} />
 
       <div className="record-detail-layout">
         <article className="evidence-article" aria-label="Canonical experiment evidence record">
