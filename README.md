@@ -33,7 +33,7 @@ The history, mathematical foundations and Observatory roadmap are also being pub
 
 ## Requirements
 
-- Node.js 20.9 or newer
+- Node.js 22.x
 - npm
 
 ## Local development
