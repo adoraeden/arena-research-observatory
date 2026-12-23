@@ -37,9 +37,28 @@ function BarFigure({
   const width = 720;
   const labelWidth = 174;
   const chartWidth = 430;
-  const rightWidth = 90;
   const chartHeight = rows.length * 62 + 40;
   const ticks = 4;
+  const seriesLabels = rows[0]?.series.map((series) => series.label) ?? [];
+
+  if (!Number.isFinite(max) || max <= 0 || rows.length === 0) {
+    throw new Error(`Research figure "${title}" requires a positive axis maximum and at least one row.`);
+  }
+
+  for (const row of rows) {
+    const labels = row.series.map((series) => series.label);
+    if (
+      labels.length !== seriesLabels.length ||
+      labels.some((label, index) => label !== seriesLabels[index])
+    ) {
+      throw new Error(`Research figure "${title}" has inconsistent data series.`);
+    }
+    for (const series of row.series) {
+      if (!Number.isFinite(series.value) || series.value < 0 || series.value > max) {
+        throw new Error(`Research figure "${title}" contains a value outside its plotted axis.`);
+      }
+    }
+  }
 
   return (
     <figure className="research-figure">
@@ -118,8 +137,8 @@ function BarFigure({
 
       {rows.some((row) => row.series.length > 1) ? (
         <div className="research-figure-legend" aria-label="Chart legend">
-          <span><i className="figure-legend-primary" /> First series</span>
-          <span><i className="figure-legend-secondary" /> Second series</span>
+          <span><i className="figure-legend-primary" /> {seriesLabels[0]}</span>
+          <span><i className="figure-legend-secondary" /> {seriesLabels[1]}</span>
         </div>
       ) : null}
 
