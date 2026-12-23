@@ -73,7 +73,7 @@ Baseline response headers are configured:
 - `X-Frame-Options: DENY`
 - `Referrer-Policy: strict-origin-when-cross-origin`
 - `Permissions-Policy` disabling camera, microphone and geolocation
-- HSTS with a two-year max age, subdomains and preload directive
+- HSTS with a two-year max age and subdomain coverage; preload is intentionally not enabled before domain ownership and subdomain readiness are reviewed
 
 The framework's `X-Powered-By` header is disabled.
 
