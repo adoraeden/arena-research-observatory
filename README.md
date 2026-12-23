@@ -6,7 +6,7 @@ The Observatory documents research questions, experiment records, evidence, anal
 
 ## Current application stage
 
-R1.6 — Release-quality review (verification in progress); R1.7 documentation merged; R1.8 scientific-content routes in progress.
+R1.6 — Release-quality review (interactive browser and performance verification pending); R1.7 documentation and R1.8 scientific-content routes merged.
 
 The application uses Next.js App Router, React, TypeScript and CSS. The homepage and core archive routes are in place; the eight P1–P8 research-area pages, four indexed Phase 8 experiment detail pages and three publication-candidate detail pages are statically generated. P9–P12 remain visibly identified as planned roadmap phases.
 
