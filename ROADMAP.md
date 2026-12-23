@@ -63,7 +63,7 @@ R1.6 is not complete until all applicable checks are actually performed and reco
 - preview URL, deployment ID, source commit and CI run recorded;
 - release snapshot and rollback target documented.
 
-The light-theme muted and cyan token correction is merged in ea33562. Its contrast values are source-token calculations, not a complete rendered WCAG audit. The first preview deployment for the documentation branch reached READY at dpl_CcdcVoNvJe41HaXKSYnXecBLbWPG; browser-level verification is still outstanding. The project is linked to the repository, and its Ignored Build Step was verified to skip the post-merge main-branch production-target deployment. The preview remains protected by the team's Vercel access settings.
+The light-theme muted and cyan token correction is merged in ea33562. Its contrast values are source-token calculations, not a complete rendered WCAG audit. The R1.8 preview reached READY at dpl_9z5MdNDSmMeJzB3EYFExXr4KgtHY (source commit e768b2a371dd7f560b62ca30596a2260dbdd0d15). HTTP checks verified /history, /mathematics, /roadmap, /about, /sitemap.xml and /robots.txt; the security headers and preview noindex response were checked. The dynamic-filesystem tracing warning was removed by statically scoping experiment evidence reads to evidence/experiments. Browser-level accessibility and visual verification remains outstanding. The project is linked to the repository, and its Ignored Build Step was verified to skip the post-merge main-branch production-target deployment. The preview remains protected by the team's Vercel access settings.
 
 ## 4. Research-content expansion — next work
 
@@ -78,12 +78,14 @@ These are the next research-archive workstreams. They expand the content and sci
 - Preserved unknown milestone identities, uncertain provenance and historical corrections.
 - Squash-merged in PR #16 as commit 8085e54.
 
-### R1.8 — Scientific content integration — in progress
+### R1.8 — Scientific content integration — complete
 
-- Publish the research history, mathematical foundations and Observatory roadmap as navigable website routes.
-- Add clear entry points from About and the site footer.
-- Render the long-form history and roadmap from canonical Markdown sources; keep mathematical explanations readable and linked to the full reference.
-- Ensure every quantitative claim links to an evidence record and defines its unit, aggregation level and sample size.
+- Published /history and /roadmap from canonical Markdown, and /mathematics as a guided equation reference linked to the full source document.
+- Added entry points from About and the site footer; included the routes in the sitemap.
+- Added responsive long-form document, table and formula-card styling.
+- Added source-pinned ARENA implementation links and expanded the mathematics with population/resource analytics, imitation target encoding and Q-learning state thresholds.
+- Verified all new routes and the sitemap/robots endpoints over the protected Vercel preview; CI and preview builds passed.
+- Squash-merged in PR #17 as commit e07a771.
 
 ### R1.9 — Evidence and reproducibility completion
 
