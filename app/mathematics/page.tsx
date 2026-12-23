@@ -212,7 +212,7 @@ export default function MathematicsPage() {
           <p className="eyebrow">05 / EXPERIMENTAL ANALYSIS</p>
           <h2 id="statistics-math-title">Summaries, variation and sample size.</h2>
           <p>
-            ARENA's Phase 8 reports summarize results across seeds. The
+            ARENA&apos;s Phase 8 reports summarize results across seeds. The
             aggregation level matters: episodes within one seed are not
             independent random seeds.
           </p>
