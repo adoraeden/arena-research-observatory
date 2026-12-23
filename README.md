@@ -6,7 +6,7 @@ The Observatory documents research questions, experiment records, evidence, anal
 
 ## Current application stage
 
-R1.6 — Release-quality review (verification in progress).
+R1.6 — Release-quality review (verification in progress); R1.7 documentation merged; R1.8 scientific-content routes in progress.
 
 The application uses Next.js App Router, React, TypeScript and CSS. The homepage and core archive routes are in place; the eight P1–P8 research-area pages, four indexed Phase 8 experiment detail pages and three publication-candidate detail pages are statically generated. P9–P12 remain visibly identified as planned roadmap phases.
 
@@ -29,9 +29,11 @@ The Observatory maintains explanatory research documents separately from canonic
 
 The [ARENA Milestone Catalogue](evidence/arena-milestone-catalogue.md) remains the detailed source for phase grouping and milestone chronology. The mathematical reference explains code-backed formulas and labels theoretical definitions; it does not create new experiment claims.
 
+The history, mathematical foundations and Observatory roadmap are also being published as dedicated website routes: /history, /mathematics and /roadmap.
+
 ## Requirements
 
-- Node.js 20.9 or newer
+- Node.js 22.x
 - npm
 
 ## Local development

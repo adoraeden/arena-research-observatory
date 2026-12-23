@@ -80,6 +80,35 @@ export default function AboutPage() {
         </aside>
       </div>
 
+      <section className="research-foundations" aria-labelledby="research-foundations-title">
+        <p className="eyebrow">RESEARCH FOUNDATIONS</p>
+        <h2 id="research-foundations-title">Understand the work behind the evidence.</h2>
+        <p>
+          Explore how ARENA developed, the mathematics behind its systems, and
+          the separate roadmaps that guide the engine and the Observatory.
+        </p>
+        <div className="research-foundations-grid">
+          <Link className="foundation-link-card" href="/history">
+            <span className="record-milestones">01 / CHRONOLOGY</span>
+            <strong>Research history</strong>
+            <span>From the simulation foundations through artificial life, evolution and learning systems.</span>
+            <span className="foundation-arrow" aria-hidden="true">↗</span>
+          </Link>
+          <Link className="foundation-link-card" href="/mathematics">
+            <span className="record-milestones">02 / METHODS</span>
+            <strong>Mathematical foundations</strong>
+            <span>Understand the equations behind perception, fitness, neural learning and Q-learning.</span>
+            <span className="foundation-arrow" aria-hidden="true">↗</span>
+          </Link>
+          <Link className="foundation-link-card" href="/roadmap">
+            <span className="record-milestones">03 / DIRECTION</span>
+            <strong>Research roadmap</strong>
+            <span>Track completed work, open evidence gaps and the Observatory&apos;s next development stages.</span>
+            <span className="foundation-arrow" aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </section>
+
       <section className="research-area-context about-roadmap" aria-labelledby="about-roadmap-title">
         <p className="eyebrow">ARENA / RESEARCH ROADMAP</p>
         <h2 id="about-roadmap-title">A growing research programme, with its current boundaries visible.</h2>

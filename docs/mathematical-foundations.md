@@ -151,6 +151,61 @@ F_i=R_i+T_i
 
 Fitness is an objective-specific score. It is not a direct measurement of general intelligence, adaptability or welfare.
 
+### 3.5 Population and resource analytics
+
+The population snapshot calculates living-agent fitness separately from full-generation fitness:
+
+\[
+\bar F_{\mathrm{living}}=
+\frac{1}{N_{\mathrm{living}}}
+\sum_{i\in\mathrm{living}}F_i
+\]
+
+\[
+\bar F_{\mathrm{generation}}=
+\frac{1}{N_{\mathrm{all}}}
+\sum_{i\in\mathrm{all}}F_i
+\]
+
+The implementation returns zero when the corresponding population is empty. The best-fitness fields are maxima over the same respective groups.
+
+For neural genomes with the same architecture, the recorded diversity is the mean pairwise Euclidean distance, normalized by the square root of the number of genome parameters:
+
+\[
+D_{\mathrm{genome}}=
+\frac{1}{\binom{n}{2}}
+\sum_{i<j}
+\frac{\lVert\theta_i-\theta_j\rVert_2}{\sqrt{d}}
+\]
+
+where \(d\) is the number of parameters. Diversity is zero when fewer than two living agents have genomes. This is a particular parameter-space diversity measure, not behavioural diversity.
+
+Resource analytics calculate the depleted-resource ratio:
+
+\[
+r_{\mathrm{depleted}}=
+\begin{cases}
+N_{\mathrm{depleted}}/N_{\mathrm{resources}}, & N_{\mathrm{resources}}>0 \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+Cumulative activity rates are measured against elapsed simulation time \(T\):
+
+\[
+\text{consumption rate}=H/T,\quad
+\text{regeneration rate}=G/T,\quad
+\text{spawn rate}=S/T
+\]
+
+where \(H\), \(G\) and \(S\) are cumulative harvested, regenerated and spawned quantities. The recorded net resource change is:
+
+\[
+\Delta Q_{\mathrm{net}}=G+S-H
+\]
+
+When elapsed simulation time is zero, the implementation reports zero for these rates. These are descriptive environmental measurements; they do not alone establish sustainability or ecological stability.
+
 ## 4. Evolutionary selection and mutation
 
 ### 4.1 Ranked selection
@@ -365,6 +420,14 @@ The teacher policy supplies an action label for each recorded perception vector:
 
 The supervised policy learns a mapping from the 11-feature observation to four action scores. Teacher-label agreement is a measure of imitation, not automatically a measure of task success.
 
+The four output coordinates follow the fixed order SEEK_RESOURCE, AVOID_AGENT, AVOID_BOUNDARY, IDLE. The target is bipolar: the selected action receives (+1) and each of the other three coordinates receives (-1). For example, a SEEK_RESOURCE label is:
+
+\[
+\mathbf{y}_{\mathrm{seek}}=[+1,-1,-1,-1]
+\]
+
+The policy uses the tanh output layer and MSE training described above; it is not a softmax/cross-entropy classifier.
+
 ### 7.2 Class imbalance and recall
 
 For action class \(c\), recall is:
@@ -390,6 +453,19 @@ M84 encodes perception into a hand-designed state with four components:
 - boundary-danger flag.
 
 The representation is an abstraction chosen by thresholds. It is not a learned embedding and discards information from the original continuous perception vector.
+
+The default thresholds are:
+
+| Component | Classification rule |
+|---|---|
+| Energy LOW | e ≤ 1/3 |
+| Energy MEDIUM | 1/3 < e ≤ 2/3 |
+| Energy HIGH | e > 2/3 |
+| Resource NEARBY | normalized resource distance ≤ 0.25, unless the resource-absent sentinel applies |
+| Nearby agent | normalized agent distance ≤ 0.1 and a non-zero direction vector |
+| Boundary danger | minimum of the four normalized boundary distances ≤ 0.1 |
+
+The energy ratio is already normalized to [0, 1]. The resource-absent sentinel is distance 1.0 with a zero direction vector. The four state components yield at most 3 × 3 × 2 × 2 = 36 theoretical state combinations before considering reachability. Available-action filtering further constrains which actions can be selected in a particular state.
 
 ### 8.2 Reward
 
@@ -504,18 +580,21 @@ where \(L\) is relative luminance after converting sRGB channels to linear-light
 ## 12. Primary implementation and evidence references
 
 **ARENA implementation**
-- src/arena/agents/agent.py
-- src/arena/agents/perception.py
-- src/arena/resources/resource.py
-- src/arena/evolution/fitness.py
-- src/arena/evolution/selection.py
-- src/arena/evolution/reproduction.py
-- src/arena/intelligence/network.py
-- src/arena/intelligence/loss.py
-- src/arena/intelligence/backpropagation.py
-- src/arena/intelligence/optimizer.py
-- src/arena/intelligence/training.py
-- src/arena/intelligence/reinforcement_learning.py
+- [src/arena/agents/agent.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/agents/agent.py)
+- [src/arena/agents/perception.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/agents/perception.py)
+- [src/arena/resources/resource.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/resources/resource.py)
+- [src/arena/evolution/fitness.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/evolution/fitness.py)
+- [src/arena/evolution/selection.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/evolution/selection.py)
+- [src/arena/evolution/reproduction.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/evolution/reproduction.py)
+- [src/arena/analytics/population.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/analytics/population.py)
+- [src/arena/analytics/resources.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/analytics/resources.py)
+- [src/arena/experiments/imitation_dataset.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/experiments/imitation_dataset.py)
+- [src/arena/intelligence/network.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/intelligence/network.py)
+- [src/arena/intelligence/loss.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/intelligence/loss.py)
+- [src/arena/intelligence/backpropagation.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/intelligence/backpropagation.py)
+- [src/arena/intelligence/optimizer.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/intelligence/optimizer.py)
+- [src/arena/intelligence/training.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/intelligence/training.py)
+- [src/arena/intelligence/reinforcement_learning.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/intelligence/reinforcement_learning.py)
 
 **Observatory evidence**
 - [ARENA Research Inventory](../evidence/arena-research-inventory.md)

@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { basename, isAbsolute, relative, resolve } from "node:path";
+import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { experimentRecords, type ExperimentRecord } from "@/app/lib/research-content";
 
 export type LoadedExperimentEvidence = {
@@ -20,10 +20,24 @@ export async function getExperimentEvidenceBySlug(
     return null;
   }
 
-  const filePath = resolve(process.cwd(), record.evidencePath);
+  const evidencePrefix = "evidence/experiments/";
+  const sourceFilename = basename(record.evidencePath);
+
+  // Require a single filename under the approved evidence directory. This
+  // keeps registry-controlled reads scoped to evidence/experiments and rejects
+  // absolute paths, traversal segments and nested paths.
+  if (
+    !record.evidencePath.startsWith(evidencePrefix) ||
+    record.evidencePath !== `${evidencePrefix}${sourceFilename}` ||
+    sourceFilename === "." ||
+    sourceFilename === ".."
+  ) {
+    throw new Error(`Evidence path is outside the approved directory for ${record.id}.`);
+  }
+
+  const filePath = join(process.cwd(), "evidence", "experiments", sourceFilename);
   const relativePath = relative(evidenceRoot, filePath);
 
-  // Only registry-approved files inside evidence/experiments may be read.
   if (
     relativePath.startsWith("..") ||
     isAbsolute(relativePath) ||

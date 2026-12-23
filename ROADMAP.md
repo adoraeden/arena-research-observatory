@@ -47,7 +47,7 @@ The R1 application was delivered as small, reviewable slices. The current implem
 | R1.3 — Research areas and relationships | Complete | Eight P1–P8 research-area pages, planned P9–P12 labels and integrity-checked cross-links. |
 | R1.4 — Discovery and search | Complete | Build-time search index, deterministic ranking, filters and shareable URL state. |
 | R1.5 — Scientific visualisations | Complete | Four evidence-linked SVG figures, accessible descriptions and equivalent data tables for the existing Phase 8 experiment pages. |
-| R1.6 — Release quality | In progress | Source-level quality review, metadata, robots/sitemap, reduced-motion support, baseline security headers and light-theme contrast correction. Browser audits, performance measurements, preview deployment and production release remain pending. |
+| R1.6 — Release quality | In progress | Source-level quality review, metadata, robots/sitemap, reduced-motion support, baseline security headers and light-theme contrast correction. A Vercel preview project and READY preview deployment exist; rendered accessibility, browser and performance audits remain pending. Production deployment is intentionally disabled for pushes to main. |
 
 ### R1.6 release gates
 
@@ -63,25 +63,26 @@ R1.6 is not complete until all applicable checks are actually performed and reco
 - preview URL, deployment ID, source commit and CI run recorded;
 - release snapshot and rollback target documented.
 
-The light-theme muted and cyan token correction is merged in `ea33562`. Its contrast values are source-token calculations, not a complete rendered WCAG audit.
+The light-theme muted and cyan token correction is merged in ea33562. Its contrast values are source-token calculations, not a complete rendered WCAG audit. The first preview deployment for the documentation branch reached READY at dpl_CcdcVoNvJe41HaXKSYnXecBLbWPG; browser-level verification is still outstanding. The project is linked to the repository, and its Ignored Build Step was verified to skip the post-merge main-branch production-target deployment. The preview remains protected by the team's Vercel access settings.
 
 ## 4. Research-content expansion — next work
 
 These are the next research-archive workstreams. They expand the content and scientific utility of the Observatory; they do not change the status of R0.2/R0.3 or close R1.6 release gates.
 
-### R1.7 — Historical, mathematical and roadmap documentation
+### R1.7 — Historical, mathematical and roadmap documentation — complete
 
-- Publish a chronological ARENA research history linked to the authoritative phase/milestone catalogue and verified commit map.
-- Add a dedicated mathematical foundations reference for the models, equations, metrics and statistical summaries actually used.
-- Maintain this Observatory roadmap separately from ARENA's P1–P12 roadmap.
-- Link all three documents from the project README.
-- Preserve unknown milestone identities, uncertain provenance and historical corrections.
+- Added the chronological ARENA research history, linked to the authoritative phase/milestone catalogue and verified commit map.
+- Added the mathematical foundations reference for code-backed models, equations, metrics and statistical summaries.
+- Added a separate Observatory ROADMAP.md without replacing ARENA's P1–P12 roadmap.
+- Added a documentation index and linked the documents from the project README.
+- Preserved unknown milestone identities, uncertain provenance and historical corrections.
+- Squash-merged in PR #16 as commit 8085e54.
 
-### R1.8 — Scientific content integration
+### R1.8 — Scientific content integration — in progress
 
-- Decide how history, mathematics, glossary and roadmap should appear in the website's reader journeys.
-- Add routes/navigation only after content relationships and source references are reviewed.
-- Add equations, definitions, diagrams and code references progressively, with beginner explanations and technical detail.
+- Publish the research history, mathematical foundations and Observatory roadmap as navigable website routes.
+- Add clear entry points from About and the site footer.
+- Render the long-form history and roadmap from canonical Markdown sources; keep mathematical explanations readable and linked to the full reference.
 - Ensure every quantitative claim links to an evidence record and defines its unit, aggregation level and sample size.
 
 ### R1.9 — Evidence and reproducibility completion
