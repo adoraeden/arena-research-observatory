@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [...staticRoutes, ...researchRoutes, ...experimentRoutes, ...publicationRoutes].map(
     (route) => ({
       url: baseUrl + route,
-      changeFrequency: "monthly",
+      changeFrequency: "monthly" as const,
       priority: route === "" ? 1 : 0.7,
     }),
   );
