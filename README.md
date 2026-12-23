@@ -1,5 +1,7 @@
 # ARENA Research Observatory
 
+**[Open the Observatory preview](https://arena-research-observatory-14fc0qor7-adora10.vercel.app)** — Vercel preview deployment; access is restricted to authorised team members. This is a preview, not a public production release.
+
 The public-facing research archive for ARENA — Adaptive Intelligence Research Laboratory.
 
 The Observatory documents research questions, experiment records, evidence, analysis, findings and publications. It is separate from the ARENA simulation engine.
@@ -14,7 +16,7 @@ The global search uses a compact index assembled at build time from the source-c
 
 R1.5 adds native SVG and accessible HTML-table figures to the four current Phase 8 experiment pages: supervised learning-rate results, imitation-dataset class counts, seed-level imitation-policy evaluation and Q-learning training-window resource results. Every figure identifies its canonical evidence source and retains the relevant limitations; no original engine artifacts are copied or modified.
 
-R1.6 adds baseline security headers, environment-aware social metadata, canonical route metadata, generated robots and sitemap routes, and global reduced-motion handling. The release-quality review records which checks remain pending; no browser accessibility audit, performance measurement, preview deployment or production release is claimed. Set NEXT_PUBLIC_SITE_URL to the canonical HTTPS origin before release.
+R1.6 adds baseline security headers, environment-aware social metadata, canonical route metadata, generated robots and sitemap routes, and global reduced-motion handling. A protected Vercel preview is deployed and its HTTP responses, security headers and server-rendered HTML structure have been checked. Keyboard-only, screen-reader, rendered visual, responsive and performance checks remain pending. No production release is claimed. Set NEXT_PUBLIC_SITE_URL to the canonical HTTPS origin before a public release.
 
 No standalone finding records are currently curated. The application must not invent missing runs, artifacts, findings or provenance.
 
@@ -23,7 +25,8 @@ No standalone finding records are currently curated. The application must not in
 The Observatory maintains explanatory research documents separately from canonical evidence records:
 
 - [Research History](docs/research-history.md) — ARENA's phase-by-phase development, Phase 8 research strands, Observatory history and unresolved provenance.
-- [Mathematical Foundations](docs/mathematical-foundations.md) — simulation, artificial-life, evolutionary, neural-learning, imitation-learning, reinforcement-learning and statistical equations linked to implementation.
+- [Mathematics, Explained in Plain English](docs/mathematics-explained.md) — a beginner-friendly guide to the ideas behind movement, resources, fitness, neural networks, learning and experimental statistics.
+- [Mathematical Foundations](docs/mathematical-foundations.md) — the technical reference with full notation, implementation-linked equations and source references.
 - [Observatory Roadmap](ROADMAP.md) — the Observatory's own roadmap, distinct from ARENA's P1–P12 roadmap.
 - [Documentation Index](docs/README.md) — reading order and links to evidence, reproducibility and publication records.
 

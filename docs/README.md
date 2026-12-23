@@ -5,7 +5,8 @@ This directory contains explanatory and navigational documentation for the ARENA
 ## Documents
 
 - [Research History](research-history.md) — chronological account of ARENA's development, research strands, verified milestones, provenance boundaries and the Observatory's own evolution.
-- [Mathematical Foundations](mathematical-foundations.md) — equations and definitions for the simulation, artificial-life, evolutionary, neural-learning, imitation-learning, reinforcement-learning and statistical methods documented in ARENA.
+- [Mathematics, Explained in Plain English](mathematics-explained.md) — beginner-friendly explanations and worked examples for the main mathematical ideas used in ARENA.
+- [Mathematical Foundations](mathematical-foundations.md) — the technical equations and definitions for the simulation, artificial-life, evolutionary, neural-learning, imitation-learning, reinforcement-learning and statistical methods documented in ARENA.
 - [Observatory Roadmap](../ROADMAP.md) — the separate roadmap for the Observatory itself.
 - [ARENA Milestone Catalogue](../evidence/arena-milestone-catalogue.md) — authoritative phase grouping, milestone catalogue and conceptual system workflows.
 - [ARENA Research Inventory](../evidence/arena-research-inventory.md) — inspected repository snapshot, source domains and research coverage.
@@ -16,9 +17,10 @@ This directory contains explanatory and navigational documentation for the ARENA
 ## Reading order
 
 1. Start with the [Research History](research-history.md) for the project narrative.
-2. Use the [Mathematical Foundations](mathematical-foundations.md) to understand the models and metrics.
-3. Follow the linked experiment records for exact configurations, results and limitations.
-4. Use the [Roadmap](../ROADMAP.md) to distinguish completed work from planned research and Observatory development.
+2. Start with [Mathematics, Explained in Plain English](mathematics-explained.md) if you want an intuitive introduction.
+3. Use the [Mathematical Foundations](mathematical-foundations.md) for the complete technical equations and implementation details.
+4. Follow the linked experiment records for exact configurations, results and limitations.
+5. Use the [Roadmap](../ROADMAP.md) to distinguish completed work from planned research and Observatory development.
 
 ## Evidence discipline
 

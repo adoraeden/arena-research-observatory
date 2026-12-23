@@ -47,6 +47,9 @@ export default function MathematicsPage() {
           produced a standalone experiment. Each topic links back to its
           implementation or evidence record.
         </p>
+        <Link className="text-link" href="https://github.com/adoraeden/arena-research-observatory/blob/main/docs/mathematics-explained.md" target="_blank" rel="noreferrer">
+          New to the maths? Start with the plain-English guide <span aria-hidden="true">↗</span>
+        </Link>
         <Link className="text-link" href="https://github.com/adoraeden/arena-research-observatory/blob/main/docs/mathematical-foundations.md" target="_blank" rel="noreferrer">
           Read the complete mathematical reference <span aria-hidden="true">↗</span>
         </Link>
