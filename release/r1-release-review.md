@@ -1,8 +1,8 @@
 # R1.6 — Release-quality review
 
-**Review status:** source-level release review recorded; deployment and browser verification remain pending.  
-**Review baseline:** R1.5 application at the start of this work package.  
-**Release posture:** build candidate, not a production release.
+**Review status:** source review, preview deployment and HTTP route/header checks recorded; interactive browser, accessibility and performance verification remain pending.  
+**Review baseline:** R1.8 application at commit e07a771, with preview build from e768b2a.  
+**Release posture:** verified preview, not a production release.
 
 This document records what the repository can establish and what still requires a real browser, hosting project or production environment. A source inspection is not represented as a WCAG audit, performance measurement, penetration test or deployment.
 
@@ -18,6 +18,8 @@ This document records what the repository can establish and what still requires 
 | Tables and charts | Wide chart/table containers permit local horizontal scrolling. | Small viewport review pending. |
 
 No screenshots or browser-driven viewport tests are included in this review. Do not mark the responsive acceptance criterion complete until the rendered site has been inspected at representative phone, tablet and desktop widths.
+
+R1.8 adds long-form history and roadmap documents rendered from canonical Markdown, plus a mathematical-foundations page with labelled formula cards and responsive comparison layouts. The new routes have been fetched successfully over the protected preview deployment; this confirms HTTP delivery and server-rendered content, not visual fidelity at device breakpoints.
 
 ## 2. Accessibility review
 
@@ -38,6 +40,8 @@ Still required before claiming WCAG 2.2 AA conformance:
 - Browser checks for zoom/reflow, text spacing and horizontal overflow.
 
 This is a source-level checklist, not a conformance certification.
+
+The mathematical formula cards use a math role and an accessible text label. The long-form documents use semantic heading levels, GFM tables and ordinary links; raw HTML is not enabled in the Markdown renderer. Keyboard-only, screen-reader, zoom/reflow, focus-order and pointer-target testing remain pending.
 
 ### 2.1 Colour-token contrast measurement
 
@@ -66,6 +70,8 @@ Not measured in this review:
 
 Do not publish performance scores until they have been measured against a named deployment and recorded with date, URL, device profile and test conditions.
 
+The R1.8 preview build completed successfully on Node.js 22.x with Next.js 16.5.3. Dependency installation reported zero vulnerabilities. The Vercel build no longer reports the dynamic-filesystem tracing warning after the evidence loader was constrained to the approved evidence/experiments directory. These are build/dependency observations, not Lighthouse or Core Web Vitals measurements.
+
 ## 4. SEO and crawl metadata
 
 The application now provides:
@@ -78,6 +84,8 @@ The application now provides:
 Set `NEXT_PUBLIC_SITE_URL` to the final canonical HTTPS origin before production release. On Vercel, `VERCEL_PROJECT_PRODUCTION_URL` is used as a fallback once the project has a configured production domain. Without either value, the sitemap intentionally returns no URLs and canonical absolute URL generation remains unset; this avoids inventing a domain.
 
 The planned P9–P12 roadmap entries are not emitted as detail-page URLs. The sitemap includes only actual routes represented by the current registries.
+
+The R1.8 sitemap now includes /history, /mathematics and /roadmap. The preview returned HTTP 200 for these routes, /about, /sitemap.xml and /robots.txt. The preview response includes x-robots-tag: noindex, as expected for a non-production Vercel deployment.
 
 ## 5. Security and disclosure review
 
@@ -94,19 +102,35 @@ The evidence renderer uses `react-markdown` and `remark-gfm` without enabling ra
 
 A strict Content Security Policy is not added in this slice. The current pre-interactive theme initialisation uses an inline script; a robust CSP should use a nonce/hash strategy compatible with the deployed Next.js rendering mode rather than adding a permissive policy that gives a false sense of protection.
 
+The protected preview response was checked directly. It returned X-Content-Type-Options: nosniff, X-Frame-Options: DENY, Referrer-Policy: strict-origin-when-cross-origin, Permissions-Policy: camera=(), microphone=(), geolocation=(), and HSTS with a two-year max age and subdomain coverage. X-Powered-By was absent. The preview also returned x-robots-tag: noindex. The Vercel preview is protected by team access.
+
 This is not a penetration test, dependency audit or hosting security scan. Re-check headers on the deployed response and run dependency/security tooling before a public release.
 
 ## 6. Deployment state
 
-The Git repository is not currently linked to a Vercel project in the connected Vercel team context. No preview URL or production deployment is claimed by this review.
+The repository is linked to the dedicated Vercel project arena-research-observatory in the connected team. The project is configured for Next.js and Node.js 22.x. No custom domain or production release is configured.
 
-Before release:
-1. Link the repository to the intended hosting project and verify the correct team, project root and production branch.
-2. Configure `NEXT_PUBLIC_SITE_URL` to the chosen canonical HTTPS origin.
-3. Deploy a preview from the reviewed release candidate.
-4. Inspect the preview in desktop, tablet and mobile browsers; test all route families, search, themes, 404 behaviour, sitemap and response headers.
-5. Record the preview URL, deployment ID, source commit and CI run.
-6. Only then make a separately authorised production release from the reviewed `main` revision.
+**Verified preview**
+- Preview URL: https://arena-research-observatory-3ds1qjje3-adora10.vercel.app
+- Deployment ID: dpl_9z5MdNDSmMeJzB3EYFExXr4KgtHY
+- Source commit: e768b2a371dd7f560b62ca30596a2260dbdd0d15
+- Merged PR: #17 — R1.8, squash-merge commit e07a771f0a4f509821c4ae7953ab3e86678ab034
+- PR-head CI: run 151 passed (typecheck, ESLint, production build)
+- Main-branch CI: run 152 passed (typecheck, ESLint, production build)
+
+The preview is protected by the team's Vercel access settings. HTTP checks confirmed that /history, /mathematics, /roadmap, /about, /sitemap.xml and /robots.txt return HTTP 200. The preview is explicitly noindex.
+
+**Production protection**
+
+The project uses an Ignored Build Step that skips deployments from the main branch. This was verified against the R1.8 main commit: Vercel canceled the production-target deployment because the guard returned exit code 0. No production deployment was released. This is a temporary preview-first safeguard, not a substitute for a deliberate release procedure.
+
+Before public release:
+1. Complete interactive desktop, tablet and mobile browser inspection; keyboard-only and screen-reader testing.
+2. Complete rendered contrast, zoom/reflow, focus, text-spacing and pointer-target checks.
+3. Measure Lighthouse/Core Web Vitals and route/bundle performance against a named deployment and documented test conditions.
+4. Configure NEXT_PUBLIC_SITE_URL to the chosen canonical HTTPS origin and verify canonical metadata/sitemap against it.
+5. Record the final release snapshot and rollback target.
+6. Only after separate authorisation, remove or change the main-branch deployment guard and make a production release from the reviewed main revision.
 
 No custom domain is assumed or configured here.
 
@@ -134,17 +158,17 @@ For Vercel, rollback/promote actions must target the verified Observatory projec
 
 | Requirement | Status |
 |---|---|
-| Responsive source review | Reviewed; rendered viewport verification pending |
-| Accessibility source review | Reviewed; keyboard/screen-reader/contrast verification pending |
+| Responsive source review | Source reviewed; preview routes delivered; visual viewport checks pending |
+| Accessibility source review | Source reviewed; keyboard, screen-reader and rendered contrast checks pending |
 | Reduced-motion support | Implemented in source; browser preference test pending |
-| Production build and static route generation | Must be verified by final PR-head CI |
-| Metadata and social cards | Implemented; canonical origin configuration pending |
-| Robots and sitemap | Implemented; requires canonical production origin |
-| Baseline security headers | Implemented; deployed response verification pending |
+| Production build and static route generation | PR-head and main-branch CI passed; Vercel preview build READY |
+| Metadata and social cards | Implemented; canonical origin configuration for public release pending |
+| Robots and sitemap | HTTP 200 verified; preview is noindex; final public origin pending |
+| Baseline security headers | Verified on protected preview responses |
 | Security/disclosure source review | Reviewed; external scans/penetration test not performed |
-| Preview deployment | Pending; no Vercel project linked at review time |
-| Production deployment | Not performed |
-| Release snapshot | Template established; deployment-specific fields remain pending |
+| Preview deployment | READY; deployment ID, source commit and PR recorded above |
+| Production deployment | Intentionally blocked; no production release performed |
+| Release snapshot | Template established; production-specific fields remain pending |
 | Rollback path | Procedure documented; no production deployment exists to roll back |
 
 **R1.6 is not complete for public release until the pending browser, hosting and deployment checks are actually performed.** R0.2 evidence-foundation and R0.3 reproducibility-audit carryovers remain separate work; this release review does not close them.
