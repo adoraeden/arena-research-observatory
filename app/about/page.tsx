@@ -103,7 +103,7 @@ export default function AboutPage() {
           <Link className="foundation-link-card" href="/roadmap">
             <span className="record-milestones">03 / DIRECTION</span>
             <strong>Research roadmap</strong>
-            <span>Track completed work, open evidence gaps and the Observatory's next development stages.</span>
+            <span>Track completed work, open evidence gaps and the Observatory&apos;s next development stages.</span>
             <span className="foundation-arrow" aria-hidden="true">↗</span>
           </Link>
         </div>
