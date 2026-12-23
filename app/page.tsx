@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ExperimentCard } from "@/app/components/experiment-card";
 import { PublicationCard } from "@/app/components/publication-card";
@@ -6,6 +7,13 @@ import {
   experimentRecords,
   publicationCandidates,
 } from "@/app/lib/research-content";
+
+export const metadata: Metadata = {
+  title: "ARENA Research Observatory",
+  description:
+    "A research archive exploring adaptive intelligence, artificial life and learning systems through the ARENA project.",
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   return (
