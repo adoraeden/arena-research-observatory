@@ -3123,3 +3123,28 @@ button {
     font-size: 0.94em;
   }
 }
+
+
+/* Typeset equations in the guided mathematics route. */
+.formula-expression {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+}
+
+.formula-expression .katex-display {
+  margin: 0;
+  text-align: left;
+}
+
+.formula-expression .katex {
+  color: var(--accent-cyan);
+  font-size: clamp(0.88rem, 1.55vw, 1.18rem);
+}
+
+@media (max-width: 640px) {
+  .formula-expression .katex {
+    font-size: 0.9rem;
+  }
+}
