@@ -18,7 +18,7 @@ export default function RoadmapPage() {
 
   return (
     <div className="page-shell document-page">
-      <MarkdownDocument content={content} />
+      <MarkdownDocument content={content} sourcePath="ROADMAP.md" />
     </div>
   );
 }
