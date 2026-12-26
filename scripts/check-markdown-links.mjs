@@ -37,25 +37,25 @@ async function exists(candidate) {
 function headingAnchors(markdown) {
   const anchors = new Set();
   const counts = new Map();
-  const headingPattern = /^ {0,3}#{1,6}\\s+(.+?)\\s*#*\\s*$/gm;
+  const headingPattern = /^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$/gm;
   let match;
 
   while ((match = headingPattern.exec(markdown)) !== null) {
     const title = match[1]
       .replace(/<[^>]*>/g, "")
-      .replace(/\\[([^\\]]+)\\]\\([^)]+\\)/g, "$1")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
       .replace(/[`*_~]/g, "")
       .toLowerCase()
-      .replace(/[^\\p{L}\\p{N}\\s_-]/gu, "")
+      .replace(/[^\p{L}\p{N}\s_-]/gu, "")
       .trim()
-      .replace(/\\s+/g, "-");
+      .replace(/\s+/g, "-");
 
     const count = counts.get(title) ?? 0;
     counts.set(title, count + 1);
     anchors.add(count === 0 ? title : title + "-" + count);
   }
 
-  for (const id of markdown.matchAll(/\\bid=[\"']([^\"']+)[\"']/g)) {
+  for (const id of markdown.matchAll(/\bid=[\"']([^\"']+)[\"']/g)) {
     anchors.add(id[1]);
   }
 
