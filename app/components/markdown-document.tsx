@@ -5,32 +5,36 @@ import rehypeKatex from "rehype-katex";
 
 type MarkdownDocumentProps = {
   content: string;
+  sourcePath: string;
 };
 
-function resolveDocumentLink(href?: string): string {
-  if (!href) return "#";
+function resolveRepositoryPath(sourcePath: string, href: string): string {
+  const pathPart = href.split(/[?#]/, 1)[0];
+  const segments = [...sourcePath.split("/").slice(0, -1), ...pathPart.split("/")];
 
-  const evidencePrefix = "../evidence/";
-  const publicationPrefix = "../publications/";
-
-  if (href.startsWith(evidencePrefix)) {
-    return `https://github.com/adoraeden/arena-research-observatory/blob/main/evidence/${href.slice(evidencePrefix.length)}`;
+  const resolved: string[] = [];
+  for (const segment of segments) {
+    if (!segment || segment === ".") continue;
+    if (segment === "..") resolved.pop();
+    else resolved.push(segment);
   }
-
-  if (href.startsWith(publicationPrefix)) {
-    return `https://github.com/adoraeden/arena-research-observatory/blob/main/publications/${href.slice(publicationPrefix.length)}`;
-  }
-
-  if (href.startsWith("evidence/")) {
-    return `https://github.com/adoraeden/arena-research-observatory/blob/main/${href}`;
-  }
-
-  if (href === "../ROADMAP.md") return "/roadmap";
-
-  return href;
+  return resolved.join("/");
 }
 
-export function MarkdownDocument({ content }: MarkdownDocumentProps) {
+function resolveDocumentLink(href: string | undefined, sourcePath: string): string {
+  if (!href) return "#";
+  if (/^(https?:|mailto:|tel:|#|\/)/i.test(href)) return href;
+
+  const repositoryPath = resolveRepositoryPath(sourcePath, href);
+  const fragment = href.includes("#") ? `#${href.split("#").slice(1).join("#")}` : "";
+  const query = href.includes("?") ? `?${href.split("?").slice(1).join("?").split("#")[0]}` : "";
+
+  if (repositoryPath === "ROADMAP.md") return `/roadmap${fragment}`;
+
+  return `https://github.com/adoraeden/arena-research-observatory/blob/main/${repositoryPath}${query}${fragment}`;
+}
+
+export function MarkdownDocument({ content, sourcePath }: MarkdownDocumentProps) {
   return (
     <article className="markdown-document">
       <ReactMarkdown
@@ -38,7 +42,7 @@ export function MarkdownDocument({ content }: MarkdownDocumentProps) {
         rehypePlugins={[rehypeKatex]}
         components={{
           a({ href, children }) {
-            const resolvedHref = resolveDocumentLink(href);
+            const resolvedHref = resolveDocumentLink(href, sourcePath);
             const external = resolvedHref.startsWith("https://");
 
             return (
