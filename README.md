@@ -10,7 +10,7 @@ The Observatory documents research questions, experiment records, evidence, anal
 
 R1.6 — Release-quality review (interactive browser and performance verification pending); R1.7 documentation and R1.8 scientific-content routes merged.
 
-The application uses Next.js App Router, React, TypeScript and CSS. The homepage and core archive routes are in place; the eight P1–P8 research-area pages, four indexed Phase 8 experiment detail pages and three publication-candidate detail pages are statically generated. P9–P12 remain visibly identified as planned roadmap phases.
+The application uses Next.js App Router, React, TypeScript and CSS. Research and evidence Markdown supports GitHub-compatible inline/display mathematics rendered with KaTeX. The homepage and core archive routes are in place; the eight P1–P8 research-area pages, four indexed Phase 8 experiment detail pages and three publication-candidate detail pages are statically generated. P9–P12 remain visibly identified as planned roadmap phases.
 
 The global search uses a compact index assembled at build time from the source-controlled research-area, experiment and publication registries. It supports deterministic text ranking, filters for content type, research area, method, status and reproducibility, and shareable GET query parameters. The index includes planned roadmap entries as a separate content type. It does not index full evidence documents, private paths, ignored experiment outputs or checkpoints.
 
@@ -51,6 +51,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Quality commands
 
 ```powershell
+npm run check:links
 npm run typecheck
 npm run lint
 npm run build
