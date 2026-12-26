@@ -161,6 +161,8 @@ For example, if a model predicts 4 when the target is 5, the squared error for t
 
 The learning rate controls the size of each update. A rate that is too large can make training unstable; a rate that is too small can make learning slow. The M79–M81 records investigate learning-rate behaviour in the 2–16–1 numerical network.
 
+**A small MSE example:** suppose the targets are `[3, 5]` and the predictions are `[2, 7]`. The errors are `−1` and `+2`; squaring gives `1` and `4`. Their mean is `(1 + 4) / 2 = 2.5`. This is an arithmetic teaching example, not an ARENA experiment result.
+
 ### Xavier initialization
 
 Before training, network weights need starting values. ARENA uses Xavier uniform initialization: weights are drawn from a range whose size depends on the number of inputs and outputs in the layer. Biases start at zero.
@@ -207,6 +209,8 @@ In shorthand:
 
 The target is the observed reward plus the discounted best next-state value. A terminal transition has no future-state value to add.
 
+**A small Q-learning example:** imagine the current Q-value is `2`, the reward is `1`, the learning rate is `0.1`, the discount factor is `0.9`, and the best next-state Q-value is `4`. The target is `1 + (0.9 × 4) = 4.6`. The update moves 10% of the way from `2` towards `4.6`, giving `2 + 0.1 × (4.6 − 2) = 2.26`. These numbers only demonstrate the arithmetic; they are not measurements from M84–M86.
+
 ### Exploration and epsilon
 
 An epsilon-greedy policy usually chooses a random action with probability epsilon; otherwise, it chooses the best-known action. This lets the agent explore instead of always repeating what it currently believes is best.
@@ -231,7 +235,27 @@ These quantities must be interpreted at the correct level. An observation might 
 
 Standard deviation is not the same as a confidence interval, standard error or statistical significance test. A mean and standard deviation alone do not establish that one method is statistically better than another.
 
-## 12. Where to go next
+**A small summary example:** for the three values `2`, `4` and `6`, the mean is `4`. Their sample standard deviation is `2`. In a real experiment, the report must also explain what each value represents and whether the observations are independent. A seed is a starting value for a pseudo-random number generator; repeating an experiment with different seeds helps reveal sensitivity to random choices, but several episodes from one seed are not several independent seeds.
+
+## 12. A short glossary
+
+| Term | Plain-English meaning |
+|---|---|
+| **Observation** | The numerical information an agent receives about its current surroundings. |
+| **State** | The representation used by a decision method to describe the situation in which it must act. ARENA's tabular learner uses a hand-designed, discrete state. |
+| **Action** | A choice available to the agent, such as seeking a resource or avoiding a boundary. |
+| **Reward** | A numerical signal assigned to a transition to encourage or discourage particular outcomes. It is not automatically the same thing as fitness. |
+| **Fitness** | The score used by an evolutionary selection procedure to rank agents against a chosen objective. |
+| **Parameter** | A numerical value the model can adjust, such as a neural-network weight or bias. |
+| **Loss** | A numerical measure of prediction error that supervised training attempts to reduce. |
+| **Gradient** | Information about how a small change to a parameter would change the loss. |
+| **Learning rate** | A multiplier controlling the size of a gradient-based parameter update. |
+| **Q-value** | The learner's current estimate of the long-term value of taking a particular action in a particular state. |
+| **Terminal transition** | A transition after which the episode has ended; there is no next-state value to add to its Q-learning target. |
+| **Seed** | A value used to initialise a pseudo-random number generator so random choices can be controlled and repeated under a specified setup. |
+| **Reproducibility** | The ability to repeat an experiment under sufficiently specified conditions and assess whether its results are consistent. A complete configuration alone does not prove that a historical run can be reproduced. |
+
+## 13. Where to go next
 
 - [Full Mathematical Foundations](mathematical-foundations.md) — complete notation, implementation-level equations and source references.
 - [Research History](../history/research-history.md) — how ARENA developed across its phases.

@@ -75,7 +75,7 @@ R0.3 has a [Phase 8 Reproducibility Audit](../evidence/phase-8-reproducibility-a
 
 ## R0.5 — Observatory blueprint (complete within scope)
 
-R0.5 has a reviewed [architecture blueprint](../architecture/README.md), comprising the [information architecture](../architecture/information-architecture.md), [technical blueprint](../architecture/technical-blueprint.md), [visual design system](../architecture/visual-design-system.md) and [reference research](../architecture/reference-research.md). These documents specify the six-destination navigation, page-level content, research entity relationships, static-first technical architecture, visual direction, accessibility requirements and R1 implementation sequence. The blueprint was reviewed and merged in PR #7. No application scaffold, dependencies or UI were added in R0.5.
+R0.5 has a reviewed [architecture blueprint](../docs/architecture/README.md), comprising the [information architecture](../docs/architecture/information-architecture.md), [technical blueprint](../docs/architecture/technical-blueprint.md), [visual design system](../docs/architecture/visual-design-system.md) and [reference research](../docs/architecture/reference-research.md). These documents specify the six-destination navigation, page-level content, research entity relationships, static-first technical architecture, visual direction, accessibility requirements and R1 implementation sequence. The blueprint was reviewed and merged in PR #7. No application scaffold, dependencies or UI were added in R0.5.
 
 ## R0.1 completion boundary
 

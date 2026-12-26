@@ -1,6 +1,6 @@
 # ARENA Research Observatory — Roadmap
 
-**Last reconciled:** 2026-12-23  
+**Last reconciled:** 2026-12-26  
 **Repository:** `adoraeden/arena-research-observatory`  
 **Current application line:** R1.6 — Release Quality (in progress)  
 **ARENA engine reference:** `adoraeden/ARENA`, inspected at `57d62f3468de01b2077986f042fef8b4356a9282`
@@ -101,6 +101,13 @@ These are the next research-archive workstreams. They expand the content and sci
 - Develop the three registered publication candidates according to their current evidence readiness.
 - Add cross-study comparisons only where experimental conditions and metrics are sufficiently compatible.
 - Preserve negative, inconclusive and failed results.
+
+### R1.11 — Documentation architecture and content governance — in progress
+
+- Consolidate the approved product and technical blueprint under `docs/architecture/`.
+- Keep reader-facing scientific explanations under `research/`, canonical provenance and experiment records under `evidence/`, and publication standards/candidates under `publications/`.
+- Improve beginner-to-technical reading paths, mathematical notation rendering and cross-document navigation.
+- Add repeatable content/link-integrity checks and keep the roadmap aligned with verified implementation state.
 
 ## 5. Longer-term Observatory direction
 

@@ -29,7 +29,7 @@
 - `evidence/` is for traceable records, provenance, experiment records and audits.
 - `publications/` is for publication candidates, standards, review criteria and manuscripts.
 - `docs/` is for maintaining and developing the Observatory itself.
-- `architecture/` contains the approved product/technical/design blueprint until its reviewed migration into developer documentation is complete.
+- `docs/architecture/` contains the approved product, information, technical and visual-design blueprint.
 - Do not move or rename canonical evidence files without updating every dependent link, registry, loader, route, sitemap and documentation index in the same reviewed change.
 - Preserve original ARENA identifiers, source revisions, historical uncertainty and evidence limitations.
 - Do not turn future ARENA phases into completed research pages or claim future algorithms are implemented.

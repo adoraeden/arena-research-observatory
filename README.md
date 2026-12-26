@@ -65,4 +65,4 @@ npm run build
 - Historical gaps must be presented as unknown or unavailable, not guessed.
 - Do not expose private checkpoints, local ignored paths, credentials or restricted artifacts.
 
-See [`architecture/`](architecture/README.md) for the approved information architecture, technical blueprint, visual direction and reference research. See [the release review](release/r1-release-review.md) for release gates, deployment prerequisites and rollback procedure.
+See [`docs/architecture/`](docs/architecture/README.md) for the approved information architecture, technical blueprint, visual direction and reference research. See [the release review](release/r1-release-review.md) for release gates, deployment prerequisites and rollback procedure.
