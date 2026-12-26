@@ -1,6 +1,8 @@
 import Link from "next/link";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import { experimentRecords } from "@/app/lib/research-content";
 
 type EvidenceMarkdownProps = {
@@ -57,7 +59,8 @@ const components: Components = {
 export function EvidenceMarkdown({ source }: EvidenceMarkdownProps) {
   return (
     <div className="evidence-prose">
-      <ReactMarkdown components={components} remarkPlugins={[remarkGfm]}>
+      <ReactMarkdown components={components} remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[rehypeKatex]}>
         {source}
       </ReactMarkdown>
     </div>
