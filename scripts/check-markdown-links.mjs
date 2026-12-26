@@ -34,6 +34,33 @@ async function exists(candidate) {
   }
 }
 
+function headingAnchors(markdown) {
+  const anchors = new Set();
+  const counts = new Map();
+  const headingPattern = /^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$/gm;
+  let match;
+
+  while ((match = headingPattern.exec(markdown)) !== null) {
+    const title = match[1]
+      .replace(/<[^>]*>/g, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/[`*_~]/g, "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s_-]/gu, "")
+      .trim()
+      .replace(/\s+/g, "-");
+
+    const count = counts.get(title) ?? 0;
+    counts.set(title, count + 1);
+    anchors.add(count === 0 ? title : title + "-" + count);
+  }
+
+  for (const id of markdown.matchAll(/\bid=[\"']([^\"']+)[\"']/g)) {
+    anchors.add(id[1]);
+  }
+
+  return anchors;
+}
 async function resolveLocalTarget(sourceFile, rawTarget) {
   let decoded;
   try {
@@ -81,20 +108,46 @@ for (const sourceFile of markdownFiles) {
     if (
       !destination ||
       /^(https?:|mailto:|tel:|data:)/i.test(destination) ||
-      destination.startsWith("#") ||
       destination.startsWith("/")
     ) {
       continue;
     }
 
-    const targetPath = destination.split(/[?#]/, 1)[0];
-    if (!targetPath) continue;
+    const hashIndex = destination.indexOf("#");
+    const targetPath = (hashIndex === -1 ? destination : destination.slice(0, hashIndex))
+      .split("?", 1)[0];
+    const fragment = hashIndex === -1 ? "" : destination.slice(hashIndex + 1).split("?")[0];
 
     checkedLinks += 1;
-    const resolved = await resolveLocalTarget(sourceFile, targetPath);
+    const resolved = targetPath
+      ? await resolveLocalTarget(sourceFile, targetPath)
+      : sourceFile;
+
     if (!resolved) {
       const relativeSource = path.relative(root, sourceFile);
       broken.push({ source: relativeSource, link: destination });
+      continue;
+    }
+
+    if (fragment && resolved.toLowerCase().endsWith(".md")) {
+      const targetMarkdown = stripFencedCode(await readFile(resolved, "utf8"));
+      const anchors = headingAnchors(targetMarkdown);
+      let decodedFragment = fragment;
+      try {
+        decodedFragment = decodeURIComponent(fragment);
+      } catch {
+        // Keep the literal fragment when it is not valid URI encoding.
+      }
+
+      if (!anchors.has(decodedFragment)) {
+        const relativeSource = path.relative(root, sourceFile);
+        const relativeTarget = path.relative(root, resolved);
+        broken.push({
+          source: relativeSource,
+          link: destination,
+          detail: "heading anchor not found in " + relativeTarget,
+        });
+      }
     }
   }
 }
@@ -102,7 +155,7 @@ for (const sourceFile of markdownFiles) {
 if (broken.length > 0) {
   console.error(`Found ${broken.length} broken local Markdown link(s):`);
   for (const item of broken) {
-    console.error(`- ${item.source} -> ${item.link}`);
+    console.error("- " + item.source + " -> " + item.link + (item.detail ? " (" + item.detail + ")" : ""));
   }
   process.exitCode = 1;
 } else {
