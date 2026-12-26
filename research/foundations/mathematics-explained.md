@@ -234,7 +234,7 @@ Standard deviation is not the same as a confidence interval, standard error or s
 ## 12. Where to go next
 
 - [Full Mathematical Foundations](mathematical-foundations.md) — complete notation, implementation-level equations and source references.
-- [Research History](research-history.md) — how ARENA developed across its phases.
+- [Research History](../history/research-history.md) — how ARENA developed across its phases.
 - [ARENA Milestone Catalogue](../../evidence/arena-milestone-catalogue.md) — the detailed milestone chronology.
 - [Phase 8 Research Audit](../../evidence/phase-8-audit.md) — research strands and evidence boundaries.
 - [Experiment Archive](../../evidence/experiments/) — configurations, measurements and limitations for the documented experiments.
