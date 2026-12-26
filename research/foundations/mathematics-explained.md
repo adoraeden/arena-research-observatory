@@ -188,7 +188,7 @@ The network is trained with MSE. It is not a softmax/cross-entropy classifier.
 
 A useful evaluation measure is **recall**: among the examples that truly belong to an action class, what fraction did the model identify correctly? Raw network predictions and actions after the availability mask are different things. A mask can prevent an unavailable action from being executed, but it does not retroactively make the network's raw prediction correct.
 
-See the [M82 imitation-learning record](../evidence/experiments/ARENA-P8-M82.md) and [M83 simulation evaluation](../evidence/experiments/ARENA-P8-M83.md) for the actual comparisons and their limitations.
+See the [M82 imitation-learning record](../../evidence/experiments/ARENA-P8-M82.md) and [M83 simulation evaluation](../../evidence/experiments/ARENA-P8-M83.md) for the actual comparisons and their limitations.
 
 ## 10. Reinforcement learning: learning from consequences
 
@@ -219,7 +219,7 @@ The Q-values are stored in a table indexed by a hand-designed discrete state and
 
 This is **not** a deep Q-network (DQN). The documented M86 setup used five seeds with 100 training episodes per seed. Those records describe training behaviour; they do not, on their own, prove generalisation to unseen environments or conditions.
 
-See the [M84–M86 evidence record](../evidence/experiments/ARENA-P8-M84-M86.md) for the configuration and measured results.
+See the [M84–M86 evidence record](../../evidence/experiments/ARENA-P8-M84-M86.md) for the configuration and measured results.
 
 ## 11. Understanding averages and variation
 
@@ -234,9 +234,9 @@ Standard deviation is not the same as a confidence interval, standard error or s
 ## 12. Where to go next
 
 - [Full Mathematical Foundations](mathematical-foundations.md) — complete notation, implementation-level equations and source references.
-- [Research History](research-history.md) — how ARENA developed across its phases.
-- [ARENA Milestone Catalogue](../evidence/arena-milestone-catalogue.md) — the detailed milestone chronology.
-- [Phase 8 Research Audit](../evidence/phase-8-audit.md) — research strands and evidence boundaries.
-- [Experiment Archive](../evidence/experiments/) — configurations, measurements and limitations for the documented experiments.
+- [Research History](../history/research-history.md) — how ARENA developed across its phases.
+- [ARENA Milestone Catalogue](../../evidence/arena-milestone-catalogue.md) — the detailed milestone chronology.
+- [Phase 8 Research Audit](../../evidence/phase-8-audit.md) — research strands and evidence boundaries.
+- [Experiment Archive](../../evidence/experiments/) — configurations, measurements and limitations for the documented experiments.
 
 **Keep this distinction in mind:** implementation tells us what the system does; tests tell us whether specified behaviour is checked; experiments tell us what happened under particular conditions. Those are related, but they are not interchangeable.

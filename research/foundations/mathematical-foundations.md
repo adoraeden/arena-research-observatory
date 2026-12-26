@@ -598,10 +598,10 @@ where \(L\) is relative luminance after converting sRGB channels to linear-light
 - [src/arena/intelligence/reinforcement_learning.py](https://github.com/adoraeden/ARENA/blob/57d62f3468de01b2077986f042fef8b4356a9282/src/arena/intelligence/reinforcement_learning.py)
 
 **Observatory evidence**
-- [ARENA Research Inventory](../evidence/arena-research-inventory.md)
-- [ARENA Milestone Catalogue](../evidence/arena-milestone-catalogue.md)
-- [Phase 8 Research Audit](../evidence/phase-8-audit.md)
-- [M79–M81 supervised learning](../evidence/experiments/ARENA-P8-M79-M81.md)
-- [M82 imitation learning](../evidence/experiments/ARENA-P8-M82.md)
-- [M83 simulation evaluation](../evidence/experiments/ARENA-P8-M83.md)
-- [M84–M86 tabular reinforcement learning](../evidence/experiments/ARENA-P8-M84-M86.md)
+- [ARENA Research Inventory](../../evidence/arena-research-inventory.md)
+- [ARENA Milestone Catalogue](../../evidence/arena-milestone-catalogue.md)
+- [Phase 8 Research Audit](../../evidence/phase-8-audit.md)
+- [M79–M81 supervised learning](../../evidence/experiments/ARENA-P8-M79-M81.md)
+- [M82 imitation learning](../../evidence/experiments/ARENA-P8-M82.md)
+- [M83 simulation evaluation](../../evidence/experiments/ARENA-P8-M83.md)
+- [M84–M86 tabular reinforcement learning](../../evidence/experiments/ARENA-P8-M84-M86.md)

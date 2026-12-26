@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ResearchHistoryPage() {
   const content = readFileSync(
-    join(process.cwd(), "docs", "research-history.md"),
+    join(process.cwd(), "research", "history", "research-history.md"),
     "utf8",
   );
 

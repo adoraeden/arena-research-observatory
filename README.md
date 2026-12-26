@@ -20,19 +20,19 @@ R1.6 adds baseline security headers, environment-aware social metadata, canonica
 
 No standalone finding records are currently curated. The application must not invent missing runs, artifacts, findings or provenance.
 
-## Research documentation
+## Research knowledge and scientific record
 
-The Observatory maintains explanatory research documents separately from canonical evidence records:
+Reader-facing explanations live under [`research/`](research/README.md), separately from canonical evidence and the Observatory's developer documentation.
 
-- [Research History](docs/research-history.md) — ARENA's phase-by-phase development, Phase 8 research strands, Observatory history and unresolved provenance.
-- [Mathematics, Explained in Plain English](docs/mathematics-explained.md) — a beginner-friendly guide to the ideas behind movement, resources, fitness, neural networks, learning and experimental statistics.
-- [Mathematical Foundations](docs/mathematical-foundations.md) — the technical reference with full notation, implementation-linked equations and source references.
-- [Observatory Roadmap](ROADMAP.md) — the Observatory's own roadmap, distinct from ARENA's P1–P12 roadmap.
-- [Documentation Index](docs/README.md) — reading order and links to evidence, reproducibility and publication records.
+- [Research History](research/history/research-history.md) — ARENA's development, research strands and documented uncertainties.
+- [Mathematics, Explained in Plain English](research/foundations/mathematics-explained.md) — intuitive explanations and worked examples.
+- [Mathematical Foundations](research/foundations/mathematical-foundations.md) — formal notation, implementation-linked equations and technical definitions.
+- [Research Evidence Inventory](evidence/README.md) — canonical experiment records, provenance and reproducibility audits.
+- [Research Publication Register](publications/README.md) — publication candidates and review framework.
+- [Observatory Roadmap](ROADMAP.md) — the Observatory's development roadmap, distinct from ARENA's P1–P12 roadmap.
+- [Developer Documentation](docs/README.md) — repository structure, architecture and release guidance.
 
-The [ARENA Milestone Catalogue](evidence/arena-milestone-catalogue.md) remains the detailed source for phase grouping and milestone chronology. The mathematical reference explains code-backed formulas and labels theoretical definitions; it does not create new experiment claims.
-
-The history, mathematical foundations and Observatory roadmap are also being published as dedicated website routes: /history, /mathematics and /roadmap.
+The [ARENA Milestone Catalogue](evidence/arena-milestone-catalogue.md) remains the detailed source for phase grouping and milestone chronology. Research explanations do not create new experiment claims or replace canonical evidence.
 
 ## Requirements
 
@@ -65,4 +65,4 @@ npm run build
 - Historical gaps must be presented as unknown or unavailable, not guessed.
 - Do not expose private checkpoints, local ignored paths, credentials or restricted artifacts.
 
-See `architecture/` for the approved information architecture, technical blueprint, visual direction and reference research. See `release/r1-release-review.md` for the release checklist, deployment prerequisites and rollback procedure.
+See [`architecture/`](architecture/README.md) for the approved information architecture, technical blueprint, visual direction and reference research. See [the release review](release/r1-release-review.md) for release gates, deployment prerequisites and rollback procedure.

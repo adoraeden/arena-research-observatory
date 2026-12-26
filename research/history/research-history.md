@@ -40,7 +40,7 @@ The phase names and ordering below follow the stable ARENA roadmap and the Obser
 - M46 and M49 remain milestone-specific provenance gaps.
 - These gaps are retained as unknowns. They are not reconstructed from adjacent commits or guessed from the final source tree.
 
-See [ARENA Milestone Catalogue & System Workflows](../evidence/arena-milestone-catalogue.md) and [Milestone Commit-to-Source/Test Traceability Map](../evidence/arena-milestone-commit-map.md) for detailed mappings.
+See [ARENA Milestone Catalogue & System Workflows](../../evidence/arena-milestone-catalogue.md) and [Milestone Commit-to-Source/Test Traceability Map](../../evidence/arena-milestone-commit-map.md) for detailed mappings.
 
 ## 3. How the system evolved
 
@@ -71,7 +71,7 @@ The first strand implements the NumPy training mechanics and uses a small synthe
 
 M80's single-seed run had its lowest final evaluation MSE at learning rate 0.05 (0.000036). M81's five-seed summary had its lowest mean evaluation MSE at learning rate 0.1 (0.000079). The difference is a useful reminder that a single-seed winner is not automatically a robust ranking. The sample is small and the task is narrow; these experiments do not measure agent-policy performance.
 
-Primary record: [M79–M81 supervised-learning evidence](../evidence/experiments/ARENA-P8-M79-M81.md).
+Primary record: [M79–M81 supervised-learning evidence](../../evidence/experiments/ARENA-P8-M79-M81.md).
 
 ### 4.2 M82–M83 — imitation learning from demonstrations
 
@@ -83,7 +83,7 @@ M83 evaluated a fixed Xavier-named checkpoint in simulation against the rule-bas
 
 These are preliminary results under one scenario-generation family and a short horizon. They do not establish generalisation to unseen scenario families, long-term survival superiority or broad policy superiority. No statistical significance test or confidence interval was reported. The checkpoint-to-training-run identity remains qualified rather than independently established.
 
-Primary records: [M82 imitation training](../evidence/experiments/ARENA-P8-M82.md) and [M83 simulation evaluation](../evidence/experiments/ARENA-P8-M83.md).
+Primary records: [M82 imitation training](../../evidence/experiments/ARENA-P8-M82.md) and [M83 simulation evaluation](../../evidence/experiments/ARENA-P8-M83.md).
 
 ### 4.3 M84–M86 — tabular reinforcement learning
 
@@ -99,7 +99,7 @@ The generated reports and charts were recovered from local ignored artifacts and
 
 Exploration was still active at the end of training (epsilon approximately 0.366032). No frozen greedy-policy evaluation or matched baseline comparison was conducted. The observed increase is therefore a descriptive training-performance trend, not proof that the learned policy is superior.
 
-Primary record: [M84–M86 tabular reinforcement-learning evidence](../evidence/experiments/ARENA-P8-M84-M86.md).
+Primary record: [M84–M86 tabular reinforcement-learning evidence](../../evidence/experiments/ARENA-P8-M84-M86.md).
 
 ## 5. The Observatory's own development history
 
@@ -159,10 +159,10 @@ These are research questions, not claims that the work has already been performe
 
 This narrative is a reader-oriented synthesis of the Observatory's source records. The canonical evidence remains in the linked experiment records, milestone catalogue, commit map, evidence ledger and reproducibility audit. When a summary and a primary evidence record differ, investigate and correct the records transparently; do not silently prefer the more optimistic statement.
 
-- [ARENA Research Inventory](../evidence/arena-research-inventory.md)
-- [ARENA Milestone Catalogue & System Workflows](../evidence/arena-milestone-catalogue.md)
-- [Phase 8 Research Audit](../evidence/phase-8-audit.md)
-- [Evidence Ledger & Provenance Register](../evidence/arena-evidence-ledger.md)
-- [Phase 8 Reproducibility Audit](../evidence/phase-8-reproducibility-audit.md)
-- [Research Publication Register](../publications/README.md)
-- [Observatory Roadmap](../ROADMAP.md)
+- [ARENA Research Inventory](../../evidence/arena-research-inventory.md)
+- [ARENA Milestone Catalogue & System Workflows](../../evidence/arena-milestone-catalogue.md)
+- [Phase 8 Research Audit](../../evidence/phase-8-audit.md)
+- [Evidence Ledger & Provenance Register](../../evidence/arena-evidence-ledger.md)
+- [Phase 8 Reproducibility Audit](../../evidence/phase-8-reproducibility-audit.md)
+- [Research Publication Register](../../publications/README.md)
+- [Observatory Roadmap](../../ROADMAP.md)
