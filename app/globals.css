@@ -3093,3 +3093,33 @@ button {
     padding: 19px;
   }
 }
+
+
+/* Mathematical notation rendered from the canonical research Markdown. */
+.markdown-document .katex-display,
+.evidence-prose .katex-display {
+  max-width: 100%;
+  margin: 1.6rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0.15rem 0.65rem;
+  color: var(--text);
+}
+
+.markdown-document .katex,
+.evidence-prose .katex {
+  color: inherit;
+  font-size: 1.04em;
+}
+
+.markdown-document .katex-display > .katex,
+.evidence-prose .katex-display > .katex {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .markdown-document .katex,
+  .evidence-prose .katex {
+    font-size: 0.94em;
+  }
+}

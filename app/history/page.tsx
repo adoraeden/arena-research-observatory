@@ -18,7 +18,7 @@ export default function ResearchHistoryPage() {
 
   return (
     <div className="page-shell document-page">
-      <MarkdownDocument content={content} />
+      <MarkdownDocument content={content} sourcePath="research/history/research-history.md" />
     </div>
   );
 }
