@@ -1,6 +1,6 @@
 # ARENA Research Observatory
 
-**[Open the Observatory preview](https://arena-research-observatory-git-work-observatory-adora10.vercel.app)** — Vercel preview deployment; access is restricted to authorised team members. This is a preview, not a public production release.
+**[Open the Observatory preview](https://arena-research-observatory-g8foexar0-adora10.vercel.app)** — Vercel preview deployment; access is restricted to authorised team members. This is a preview, not a public production release.
 
 The public-facing research archive for ARENA — Adaptive Intelligence Research Laboratory.
 
@@ -8,7 +8,7 @@ The Observatory documents research questions, experiment records, evidence, anal
 
 ## Current application stage
 
-R1.6 — Release-quality review (interactive browser and performance verification pending); R1.7 documentation and R1.8 scientific-content routes merged.
+R1.6 — Release-quality review (interactive browser and performance verification pending); R1.7/R1.8 research-content work and R1.11 documentation governance merged.
 
 The application uses Next.js App Router, React, TypeScript and CSS. Research and evidence Markdown supports GitHub-compatible inline/display mathematics rendered with KaTeX. The homepage and core archive routes are in place; the eight P1–P8 research-area pages, four indexed Phase 8 experiment detail pages and three publication-candidate detail pages are statically generated. P9–P12 remain visibly identified as planned roadmap phases.
 
