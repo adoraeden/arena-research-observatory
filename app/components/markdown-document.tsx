@@ -1,5 +1,7 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 
 type MarkdownDocumentProps = {
   content: string;
@@ -32,7 +34,8 @@ export function MarkdownDocument({ content }: MarkdownDocumentProps) {
   return (
     <article className="markdown-document">
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[rehypeKatex]}
         components={{
           a({ href, children }) {
             const resolvedHref = resolveDocumentLink(href);
