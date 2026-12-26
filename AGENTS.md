@@ -39,6 +39,7 @@
 Before submitting a PR, run:
 
 ```powershell
+npm run check:links
 npm run typecheck
 npm run lint
 npm run build
