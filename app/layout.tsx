@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { SiteFooter } from "@/app/components/site-footer";
 import { SiteHeader } from "@/app/components/site-header";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const themeInitialization = `(() => {
