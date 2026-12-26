@@ -7,7 +7,6 @@ on:
   push:
     branches:
       - main
-      - work/observatory
 
 permissions:
   contents: read
@@ -28,6 +27,8 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Check Markdown links
+        run: npm run check:links
 
       - name: Typecheck
         run: npm run typecheck
