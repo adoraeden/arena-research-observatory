@@ -6,7 +6,7 @@ This directory contains documentation for building, maintaining and releasing th
 
 - [Contributor guidance](../AGENTS.md) — engineering boundaries, validation, Git workflow and commit/PR conventions.
 - [Observatory roadmap](../ROADMAP.md) — current development priorities and the distinction between Observatory work and ARENA's P1–P12 research roadmap.
-- [Architecture blueprint](../architecture/README.md) — information architecture, technical blueprint, visual design system and reference research.
+- [Architecture blueprint](architecture/README.md) — information architecture, technical blueprint, visual design system, reference research and visualisation register.
 - [R0 foundation review](../R0/README.md) — historical record of the approved Observatory foundation.
 - [Release-quality review](../release/r1-release-review.md) — release gates, verification status, deployment safeguards and rollback procedure.
 
@@ -17,7 +17,7 @@ This directory contains documentation for building, maintaining and releasing th
 | [`research/`](../research/README.md) | Reader-facing scientific explanations and mathematical foundations. |
 | [`evidence/`](../evidence/README.md) | Canonical experiment records, provenance, audits and reproducibility. |
 | [`publications/`](../publications/README.md) | Publication candidates, standards, templates and review. |
-| [`architecture/`](../architecture/README.md) | Current product, technical and visual blueprint; migration into this documentation area is a separate reviewed task. |
+| [`architecture/`](architecture/README.md) | Approved product, information, technical and visual-design blueprint. |
 | [`app/`](../app) | Next.js routes, page components and application content registries. |
 
 ## Working principles
