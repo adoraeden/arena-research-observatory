@@ -102,12 +102,15 @@ These are the next research-archive workstreams. They expand the content and sci
 - Add cross-study comparisons only where experimental conditions and metrics are sufficiently compatible.
 - Preserve negative, inconclusive and failed results.
 
-### R1.11 — Documentation architecture and content governance — in progress
+### R1.11 — Documentation architecture and content governance — complete within scope
 
-- Consolidate the approved product and technical blueprint under `docs/architecture/`.
-- Keep reader-facing scientific explanations under `research/`, canonical provenance and experiment records under `evidence/`, and publication standards/candidates under `publications/`.
-- Improve beginner-to-technical reading paths, mathematical notation rendering and cross-document navigation.
-- Add repeatable content/link-integrity checks and keep the roadmap aligned with verified implementation state.
+- Consolidated the approved product and technical blueprint under `docs/architecture/`.
+- Defined canonical responsibilities for `research/`, `evidence/`, `publications/` and `docs/`.
+- Added a research/documentation authoring guide covering evidence vocabulary, reading depth, equations, links, figures and review.
+- Added KaTeX rendering for mathematical notation in research and evidence Markdown.
+- Expanded the plain-English mathematics guide with labelled worked examples and a glossary.
+- Added a local Markdown-link integrity check to CI and removed the obsolete persistent-branch push trigger.
+- Merged through PRs #24–#26; evidence/reproducibility carryovers and R1.6 browser release gates remain open.
 
 ## 5. Longer-term Observatory direction
 

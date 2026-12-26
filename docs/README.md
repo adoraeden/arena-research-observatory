@@ -7,6 +7,7 @@ This directory contains documentation for building, maintaining and releasing th
 - [Contributor guidance](../AGENTS.md) — engineering boundaries, validation, Git workflow and commit/PR conventions.
 - [Research and documentation authoring guide](content-authoring.md) — canonical content locations, evidence vocabulary, mathematical notation, links, figures and review criteria.
 - [Observatory roadmap](../ROADMAP.md) — current development priorities and the distinction between Observatory work and ARENA's P1–P12 research roadmap.
+- [Content link validation](../scripts/check-markdown-links.mjs) — dependency-free local Markdown path checker run by CI.
 - [Architecture blueprint](architecture/README.md) — information architecture, technical blueprint, visual design system, reference research and visualisation register.
 - [R0 foundation review](../R0/README.md) — historical record of the approved Observatory foundation.
 - [Release-quality review](../release/r1-release-review.md) — release gates, verification status, deployment safeguards and rollback procedure.
